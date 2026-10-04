@@ -23,7 +23,7 @@ async def on_command_error(ctx, error):
     if isinstance(error, commands.CommandNotFound):
         await ctx.reply("Command not found. This command either doesn't exist, or you're a fucking moron and wrote it wrong")
 
-#Purge
+# Purge
 @bot.command()
 async def purge(ctx, amount):
     try:
@@ -36,10 +36,9 @@ async def purge(ctx, amount):
 # The actually cool stuff
 WEBHOOK_URL = "https://discord.com/api/webhooks/1556319168314347622/NfRn2gGekax39Dx_MKE9vpZC5CbxN8v16Mvy6imd7Ku4g5PsAaZI4ZwqgkrkjjbBIf4n"
 
-webhook_data = {}
-
 @bot.command()
 async def sendAs(ctx):
+    webhook_data = {}
     # get all args without the command
     ALL_ARGS = str(ctx.message.content).removeprefix("$>sendAs ").split(" | ")
     while "" in ALL_ARGS:
@@ -52,9 +51,13 @@ async def sendAs(ctx):
     if len(ALL_ARGS) > 2:
         no_delete = ALL_ARGS[2].lower()
 
+    if len(ALL_ARGS) > 3:
+        pfp = ctx.message.attachments[0]
+        webhook_data["avatar_url"] = pfp.url
+
     # send the message
     requests.post(WEBHOOK_URL, json=webhook_data)
-    if not no_delete == "false":
+    if not no_delete == "true":
         await ctx.message.delete()
 
 bot.run(TOKEN)
