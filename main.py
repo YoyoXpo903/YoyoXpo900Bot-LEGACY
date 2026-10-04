@@ -12,14 +12,18 @@ bot = commands.Bot(
     intents=intents
 )
 
+# When bot is ready
 @bot.event
 async def on_ready():
-    print(f"Connected as {bot.user}")
+    print(f"\033[1;49;31m>Succesfully started bot as \033[34m{bot.user} \033[1;49;31m!")
 
-@bot.command()
-async def ping(ctx):
-    await ctx.send("Pong !")
+# In case u make a command that doesnt exist
+@bot.event
+async def on_command_error(ctx, error):
+    if isinstance(error, commands.CommandNotFound):
+        await ctx.reply("Command not found. This command either doesn't exist, or you're a fucking moron and wrote it wrong")
 
+#Purge
 @bot.command()
 async def purge(ctx, amount):
     try:
@@ -27,24 +31,20 @@ async def purge(ctx, amount):
     except ValueError:
         await ctx.reply("Please input a valid integer number or else I will fucking nuke your ass")
 
-@bot.event
-async def on_command_error(ctx, error):
-    if isinstance(error, commands.CommandNotFound):
-        await ctx.reply("Command not found. This command either doesn't exist, or you're a fucking moron and wrote it wrong")
 
 
-
+# The actually cool stuff
 WEBHOOK_URL = "https://discord.com/api/webhooks/1556319168314347622/NfRn2gGekax39Dx_MKE9vpZC5CbxN8v16Mvy6imd7Ku4g5PsAaZI4ZwqgkrkjjbBIf4n"
 
-data = {
-    "content": "Oh hello there little fella !",
-    "username": "Adrian Christian Hernandez"
-}
+webhook_data = {}
 
 @bot.command()
 async def sendAs(ctx, args):
-    ALL_ARGS = str(ctx.command.content).removeprefix("$>sendAs ")
-    name = ALL_ARGS.removeprefix("<").split()
-    requests.post(WEBHOOK_URL, json=data)
+    ALL_ARGS = str(ctx.message.content).removeprefix("$>sendAs ").split(" | ")
+    while "" in ALL_ARGS:
+        ALL_ARGS.remove("")
+    webhook_data["username"] = ALL_ARGS[0]
+    webhook_data["content"] = ALL_ARGS[1]
+    requests.post(WEBHOOK_URL, json=webhook_data)
 
 bot.run(TOKEN)
