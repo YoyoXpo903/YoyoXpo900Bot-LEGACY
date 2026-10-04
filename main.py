@@ -19,6 +19,8 @@ bot = commands.Bot(
 # When bot is ready
 @bot.event
 async def on_ready():
+    bot.tree.clear_commands(guild=None)
+    await bot.tree.sync()
     print(f"\033[1;49;31m>Succesfully started bot as \033[34m{bot.user} \033[1;49;31m!")
 
 # In case u make a command that doesnt exist
