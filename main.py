@@ -39,12 +39,22 @@ WEBHOOK_URL = "https://discord.com/api/webhooks/1556319168314347622/NfRn2gGekax3
 webhook_data = {}
 
 @bot.command()
-async def sendAs(ctx, args):
+async def sendAs(ctx):
+    # get all args without the command
     ALL_ARGS = str(ctx.message.content).removeprefix("$>sendAs ").split(" | ")
     while "" in ALL_ARGS:
         ALL_ARGS.remove("")
+
+    # do stuff with the arguments we get
     webhook_data["username"] = ALL_ARGS[0]
     webhook_data["content"] = ALL_ARGS[1]
+    no_delete = ""
+    if len(ALL_ARGS) > 2:
+        no_delete = ALL_ARGS[2].lower()
+
+    # send the message
     requests.post(WEBHOOK_URL, json=webhook_data)
+    if not no_delete == "false":
+        await ctx.message.delete()
 
 bot.run(TOKEN)
