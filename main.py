@@ -9,7 +9,8 @@ intents.message_content = True
 
 bot = commands.Bot(
     command_prefix="$>",
-    intents=intents
+    intents=intents,
+    help_command=None
 )
 
 # When bot is ready
@@ -30,6 +31,27 @@ async def purge(ctx, amount):
         await ctx.channel.purge(limit=int(amount) + 1)
     except ValueError:
         await ctx.reply("Please input a valid integer number or else I will fucking nuke your ass")
+
+# Help command
+@bot.command()
+async def help(ctx):
+    if not ctx.guild is None:
+        await ctx.reply("Help messsage is so fucking long you recieved it in your DMs.")
+    await ctx.author.send("# **===  Help  ===**\n"
+    "\n"
+    "*Discamer : this bot is running on hopes and dreams. Do pretty much anything you're not supposed to and shit will break.*"
+    "```$>sendAs The Wind | Yo bro mb this one's one me```\n"
+    "^^^^  The above command will send the message \"Yo bro mb this one's one me\" with the username \"The Wind\"\n"
+    " \n"
+    "```$>sendAs The Wind | Yo bro mb this one's one me | true```\n"
+    "^^^^  The above command is pretty much the same as the previous one, except that this time it won't delete your original message.\n"
+    "*Set it to anything else than \"true\" and it will still delete your message.*\n"
+    "\n"
+    "```$>sendAs The Wind | Yo bro mb this one's one me | true | true```\n"
+    "^^^^  The above command is the same as the previous one, but this one will use whatever the first integration to your message is and use it as pfp.\n"
+    "*If the first integration is not an image, nuclear explosion.*\n"
+    "*If you send 2 messages in a row with the same username and that no other messages are sent in-between, they will share the same pfp no matter what.*"
+    )
 
 
 
