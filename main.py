@@ -58,10 +58,29 @@ async def help(ctx):
     "*If you send 2 messages in a row with the same username and that no other messages are sent in-between, they will share the same pfp no matter what.*"
     )
 
-
-
 # The actually cool stuff
-WEBHOOK_URL = "https://discord.com/api/webhooks/1556319168314347622/NfRn2gGekax39Dx_MKE9vpZC5CbxN8v16Mvy6imd7Ku4g5PsAaZI4ZwqgkrkjjbBIf4n"
+@bot.command()
+async def setWebUrl(ctx):
+    if not ctx.author.guild_permissions.manage_webhooks:
+        await ctx.reply("Fuck no bitch you dont have the required perms")
+    else:
+        url = ctx.message.content.removeprefix("$>setWebUrl ").strip()
+
+        with open("hook.json", "r") as file:
+            data = json.load(file)
+
+        serverID = str(ctx.guild.id)
+        if serverID not in data:
+            data[serverID] = {}
+
+        data[serverID]["url"] = url 
+
+        with open("hook.json", "w") as file:
+            json.dump(data, file, indent=4)
+
+        await ctx.reply("Successfully changed webhook URL")
+
+    await ctx.message.delete()
 
 @bot.command()
 async def sendAs(ctx):
@@ -83,6 +102,10 @@ async def sendAs(ctx):
         webhook_data["avatar_url"] = pfp.url
 
     # send the message
+    with open("hook.json", "r") as file:
+        data = json.load(file)
+    WEBHOOK_URL = data[str(ctx.guild.id)]["url"]
+
     requests.post(WEBHOOK_URL, json=webhook_data)
     if not no_delete == "true":
         await ctx.message.delete()
