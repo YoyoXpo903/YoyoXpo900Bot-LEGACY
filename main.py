@@ -44,7 +44,7 @@ async def help(ctx):
         await ctx.reply("Help messsage is so fucking long you recieved it in your DMs.")
     await ctx.author.send("# **===  Help  ===**\n"
     "\n"
-    "*Discamer : this bot is running on hopes and dreams. Do pretty much anything you're not supposed to and shit will break.*"
+    "*Discamer : this bot is running on hopes and dreams. Do pretty much anything you're not supposed to and it won't work at all.*\n"
     "```$>sendAs The Wind | Yo bro mb this one's one me```\n"
     "^^^^  The above command will send the message \"Yo bro mb this one's one me\" with the username \"The Wind\"\n"
     " \n"
