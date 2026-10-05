@@ -21,7 +21,7 @@ bot = commands.Bot(
 async def on_ready():
     bot.tree.clear_commands(guild=None)
     await bot.tree.sync()
-    print(f"\033[1;49;31m>Succesfully started bot as \033[34m{bot.user} \033[1;49;31m!")
+    print(f"\033[1;49;31m>Succesfully started bot as \033[34m{bot.user} \033[1;49;31m!\033[40m")
 
 # In case u make a command that doesnt exist
 @bot.event
@@ -60,8 +60,10 @@ async def help(ctx):
     )
 
 # The actually cool stuff
+
+# configure webhook
 @bot.command()
-async def setWebUrl(ctx):
+async def setHook(ctx):
     if not ctx.author.guild_permissions.manage_webhooks:
         await ctx.reply("Fuck no bitch you dont have the required perms to do that")
     else:
@@ -88,6 +90,22 @@ async def setWebUrl(ctx):
 
     await ctx.message.delete()
 
+# set logging channel
+@bot.command()
+async def setLogging(ctx):
+    if ctx.author.name == "yoyoxpo903":
+        with open("hook.json", "r") as file:
+            data = json.load(file)
+
+        data[str(ctx.guild.id)]["logging_channel"] = str(ctx.channel.id)
+
+        with open("hook.json", "w") as file:
+            json.dump(data, file, indent=4)
+
+        await ctx.message.reply("Changed logging channel succesfully.")
+
+
+# send as
 @bot.command()
 async def sendAs(ctx):
     webhook_data = {}
@@ -104,7 +122,7 @@ async def sendAs(ctx):
     webhook_data["content"] = ALL_ARGS[1]
     no_delete = ""
     if len(ALL_ARGS) > 2:
-        no_delete = ALL_ARGS[2].lower()
+        no_delete = str(ALL_ARGS[2]).lower().strip()
 
     if len(ALL_ARGS) > 3:
         pfp = ctx.message.attachments[0]
@@ -116,7 +134,23 @@ async def sendAs(ctx):
     WEBHOOK_URL = data[str(ctx.guild.id)][str(ctx.channel.id)]["url"]
 
     requests.post(WEBHOOK_URL, json=webhook_data)
+
+    # log the message
+    with open("hook.json", "r") as file:
+        Data = json.load(file)
+    channel = bot.get_channel(int(Data[str(ctx.guild.id)]["logging_channel"]))
+    if not channel: return
+    else:
+        await channel.send("**----------**\n"
+        f"**User : ** {ctx.author.name}\n"
+        f"**Channel : ** <#{ctx.channel.id}>\n"
+        f"**Sent as : ** {webhook_data['username']}\n"
+        f"**Content : ** {webhook_data['content']}\n"
+        f"**Pfp URL : ** {webhook_data.get('avatar_url', 'None')}"
+        )
+
+    # delete or not delete
     if not no_delete == "true":
         await ctx.message.delete()
-
+# $>sendAs testing | testt
 bot.run(TOKEN)
