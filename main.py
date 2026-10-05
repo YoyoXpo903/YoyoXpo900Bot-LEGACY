@@ -67,7 +67,7 @@ async def setHook(ctx):
     if not ctx.author.guild_permissions.manage_webhooks:
         await ctx.reply("Fuck no bitch you dont have the required perms to do that")
     else:
-        url = ctx.message.content.removeprefix("$>setWebUrl ").strip()
+        url = ctx.message.content.removeprefix("$>setHook ").strip()
 
         with open("hook.json", "r") as file:
             data = json.load(file)
