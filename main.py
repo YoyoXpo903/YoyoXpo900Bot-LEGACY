@@ -136,6 +136,9 @@ async def sendAs(ctx):
     requests.post(WEBHOOK_URL, json=webhook_data)
 
     # log the message
+    if no_delete == "true":
+        DoDelete = "False"
+    else: DoDelete = "True"
     with open("hook.json", "r") as file:
         Data = json.load(file)
     channel = bot.get_channel(int(Data[str(ctx.guild.id)]["logging_channel"]))
@@ -144,6 +147,7 @@ async def sendAs(ctx):
         await channel.send("**----------**\n"
         f"**User : ** {ctx.author.name}\n"
         f"**Channel : ** <#{ctx.channel.id}>\n"
+        f"**Delete original message : **{DoDelete}\n"
         f"**Sent as : ** {webhook_data['username']}\n"
         f"**Content : ** {webhook_data['content']}\n"
         f"**Pfp URL : ** {webhook_data.get('avatar_url', 'None')}"
