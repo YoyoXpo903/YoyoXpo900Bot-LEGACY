@@ -32,10 +32,11 @@ async def on_command_error(ctx, error):
 # Purge
 @bot.command()
 async def purge(ctx, amount):
-    try:
-        await ctx.channel.purge(limit=int(amount) + 1)
-    except ValueError:
-        await ctx.reply("Please input a valid integer number or else I will fucking nuke your ass")
+    if ctx.author.guild_permissions.manage_messages:
+        try:
+            await ctx.channel.purge(limit=int(amount) + 1)
+        except ValueError:
+            await ctx.reply("Please input a valid integer number or else I will fucking nuke your ass")
 
 # Help command
 @bot.command()
@@ -62,7 +63,7 @@ async def help(ctx):
 @bot.command()
 async def setWebUrl(ctx):
     if not ctx.author.guild_permissions.manage_webhooks:
-        await ctx.reply("Fuck no bitch you dont have the required perms")
+        await ctx.reply("Fuck no bitch you dont have the required perms to do that")
     else:
         url = ctx.message.content.removeprefix("$>setWebUrl ").strip()
 
@@ -70,10 +71,15 @@ async def setWebUrl(ctx):
             data = json.load(file)
 
         serverID = str(ctx.guild.id)
+        channelID = str(ctx.channel.id)
+
         if serverID not in data:
             data[serverID] = {}
 
-        data[serverID]["url"] = url 
+        if channelID not in data[serverID]:
+            data[serverID][channelID] = {}
+
+        data[serverID][channelID]["url"] = url 
 
         with open("hook.json", "w") as file:
             json.dump(data, file, indent=4)
@@ -86,9 +92,12 @@ async def setWebUrl(ctx):
 async def sendAs(ctx):
     webhook_data = {}
     # get all args without the command
-    ALL_ARGS = str(ctx.message.content).removeprefix("$>sendAs ").split(" | ")
+    ALL_ARGS = str(ctx.message.content).removeprefix("$>sendAs ").split("|")
     while "" in ALL_ARGS:
         ALL_ARGS.remove("")
+
+    for item in ALL_ARGS:
+        item.strip()
 
     # do stuff with the arguments we get
     webhook_data["username"] = ALL_ARGS[0]
@@ -104,7 +113,7 @@ async def sendAs(ctx):
     # send the message
     with open("hook.json", "r") as file:
         data = json.load(file)
-    WEBHOOK_URL = data[str(ctx.guild.id)]["url"]
+    WEBHOOK_URL = data[str(ctx.guild.id)][str(ctx.channel.id)]["url"]
 
     requests.post(WEBHOOK_URL, json=webhook_data)
     if not no_delete == "true":

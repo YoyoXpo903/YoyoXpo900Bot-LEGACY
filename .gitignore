@@ -1,3 +1,6 @@
 token.json
 testing.py
 hook.json
+__pychache__/
+__pychache__/**
+*.pyc
