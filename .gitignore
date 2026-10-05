@@ -1,6 +1,7 @@
 token.json
 testing.py
 hook.json
+cooldown.json
 __pychache__/
 __pychache__/**
 *.pyc

@@ -1,7 +1,7 @@
 import discord
 import requests
 import json
-from discord.ext import commands
+from discord.ext import commands, tasks
 
 with open("token.json") as file:
     data = json.load(file)
@@ -16,11 +16,26 @@ bot = commands.Bot(
     help_command=None
 )
 
+# cooldown (that we must define before the "when bot is ready")
+@tasks.loop(seconds=1)
+async def startCooldown():
+    with open("cooldown.json", "r") as file:
+        data = json.load(file)
+
+    for server in data:
+        for users in list(data[server]):
+            if data[server][users] > 0: data[server][users] -= 1
+            if data[server][users] <= 0: del data[server][users]
+
+        with open("cooldown.json", "w") as file:
+            json.dump(data, file, indent=4)
+
 # When bot is ready
 @bot.event
 async def on_ready():
     bot.tree.clear_commands(guild=None)
     await bot.tree.sync()
+    startCooldown.start()
     print(f"\033[1;49;31m>Succesfully started bot as \033[34m{bot.user} \033[1;49;31m!\033[40m")
 
 # In case u make a command that doesnt exist
@@ -104,57 +119,75 @@ async def setLogging(ctx):
 
         await ctx.message.reply("Changed logging channel succesfully.")
 
-
 # send as
 @bot.command()
 async def sendAs(ctx):
+    guildIdString = str(ctx.guild.id)
+    userIdString = str(ctx.author.id)
+
+    # Verify cooldown
+    with open("cooldown.json", "r") as file:
+        cooldown_data = json.load(file)
+
+    if guildIdString not in cooldown_data:
+        cooldown_data[guildIdString] = {}
+
+    if userIdString in cooldown_data[guildIdString]:
+        await ctx.reply(
+            f"<@{ctx.author.id}> you are on cooldown, please wait a little bit."
+        )
+        return
+
+    # get args
     webhook_data = {}
-    # get all args without the command
+
     ALL_ARGS = str(ctx.message.content).removeprefix("$>sendAs ").split("|")
     while "" in ALL_ARGS:
         ALL_ARGS.remove("")
 
-    for item in ALL_ARGS:
-        item.strip()
-
-    # do stuff with the arguments we get
     webhook_data["username"] = ALL_ARGS[0]
     webhook_data["content"] = ALL_ARGS[1]
     no_delete = ""
+
     if len(ALL_ARGS) > 2:
         no_delete = str(ALL_ARGS[2]).lower().strip()
-
     if len(ALL_ARGS) > 3:
         pfp = ctx.message.attachments[0]
         webhook_data["avatar_url"] = pfp.url
 
-    # send the message
+    # webhook stuff
     with open("hook.json", "r") as file:
-        data = json.load(file)
-    WEBHOOK_URL = data[str(ctx.guild.id)][str(ctx.channel.id)]["url"]
-
+        hook_data = json.load(file)
+    WEBHOOK_URL = hook_data[guildIdString][str(ctx.channel.id)]["url"]
     requests.post(WEBHOOK_URL, json=webhook_data)
 
-    # log the message
+    # Put user on cooldown
+    cooldown_data[guildIdString][userIdString] = 5
+
+    with open("cooldown.json", "w") as file:
+        json.dump(cooldown_data, file, indent=4)
+
+    # logging
     if no_delete == "true":
         DoDelete = "False"
-    else: DoDelete = "True"
-    with open("hook.json", "r") as file:
-        Data = json.load(file)
-    channel = bot.get_channel(int(Data[str(ctx.guild.id)]["logging_channel"]))
-    if not channel: return
     else:
-        await channel.send("**----------**\n"
-        f"**User : ** {ctx.author.name}\n"
-        f"**Channel : ** <#{ctx.channel.id}>\n"
-        f"**Delete original message : **{DoDelete}\n"
-        f"**Sent as : ** {webhook_data['username']}\n"
-        f"**Content : ** {webhook_data['content']}\n"
-        f"**Pfp URL : ** {webhook_data.get('avatar_url', 'None')}"
+        DoDelete = "True"
+    channel = bot.get_channel(
+        int(hook_data[guildIdString]["logging_channel"])
+    )
+    if channel:
+        await channel.send(
+            "**----------**\n"
+            f"**User : ** {ctx.author.name}\n"
+            f"**Channel : ** <#{ctx.channel.id}>\n"
+            f"**Delete original message : **{DoDelete}\n"
+            f"**Sent as : ** {webhook_data['username']}\n"
+            f"**Content : ** {webhook_data['content']}\n"
+            f"**Pfp URL : ** {webhook_data.get('avatar_url', 'None')}"
         )
 
-    # delete or not delete
-    if not no_delete == "true":
+    # Delete or not delete
+    if no_delete != "true":
         await ctx.message.delete()
-        
+
 bot.run(TOKEN)
