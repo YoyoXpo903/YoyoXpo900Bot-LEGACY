@@ -156,5 +156,5 @@ async def sendAs(ctx):
     # delete or not delete
     if not no_delete == "true":
         await ctx.message.delete()
-# $>sendAs testing | testt
+        
 bot.run(TOKEN)
