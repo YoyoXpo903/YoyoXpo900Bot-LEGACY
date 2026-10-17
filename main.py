@@ -80,7 +80,7 @@ async def setHook(ctx):
     else:
         url = ctx.message.content.removeprefix("$>setHook ").strip()
 
-        with open("hook.json", "r") as file:
+        with open("saved.json", "r") as file:
             data = json.load(file)
 
         serverID = str(ctx.guild.id)
@@ -94,7 +94,7 @@ async def setHook(ctx):
 
         data[serverID][channelID]["url"] = url 
 
-        with open("hook.json", "w") as file:
+        with open("saved.json", "w") as file:
             json.dump(data, file, indent=4)
 
         await ctx.reply("Successfully changed webhook URL")
@@ -105,12 +105,12 @@ async def setHook(ctx):
 @bot.command()
 async def setLogging(ctx):
     if ctx.author.name == "yoyoxpo903":
-        with open("hook.json", "r") as file:
+        with open("saved.json", "r") as file:
             data = json.load(file)
 
         data[str(ctx.guild.id)]["logging_channel"] = str(ctx.channel.id)
 
-        with open("hook.json", "w") as file:
+        with open("saved.json", "w") as file:
             json.dump(data, file, indent=4)
 
         await ctx.message.reply("Changed logging channel succesfully.")
@@ -152,7 +152,7 @@ async def sendAs(ctx):
         webhook_data["avatar_url"] = pfp.url
 
     # webhook stuff
-    with open("hook.json", "r") as file:
+    with open("saved.json", "r") as file:
         hook_data = json.load(file)
     WEBHOOK_URL = hook_data[guildIdString][str(ctx.channel.id)]["url"]
     requests.post(WEBHOOK_URL, json=webhook_data)
@@ -188,7 +188,21 @@ async def sendAs(ctx):
     if no_delete != "true":
         await ctx.message.delete()
 
+# daily memez
+@bot.command()
+async def setMemes(ctx):
+    if not ctx.author.name == "yoyoxpo903": 
+        await ctx.reply("Nuh uh no perms chucklenuts")
+    else: 
+        with open("saved.json", "r") as file:
+            data = json.load(file)
+        data[str(ctx.guild.id)]["memes_channel"] = str(ctx.channel.id)
+        with open("saved.json", "w") as file:
+            json.dump(data, file, indent=4)
+        await ctx.reply("Succesfully changed memez channel")
+        await ctx.message.delete()
 
+# start bot
 with open("token.json") as file:
     data = json.load(file)
     TOKEN = data["token"]
