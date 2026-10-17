@@ -3,10 +3,6 @@ import requests
 import json
 from discord.ext import commands, tasks
 
-with open("token.json") as file:
-    data = json.load(file)
-    TOKEN = data["token"]
-
 intents = discord.Intents.default()
 intents.message_content = True
 
@@ -190,4 +186,9 @@ async def sendAs(ctx):
     if no_delete != "true":
         await ctx.message.delete()
 
+
+with open("token.json") as file:
+    data = json.load(file)
+    TOKEN = data["token"]
+    
 bot.run(TOKEN)
