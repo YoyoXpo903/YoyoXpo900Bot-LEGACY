@@ -196,7 +196,7 @@ async def setMemes(ctx):
         await ctx.reply("Succesfully changed memez channel")
         await ctx.message.delete()
 
-# memez
+# memez of the day
 @tasks.loop(seconds=1)
 async def memezTimer():
     with open("saved.json", "r") as file:
@@ -207,19 +207,28 @@ async def memezTimer():
             if data[item]["memez_timer"] >= 86400:
                 data[item]["memez_timer"] = 0
                 channel = bot.get_channel( int(data[item]["memes_channel"]))
-                folder = ""
-                name = ""
                 if os.name == "nt":
                     folder = str(os.path.abspath(__file__).removesuffix("\\main.py") + "\\memes")
                     meme = folder + "\\" + random.choice(os.listdir(folder))
                 else:
                     folder = str(os.path.abspath(__file__).removesuffix("/main.py") + "/memes")
                     meme = folder + "/" + random.choice(os.listdir(folder))
-                await channel.send(file=discord.File(meme))
+                await channel.send("Meme of the day :D ", file=discord.File(meme))
         else:
             data[item]["memez_timer"] = 0
     with open("saved.json", "w") as file:
         json.dump(data, file, indent=4)
+
+# send meme
+@bot.command()
+async def meme(ctx):
+    if os.name == "nt":
+        folder = str(os.path.abspath(__file__).removesuffix("\\main.py") + "\\memes")
+        meme = folder + "\\" + random.choice(os.listdir(folder))
+    else:
+        folder = str(os.path.abspath(__file__).removesuffix("/main.py") + "/memes")
+        meme = folder + "/" + random.choice(os.listdir(folder))
+    await ctx.reply(file=discord.File(meme))
 
 # When bot is ready
 @bot.event
