@@ -207,8 +207,8 @@ async def memezTimer():
             if data[item]["memez_timer"] >= 86400:
                 data[item]["memez_timer"] = 0
                 channel = bot.get_channel( int(data[item]["memes_channel"]))
-                folder = str(os.path.abspath(__file__).removesuffix("\\main.py") + "\\memes")
-                meme = folder + "\\" + random.choice(os.listdir(folder))
+                folder = str(os.path.abspath(__file__).removesuffix("\\main.py") + "/memes")
+                meme = folder + "/" + random.choice(os.listdir(folder))
                 await channel.send(file=discord.File(meme))
         else:
             data[item]["memez_timer"] = 0
