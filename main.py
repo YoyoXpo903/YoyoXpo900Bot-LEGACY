@@ -180,7 +180,8 @@ async def sendAs(ctx):
             f"**Sent as : ** {webhook_data['username']}\n"
             f"**Content : ** {webhook_data['content']}\n"
             f"**Pfp URL : ** {webhook_data.get('avatar_url', 'None')}\n"
-            "**----------**"
+            "**----------**", 
+            allowed_mentions=discord.AllowedMentions.none()
         )
 
     # Delete or not delete
