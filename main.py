@@ -1,6 +1,8 @@
 import discord
 import requests
 import json
+import random
+import os
 from discord.ext import commands, tasks
 
 intents = discord.Intents.default()
@@ -25,14 +27,6 @@ async def startCooldown():
 
         with open("cooldown.json", "w") as file:
             json.dump(data, file, indent=4)
-
-# When bot is ready
-@bot.event
-async def on_ready():
-    bot.tree.clear_commands(guild=None)
-    await bot.tree.sync()
-    startCooldown.start()
-    print(f"\033[1;49;31m> Succesfully started bot as \033[34m{bot.user} \033[1;49;31m! <\033[40m")
 
 # In case u make a command that doesnt exist
 @bot.event
@@ -188,7 +182,7 @@ async def sendAs(ctx):
     if no_delete != "true":
         await ctx.message.delete()
 
-# daily memez
+# daily memez (set channel)
 @bot.command()
 async def setMemes(ctx):
     if not ctx.author.name == "yoyoxpo903": 
@@ -201,6 +195,37 @@ async def setMemes(ctx):
             json.dump(data, file, indent=4)
         await ctx.reply("Succesfully changed memez channel")
         await ctx.message.delete()
+
+# memez
+@tasks.loop(seconds=1)
+async def memezTimer():
+    with open("saved.json", "r") as file:
+        data = json.load(file)
+    for item in data:
+        if "memez_timer" in data[item]:
+            data[item]["memez_timer"] += 1
+            if data[item]["memez_timer"] >= 86400:
+                data[item]["memez_timer"] = 0
+                channel = bot.get_channel( int(data[item]["memes_channel"]))
+                folder = str(os.path.abspath(__file__).removesuffix("\\main.py") + "\\memes")
+                meme = folder + "\\" + random.choice(os.listdir(folder))
+                await channel.send(file=discord.File(meme))
+        else:
+            data[item]["memez_timer"] = 0
+    with open("saved.json", "w") as file:
+        json.dump(data, file, indent=4)
+
+# When bot is ready
+@bot.event
+async def on_ready():
+    # sync commands
+    bot.tree.clear_commands(guild=None)
+    await bot.tree.sync()
+    # start loops
+    startCooldown.start()
+    memezTimer.start()
+    # say hello
+    print(f"\033[1;49;31m> Succesfully started bot as \033[34m{bot.user} \033[1;49;31m! <\033[40m")
 
 # start bot
 with open("token.json") as file:
