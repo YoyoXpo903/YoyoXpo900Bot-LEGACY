@@ -32,7 +32,7 @@ async def on_ready():
     bot.tree.clear_commands(guild=None)
     await bot.tree.sync()
     startCooldown.start()
-    print(f"\033[1;49;31m>Succesfully started bot as \033[34m{bot.user} \033[1;49;31m!\033[40m")
+    print(f"\033[1;49;31m> Succesfully started bot as \033[34m{bot.user} \033[1;49;31m! <\033[40m")
 
 # In case u make a command that doesnt exist
 @bot.event
@@ -163,7 +163,7 @@ async def sendAs(ctx):
     with open("cooldown.json", "w") as file:
         json.dump(cooldown_data, file, indent=4)
 
-    # logging
+    # log
     if no_delete == "true":
         DoDelete = "False"
     else:
@@ -174,12 +174,13 @@ async def sendAs(ctx):
     if channel:
         await channel.send(
             "**----------**\n"
-            f"**User : ** {ctx.author.name}\n"
+            f"**User : ** <@{ctx.author.id}>\n"
             f"**Channel : ** <#{ctx.channel.id}>\n"
             f"**Delete original message : **{DoDelete}\n"
             f"**Sent as : ** {webhook_data['username']}\n"
             f"**Content : ** {webhook_data['content']}\n"
-            f"**Pfp URL : ** {webhook_data.get('avatar_url', 'None')}"
+            f"**Pfp URL : ** {webhook_data.get('avatar_url', 'None')}\n"
+            "**----------**"
         )
 
     # Delete or not delete
@@ -190,5 +191,5 @@ async def sendAs(ctx):
 with open("token.json") as file:
     data = json.load(file)
     TOKEN = data["token"]
-    
+
 bot.run(TOKEN)
