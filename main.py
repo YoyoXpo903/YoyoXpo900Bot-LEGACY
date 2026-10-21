@@ -230,6 +230,19 @@ async def meme(ctx):
         meme = folder + "/" + random.choice(os.listdir(folder))
     await ctx.reply(file=discord.File(meme))
 
+# literally just ragebait
+@bot.event
+async def on_message(ctx):
+    nb = random.randint(1, 250)
+    if os.name == "nt":
+        folder = str(os.path.abspath(__file__).removesuffix("\\main.py") + "\\media")
+        meme = folder + "\\ragebait.jpg"
+    else:
+        folder = str(os.path.abspath(__file__).removesuffix("/main.py") + "/media")
+        meme = folder + "/ragebait.jpg"
+    if nb == 1:
+        await ctx.reply(file=discord.File(meme))
+
 # When bot is ready
 @bot.event
 async def on_ready():
