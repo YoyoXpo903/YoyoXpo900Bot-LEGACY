@@ -76,7 +76,7 @@ async def help(ctx):
         await ctx.author.send(
             "# **===  sendAs  ===**\n"
             "\n"
-            "Format : `$>sendAs [username] | [content] | [noDelete] | [customPfp]`\n"
+            "Usage : `$>sendAs [username] | [content] | [noDelete] | [customPfp]`\n"
             "`username` : The username that will be sent as.\n"
             "`content` : The content of the message (text only)\n"
             "`noDelete` : \"true\" or \"false\" : true = your original message won't get deleted. Optional argumen.t\n"
