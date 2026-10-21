@@ -158,7 +158,8 @@ async def help(ctx):
 
     # else
     else:
-        await ctx.reply(f"Unknown command : `{cmd}`")
+        if cmd: 
+            await ctx.reply(f"Unknown command : `{cmd}`")
 
 # The actually cool stuff
 
