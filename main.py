@@ -330,6 +330,7 @@ async def meme(ctx):
 # literally just ragebait
 @bot.event
 async def on_message(ctx):
+    # random ragebait
     nb = random.randint(1, 250)
     if os.name == "nt":
         folder = str(os.path.abspath(__file__).removesuffix("\\main.py") + "\\media")
@@ -339,6 +340,16 @@ async def on_message(ctx):
         meme = folder + "/ragebait.jpg"
     if nb == 1:
         await ctx.reply(file=discord.File(meme))
+
+    # reply to self
+    msg = ""
+    if ctx.reference and ctx.reference.message_id:
+        msg = await ctx.channel.fetch_message(ctx.reference.message_id)
+
+    if msg and msg.author.id == 1348357876430934067 and msg.content != "Hello, I am yu":
+        await ctx.reply("Hello, I am yu")
+
+    # anti nuclear explosion or smtng idfk
     await bot.process_commands(ctx)
 
 # When bot is ready
