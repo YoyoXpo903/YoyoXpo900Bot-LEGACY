@@ -233,6 +233,7 @@ async def meme(ctx):
 # literally just ragebait
 @bot.event
 async def on_message(ctx):
+    if str(ctx.message.content).startswith("$>"): return
     nb = random.randint(1, 250)
     if os.name == "nt":
         folder = str(os.path.abspath(__file__).removesuffix("\\main.py") + "\\media")
