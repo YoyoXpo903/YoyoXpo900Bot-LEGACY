@@ -62,7 +62,7 @@ async def help(ctx):
             "`$>help sendAs`\n"
             "`$>help meme`\n"
             "\n"
-            "Admin commands :\n"
+            "**Admin commands** :\n"
             "`$>help setHook`\n"
             "`$>help setLogging`\n"
             "`$>help setMemes`"
@@ -97,7 +97,7 @@ async def help(ctx):
             "*If you send 2 messages in a row with the same username and that no other messages are sent in-between, they will share the same pfp no matter what. I can't do anything about it, that's how discord works.*"
         )
     # meme
-    if cmd == "meme":
+    elif cmd == "meme":
         if not ctx.guild is None:
             await ctx.reply("Please check your DMs for help message.")
         await ctx.author.send(
@@ -108,7 +108,7 @@ async def help(ctx):
             "Sends you a random meme.\n"
         )
     # setHook
-    if cmd == "setHook":
+    elif cmd == "setHook":
         if not ctx.guild is None:
             await ctx.reply("Please check your DMs for help message.")
         await ctx.author.send(
@@ -120,7 +120,7 @@ async def help(ctx):
             "Changes or sets this channel's webhook url (for the $>sendAs command)\n"
         )
     # setLogging
-    if cmd == "setLogging":
+    elif cmd == "setLogging":
         if not ctx.guild is None:
             await ctx.reply("Please check your DMs for help message.")
         await ctx.author.send(
@@ -131,7 +131,7 @@ async def help(ctx):
             "Sets the logging channel to current channel.\n"
         )
     # setMemes
-    if cmd == "setMemes":
+    elif cmd == "setMemes":
         if not ctx.guild is None:
             await ctx.reply("Please check your DMs for help message.")
         await ctx.author.send(
@@ -144,7 +144,7 @@ async def help(ctx):
 
     ################### TEMPLATE
     # commandName
-    # if cmd == "commandName":
+    # elif cmd == "commandName":
     #     if not ctx.guild is None:
     #         await ctx.reply("Please check your DMs for help message.")
     #     await ctx.author.send(
@@ -155,6 +155,10 @@ async def help(ctx):
     #         "\n"
     #         "Other stuff here\n"
     #     )
+
+    # else
+    else:
+        await ctx.reply(f"Unknown command : `{cmd}`")
 
 # The actually cool stuff
 
