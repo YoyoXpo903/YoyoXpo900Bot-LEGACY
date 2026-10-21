@@ -242,6 +242,7 @@ async def on_message(ctx):
         meme = folder + "/ragebait.jpg"
     if nb == 1:
         await ctx.reply(file=discord.File(meme))
+    await bot.process_commands(ctx)
 
 # When bot is ready
 @bot.event
