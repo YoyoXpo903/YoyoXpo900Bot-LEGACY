@@ -43,26 +43,118 @@ async def purge(ctx, amount):
         except ValueError:
             await ctx.reply("Please input a valid integer number or else I will fucking nuke your ass")
 
-# Help command
+# help command
 @bot.command()
 async def help(ctx):
-    if not ctx.guild is None:
-        await ctx.reply("Help messsage is so fucking long you recieved it in your DMs.")
-    await ctx.author.send("# **===  Help  ===**\n"
-    "\n"
-    "*Discamer : this bot is running on hopes and dreams. Do pretty much anything you're not supposed to and it won't work at all.*\n"
-    "```$>sendAs The Wind | Yo bro mb this one's one me```\n"
-    "^^^^  The above command will send the message \"Yo bro mb this one's one me\" with the username \"The Wind\"\n"
-    " \n"
-    "```$>sendAs The Wind | Yo bro mb this one's one me | true```\n"
-    "^^^^  The above command is pretty much the same as the previous one, except that this time it won't delete your original message.\n"
-    "*Set it to anything else than \"true\" and it will still delete your message.*\n"
-    "\n"
-    "```$>sendAs The Wind | Yo bro mb this one's one me | true | true```\n"
-    "^^^^  The above command is the same as the previous one, but this one will use whatever the first integration to your message is and use it as pfp.\n"
-    "*If the first integration is not an image, nuclear explosion.*\n"
-    "*If you send 2 messages in a row with the same username and that no other messages are sent in-between, they will share the same pfp no matter what.*"
-    )
+    cmd = str(ctx.message.content).removeprefix("$>help").removeprefix(" ")
+
+    # general help
+    if str(ctx.message.content).strip() == "$>help":
+        if not ctx.guild is None:
+            await ctx.reply("Please check your DMs for help message.")
+        await ctx.author.send(
+            "# **===  Help  ===**\n"
+            "\n"
+            "*Discamer : this bot is running on hopes and dreams. Do pretty much anything you're not supposed to and it won't work at all.*\n"
+            "\n"
+            "Use `$>help [command]` to get help for any of the following commands :\n"
+            "**User commands :**\n"
+            "`$>help sendAs`\n"
+            "`$>help meme`\n"
+            "\n"
+            "Admin commands :\n"
+            "`$>help setHook`\n"
+            "`$>help setLogging`\n"
+            "`$>help setMemes`"
+        )
+
+    # per-command help
+    # sendAs
+    if cmd == "sendAs":
+        if not ctx.guild is None:
+            await ctx.reply("Please check your DMs for help message.")
+        await ctx.author.send(
+            "# **===  sendAs  ===**\n"
+            "\n"
+            "Format : `$>sendAs [username] | [content] | [noDelete] | [customPfp]`\n"
+            "`username` : The username that will be sent as.\n"
+            "`content` : The content of the message (text only)\n"
+            "`noDelete` : \"true\" or \"false\" : true = your original message won't get deleted. Optional argumen.t\n"
+            "`customPfp` : \"true\" or \"false\" : true = the first integration of your message will be used as profile picture. Optional argument.\n"
+            "\n"
+            "**====== Exemples : ======**\n"
+            "\n"
+            "```$>sendAs The Wind | Yo bro mb this one's one me```\n"
+            "^^^^  The above command will send the message \"Yo bro mb this one's one me\" with the username \"The Wind\"\n"
+            " \n"
+            "```$>sendAs The Wind | Yo bro mb this one's one me | true```\n"
+            "^^^^  The above command is pretty much the same as the previous one, except that this time it won't delete your original message.\n"
+            "*Set it to anything else than \"true\" and it will still delete your message.*\n"
+            "\n"
+            "```$>sendAs The Wind | Yo bro mb this one's one me | true | true```\n"
+            "^^^^  The above command is the same as the previous one, but this one will use whatever the first integration to your message is and use it as pfp.\n"
+            "*If the first integration is not an image, nuclear explosion.*\n"
+            "*If you send 2 messages in a row with the same username and that no other messages are sent in-between, they will share the same pfp no matter what. I can't do anything about it, that's how discord works.*"
+        )
+    # meme
+    if cmd == "meme":
+        if not ctx.guild is None:
+            await ctx.reply("Please check your DMs for help message.")
+        await ctx.author.send(
+            "# **===  meme  ===**\n"
+            "\n"
+            "Usage : `$>meme`\n"
+            "\n"
+            "Sends you a random meme.\n"
+        )
+    # setHook
+    if cmd == "setHook":
+        if not ctx.guild is None:
+            await ctx.reply("Please check your DMs for help message.")
+        await ctx.author.send(
+            "# **===  setHook  ===**\n"
+            "\n"
+            "Usage : `$>setHook [url]`\n"
+            "`url` : webhook url\n"
+            "\n"
+            "Changes or sets this channel's webhook url (for the $>sendAs command)\n"
+        )
+    # setLogging
+    if cmd == "setLogging":
+        if not ctx.guild is None:
+            await ctx.reply("Please check your DMs for help message.")
+        await ctx.author.send(
+            "# **===  setLogging  ===**\n"
+            "\n"
+            "Usage : `$>setLogging`\n"
+            "\n"
+            "Sets the logging channel to current channel.\n"
+        )
+    # setMemes
+    if cmd == "setMemes":
+        if not ctx.guild is None:
+            await ctx.reply("Please check your DMs for help message.")
+        await ctx.author.send(
+            "# **===  setMemes  ===**\n"
+            "\n"
+            "Usage : `$>setMemes`\n"
+            "\n"
+            "Sets the faily  meme channel to current channel.\n"
+        )
+
+    ################### TEMPLATE
+    # commandName
+    # if cmd == "commandName":
+    #     if not ctx.guild is None:
+    #         await ctx.reply("Please check your DMs for help message.")
+    #     await ctx.author.send(
+    #         "# **===  commandName  ===**\n"
+    #         "\n"
+    #         "Usage : `$>commandName [arg]`\n"
+    #         "`arg` : description\n"
+    #         "\n"
+    #         "Other stuff here\n"
+    #     )
 
 # The actually cool stuff
 
@@ -72,7 +164,7 @@ async def setHook(ctx):
     if not ctx.author.guild_permissions.manage_webhooks:
         await ctx.reply("Fuck no bitch you dont have the required perms to do that")
     else:
-        url = ctx.message.content.removeprefix("$>setHook ").strip()
+        url = ctx.mesage.content.removeprefix("$>setHook ").strip()
 
         with open("saved.json", "r") as file:
             data = json.load(file)
@@ -233,7 +325,6 @@ async def meme(ctx):
 # literally just ragebait
 @bot.event
 async def on_message(ctx):
-    if str(ctx.message.content).startswith("$>"): return
     nb = random.randint(1, 250)
     if os.name == "nt":
         folder = str(os.path.abspath(__file__).removesuffix("\\main.py") + "\\media")
