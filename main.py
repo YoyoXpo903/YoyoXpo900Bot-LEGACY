@@ -57,15 +57,10 @@ async def help(ctx):
             "\n"
             "*Discamer : this bot is running on hopes and dreams. Do pretty much anything you're not supposed to and it won't work at all.*\n"
             "\n"
-            "Use `$>help [command]` to get help for any of the following commands :\n"
+            "**Use `$>help [command]` to get help for any of the following commands :**\n"
             "**User commands :**\n"
             "`$>help sendAs`\n"
             "`$>help meme`\n"
-            "\n"
-            "**Admin commands** :\n"
-            "`$>help setHook`\n"
-            "`$>help setLogging`\n"
-            "`$>help setMemes`"
         )
 
     # per-command help
@@ -106,40 +101,6 @@ async def help(ctx):
             "Usage : `$>meme`\n"
             "\n"
             "Sends you a random meme.\n"
-        )
-    # setHook
-    elif cmd == "setHook":
-        if not ctx.guild is None:
-            await ctx.reply("Please check your DMs for help message.")
-        await ctx.author.send(
-            "# **===  setHook  ===**\n"
-            "\n"
-            "Usage : `$>setHook [url]`\n"
-            "`url` : webhook url\n"
-            "\n"
-            "Changes or sets this channel's webhook url (for the $>sendAs command)\n"
-        )
-    # setLogging
-    elif cmd == "setLogging":
-        if not ctx.guild is None:
-            await ctx.reply("Please check your DMs for help message.")
-        await ctx.author.send(
-            "# **===  setLogging  ===**\n"
-            "\n"
-            "Usage : `$>setLogging`\n"
-            "\n"
-            "Sets the logging channel to current channel.\n"
-        )
-    # setMemes
-    elif cmd == "setMemes":
-        if not ctx.guild is None:
-            await ctx.reply("Please check your DMs for help message.")
-        await ctx.author.send(
-            "# **===  setMemes  ===**\n"
-            "\n"
-            "Usage : `$>setMemes`\n"
-            "\n"
-            "Sets the faily  meme channel to current channel.\n"
         )
 
     ################### TEMPLATE
@@ -322,6 +283,7 @@ async def meme(ctx):
         folder = str(os.path.abspath(__file__).removesuffix("/main.py") + "/memes")
         meme = folder + "/" + random.choice(os.listdir(folder))
     await ctx.reply(file=discord.File(meme))
+
 
 # on message sent
 @bot.event
