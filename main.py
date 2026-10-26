@@ -335,7 +335,13 @@ async def on_message(ctx):
         else:
             folder = str(os.path.abspath(__file__).removesuffix("/main.py") + "/media")
             meme = folder + "/ragebait.jpg"
-        await ctx.reply(file=discord.File(meme))
+        nb2 = random.randint(1,3)
+        if nb2 == 1:
+            await ctx.reply(file=discord.File(meme))
+        elif nb2 == 2:
+            await ctx.reply("No.")
+        elif nb2 == 3:
+            await ctx.reply("Womp Womp")
 
     # reply to self
     msg = ""
