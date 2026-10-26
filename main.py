@@ -167,7 +167,7 @@ async def setHook(ctx):
     if not ctx.author.guild_permissions.manage_webhooks:
         await ctx.reply("Nuh uh you don't have the perms to do that chucklenuts")
     else:
-        url = ctx.mesage.content.removeprefix("$>setHook ").strip()
+        url = ctx.message.content.removeprefix("$>setHook ").strip()
 
         with open("saved.json", "r") as file:
             data = json.load(file)
@@ -186,7 +186,7 @@ async def setHook(ctx):
         with open("saved.json", "w") as file:
             json.dump(data, file, indent=4)
 
-        await ctx.reply("Successfully changed webhook URL")
+        await ctx.reply("Successfully changed webhook URL for this channel.")
 
     await ctx.message.delete()
 
