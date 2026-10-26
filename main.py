@@ -284,6 +284,31 @@ async def meme(ctx):
         meme = folder + "/" + random.choice(os.listdir(folder))
     await ctx.reply(file=discord.File(meme))
 
+# # set webhook url for the heavy is ded
+# @bot.command()
+# async def setHeavyUrl(ctx, url):
+#     print("done")
+#     # url = str(ctx.message.content).removeprefix("$>setHeavyUrl").strip()
+#     with open("saved.json", "r") as file:
+#         data = json.load(file)
+#     data[str(ctx.guild.id)]["channels"][str(ctx.channel.id)]["meme"] = url
+#     with open("saved.json", "w") as file:
+#         json.dump(data, file, indent=4)
+#     await ctx.reply("Succesfully changed webhook url for this channel.")
+
+# # the heavy is ded :OOOOO
+# @bot.command()
+# async def heavy(ctx):
+#     with open("saved.json", "r") as file:
+#         data = json.load(file)
+#     pfp = discord.File("media/the_heavy.png")
+#     webhook_data = {
+#         "username": "The Heavy",
+#         "content": "I am ded :O",
+#         "avatar_url": pfp
+#     }
+#     WEBHOOK_URL = data[ctx.guild.id]["channels"][ctx.channel.id]["meme"]
+#     requests.post(WEBHOOK_URL, json=webhook_data)
 
 # on message sent
 @bot.event
