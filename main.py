@@ -310,6 +310,20 @@ async def meme(ctx):
 #     WEBHOOK_URL = data[ctx.guild.id]["channels"][ctx.channel.id]["meme"]
 #     requests.post(WEBHOOK_URL, json=webhook_data)
 
+funny_messages = [
+    "I choose to blame it on the governement",
+    "its the taxes's fault",
+    "Yes",
+    "No",
+    "I call that a skill issue",
+    "Lemme sleep man",
+    "How was the fall?",
+    "giggity",
+    "https://www.youtube.com/watch?v=STQgzwBpYng",
+    "I think its a cannon event",
+    "𓃭𓋴𓃌𓅲𓃭𓇋𓄿𓅲𓃭𓋴𓄿𓅲𓃭𓋴𓃌𓅲𓇋𓎢𓃌𓏏𓃭𓇋𓃌𓎼𓃭𓇋𓃌𓅲𓈇"
+]
+
 # on message sent
 @bot.event
 async def on_message(ctx):
@@ -330,15 +344,10 @@ async def on_message(ctx):
         elif nb2 == 3:
             await ctx.reply("Womp Womp")
 
-    # reply to self
-    msg = ""
-    if ctx.reference and ctx.reference.message_id:
-        msg = await ctx.channel.fetch_message(ctx.reference.message_id)
-
-    if msg and msg.author.id == 1348357876430934067 and msg.content != "Hello, I am yu":
-        await ctx.reply("Hello, I am yu")
-
+    if f"<@{str(bot.user.id)}>" in str(ctx.content):
+        await ctx.reply(funny_messages[random.randint(0, (len(funny_messages)-1))])
     # anti nuclear explosion or smtng idfk
+    # WARNING : DO NOT ACCIDENTALLY DELETE THIS OR ELSE BOT GO KABOOM
     await bot.process_commands(ctx)
 
 # When bot is ready
