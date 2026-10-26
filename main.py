@@ -363,4 +363,6 @@ async def on_ready():
 # start bot
 with open("token.json") as file:
     data = json.load(file)
-    bot.run(data["token"])
+    TOKEN = data["token"]
+
+bot.run(TOKEN)
