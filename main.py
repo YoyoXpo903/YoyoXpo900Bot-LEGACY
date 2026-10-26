@@ -32,7 +32,7 @@ async def startCooldown():
 @bot.event
 async def on_command_error(ctx, error):
     if isinstance(error, commands.CommandNotFound):
-        await ctx.reply("Command not found. This command either doesn't exist, or you're a fucking moron and wrote it wrong")
+        await ctx.reply("Command not found. This command either doesn't exist, or you spelled it wrong.")
 
 # Purge
 @bot.command()
@@ -161,13 +161,11 @@ async def help(ctx):
         if cmd: 
             await ctx.reply(f"Unknown command : `{cmd}`")
 
-# The actually cool stuff
-
 # configure webhook
 @bot.command()
 async def setHook(ctx):
     if not ctx.author.guild_permissions.manage_webhooks:
-        await ctx.reply("Fuck no bitch you dont have the required perms to do that")
+        await ctx.reply("Nuh uh you don't have the perms to do that chucklenuts")
     else:
         url = ctx.mesage.content.removeprefix("$>setHook ").strip()
 
@@ -180,10 +178,10 @@ async def setHook(ctx):
         if serverID not in data:
             data[serverID] = {}
 
-        if channelID not in data[serverID]:
-            data[serverID][channelID] = {}
+        if channelID not in data[serverID]["channels"]:
+            data[serverID]["channels"][channelID] = {}
 
-        data[serverID][channelID]["url"] = url 
+        data[serverID]["channels"][channelID]["url"] = url 
 
         with open("saved.json", "w") as file:
             json.dump(data, file, indent=4)
@@ -220,9 +218,7 @@ async def sendAs(ctx):
         cooldown_data[guildIdString] = {}
 
     if userIdString in cooldown_data[guildIdString]:
-        await ctx.reply(
-            f"<@{ctx.author.id}> you are on cooldown, please wait a little bit."
-        )
+        await ctx.reply(f"<@{ctx.author.id}> you are on cooldown, please wait a little bit.")
         return
 
     # get args
@@ -245,7 +241,7 @@ async def sendAs(ctx):
     # webhook stuff
     with open("saved.json", "r") as file:
         hook_data = json.load(file)
-    WEBHOOK_URL = hook_data[guildIdString][str(ctx.channel.id)]["url"]
+    WEBHOOK_URL = hook_data[guildIdString]["channels"][str(ctx.channel.id)]["url"]
     requests.post(WEBHOOK_URL, json=webhook_data)
 
     # Put user on cooldown
@@ -279,7 +275,7 @@ async def sendAs(ctx):
     if no_delete != "true":
         await ctx.message.delete()
 
-# daily memez (set channel)
+# set channel for daily meme
 @bot.command()
 async def setMemes(ctx):
     if not ctx.author.name == "yoyoxpo903": 
@@ -293,7 +289,7 @@ async def setMemes(ctx):
         await ctx.reply("Succesfully changed memez channel")
         await ctx.message.delete()
 
-# memez of the day
+# send meme of the day
 @tasks.loop(seconds=1)
 async def memezTimer():
     with open("saved.json", "r") as file:
@@ -316,7 +312,7 @@ async def memezTimer():
     with open("saved.json", "w") as file:
         json.dump(data, file, indent=4)
 
-# send meme
+# send meme command 
 @bot.command()
 async def meme(ctx):
     if os.name == "nt":
@@ -327,7 +323,7 @@ async def meme(ctx):
         meme = folder + "/" + random.choice(os.listdir(folder))
     await ctx.reply(file=discord.File(meme))
 
-# literally just ragebait
+# on message sent
 @bot.event
 async def on_message(ctx):
     # random ragebait
@@ -367,6 +363,4 @@ async def on_ready():
 # start bot
 with open("token.json") as file:
     data = json.load(file)
-    TOKEN = data["token"]
-
-bot.run(TOKEN)
+    bot.run(data["token"])
