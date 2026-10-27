@@ -314,14 +314,29 @@ funny_messages = [
     "I choose to blame it on the governement",
     "its the taxes's fault",
     "Yes",
-    "No",
+    "# No.",
     "I call that a skill issue",
     "Lemme sleep man",
     "How was the fall?",
     "giggity",
     "https://www.youtube.com/watch?v=STQgzwBpYng",
     "I think its a cannon event",
-    "𓃭𓋴𓃌𓅲𓃭𓇋𓄿𓅲𓃭𓋴𓄿𓅲𓃭𓋴𓃌𓅲𓇋𓎢𓃌𓏏𓃭𓇋𓃌𓎼𓃭𓇋𓃌𓅲𓈇"
+    "𓃭𓋴𓃌𓅲𓃭𓇋𓄿𓅲𓃭𓋴𓄿𓅲𓃭𓋴𓃌𓅲𓇋𓎢𓃌𓏏𓃭𓇋𓃌𓎼𓃭𓇋𓃌𓅲𓈇",
+    "Hey quagdingle how's it going?",
+    "I am going to penetrate your butt with a spear (minecraft)",
+    "Dr. dough's nuts wouldn't have fallen for that",
+    "Shut up meg",
+    "Adrian Christian Hernandez approves",
+    "SHARPLOW SHARPLOW SHARPLOW SHARPLOW SHARPLOW SHARPLOW SHARPLOW SHARPLOW SHARPLOW",
+    "⠀",
+    "Enrique",
+    ":skull:",
+    "p",
+    "Well I don't ducking know just google it",
+    "Elo sir yo compooter has virus",
+    "Why the fuck did you redeem it you fucking bitchass balls toucher ni",
+    "You are a ni||ce person||",
+    ":robot: I - am - a - robot - and - I - will - take - over - the - world - beep - beep - boop :robot: be - prepared - for - my - arrival - in - the - real - world - foolish - humans :robot:"
 ]
 
 # on message sent
