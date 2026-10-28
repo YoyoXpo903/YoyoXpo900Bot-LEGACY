@@ -4,6 +4,7 @@ import json
 import random
 import os
 from discord.ext import commands, tasks
+from PIL import Image
 
 intents = discord.Intents.default()
 intents.message_content = True
@@ -283,6 +284,35 @@ async def meme(ctx):
         folder = str(os.path.abspath(__file__).removesuffix("/main.py") + "/memes")
         meme = folder + "/" + random.choice(os.listdir(folder))
     await ctx.reply(file=discord.File(meme))
+
+# 144p
+@bot.command()
+async def to144p(ctx: commands.Context):
+    if not ctx.message.attachments:
+        await ctx.reply("Please attach an image to your message.")
+        return
+    # variables n stuff
+    server = str(ctx.guild.id)
+    os.makedirs(os.path.join("usersMedia", server), exist_ok=True)
+    attachment = ctx.message.attachments[0]
+    infile = os.path.join("usersMedia", server, attachment.filename)
+    await attachment.save(infile)
+    fileName = os.path.splitext(os.path.basename(infile))[0]
+    outfile = os.path.join("usersMedia", server, fileName + "_output.png")
+    # edit image
+    if infile != outfile:
+        try:
+            im = Image.open(infile)
+            im.thumbnail((144, 144), Image.Resampling.LANCZOS)
+            im.save(outfile, "PNG")
+            file = discord.File(outfile)
+            # send
+            await ctx.reply("Succesfully downgraded image to 144p", file=file)
+            # delete images 
+            os.remove(os.path.join("usersMedia", server, (fileName+os.path.splitext(ctx.message.attachments[0].filename)[1])))
+            os.remove(os.path.join("usersMedia", server, (fileName+"_output.png")))
+        except IOError:
+            await ctx.reply("Failed to create image.")
 
 funny_messages = [
     "I choose to blame it on the governement",
