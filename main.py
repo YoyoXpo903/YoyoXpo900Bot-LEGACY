@@ -336,7 +336,11 @@ funny_messages = [
     "Elo sir yo compooter has virus",
     "Why the fuck did you redeem it you fucking bitchass balls toucher ni",
     "You are a ni||ce person||",
-    ":robot: I - am - a - robot - and - I - will - take - over - the - world - beep - beep - boop :robot: be - prepared - for - my - arrival - in - the - real - world - foolish - humans :robot:"
+    ":robot: I - am - a - robot - and - I - will - take - over - the - world - beep - beep - boop :robot: be - prepared - for - my - arrival - in - the - real - world - foolish - humans :robot:",
+    "Hello mario :D",
+    "Hey stinky",
+    "A bipolar bipolar bi polar bear is a bear with mood swaps, an ability to survive in both the arctic and antartic, and an equal sexual desire for both males and females.",
+    "Linga guligulig ram sam lingagu lingagu linga guli guli ram sam lingagu lingagu"
 ]
 
 # on message sent
