@@ -62,6 +62,7 @@ async def help(ctx):
             "**User commands :**\n"
             "`$>help sendAs`\n"
             "`$>help meme`\n"
+            "$>help to144p`"
         )
 
     # per-command help
@@ -102,6 +103,18 @@ async def help(ctx):
             "Usage : `$>meme`\n"
             "\n"
             "Sends you a random meme.\n"
+        )
+    # to144p
+    elif cmd == "to144p":
+        if not ctx.guild is None:
+            await ctx.reply("Please check your DMs for help message.")
+        await ctx.author.send(
+            "# **===  to144p  ===**\n"
+            "\n"
+            "Usage : `$>to144p`\n"
+            "\n"
+            "Use command alongside sending an image to turn that image 144p.\n"
+            "Great for memes."
         )
 
     ################### TEMPLATE
