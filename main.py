@@ -31,13 +31,13 @@ async def startCooldown():
 
 # In case u make a command that doesnt exist
 @bot.event
-async def on_command_error(ctx, error):
+async def on_command_error(ctx: commands.Context, error):
     if isinstance(error, commands.CommandNotFound):
         await ctx.reply("Command not found. This command either doesn't exist, or you spelled it wrong.")
 
 # Purge
 @bot.command()
-async def purge(ctx, amount):
+async def purge(ctx: commands.Context, amount):
     if ctx.author.guild_permissions.manage_messages:
         try:
             await ctx.channel.purge(limit=int(amount) + 1)
@@ -46,7 +46,7 @@ async def purge(ctx, amount):
 
 # help command
 @bot.command()
-async def help(ctx):
+async def help(ctx: commands.Context):
     cmd = str(ctx.message.content).removeprefix("$>help").removeprefix(" ")
 
     # general help
@@ -138,7 +138,7 @@ async def help(ctx):
 
 # configure webhook
 @bot.command()
-async def setHook(ctx):
+async def setHook(ctx: commands.Context):
     if not ctx.author.guild_permissions.manage_webhooks:
         await ctx.reply("Nuh uh you don't have the perms to do that chucklenuts")
     else:
@@ -167,7 +167,7 @@ async def setHook(ctx):
 
 # set logging channel
 @bot.command()
-async def setLogging(ctx):
+async def setLogging(ctx: commands.Context):
     if ctx.author.name == "yoyoxpo903":
         with open("saved.json", "r") as file:
             data = json.load(file)
@@ -181,7 +181,7 @@ async def setLogging(ctx):
 
 # send as
 @bot.command()
-async def sendAs(ctx):
+async def sendAs(ctx: commands.Context):
     guildIdString = str(ctx.guild.id)
     userIdString = str(ctx.author.id)
 
@@ -252,7 +252,7 @@ async def sendAs(ctx):
 
 # set channel for daily meme
 @bot.command()
-async def setMemes(ctx):
+async def setMemes(ctx: commands.Context):
     if not ctx.author.name == "yoyoxpo903": 
         await ctx.reply("Nuh uh no perms chucklenuts")
     else: 
@@ -263,6 +263,22 @@ async def setMemes(ctx):
             json.dump(data, file, indent=4)
         await ctx.reply("Succesfully changed memez channel")
         await ctx.message.delete()
+
+# set channel for uptime/downtime stuff
+@bot.command()
+async def setDowntime(ctx: commands.Context):
+    if not ctx.author.id == 1109722931774357528:
+        await ctx.reply("Nuh uh no perms buddy!")
+        return
+    else:
+        with open("saved.json", "r") as file:
+            data = json.load(file)
+        server = str(ctx.guild.id)
+        channel = str(ctx.channel.id)
+        data[server]["uptime_channel"] = channel
+        with open("saved.json", "w") as file:
+            json.dump(data, file, indent=4)
+        await ctx.reply("Succesfully changed channel.")
 
 # send meme of the day
 @tasks.loop(seconds=1)
@@ -289,7 +305,7 @@ async def memezTimer():
 
 # send meme command 
 @bot.command()
-async def meme(ctx):
+async def meme(ctx: commands.Context):
     if os.name == "nt":
         folder = str(os.path.abspath(__file__).removesuffix("\\main.py") + "\\memes")
         meme = folder + "\\" + random.choice(os.listdir(folder))
@@ -384,7 +400,7 @@ funny_messages = [
 
 # on message sent
 @bot.event
-async def on_message(ctx):
+async def on_message(ctx: commands.Context):
     # random ragebait
     nb = random.randint(1, 200)
     if nb == 1:
@@ -419,6 +435,19 @@ async def on_ready():
     memezTimer.start()
     # say hello
     print(f"\033[1;49;31m> Succesfully started bot as \033[34m{bot.user} \033[1;49;31m! <\033[40m")
+    
+    # send started message
+    with open("saved.json", "r") as file:
+        data = json.load(file)
+    for server in data:
+        if "uptime_channel" in data[server]:
+            channel = bot.get_channel(int(data[server]["uptime_channel"]))
+            content = discord.Embed(
+                colour=discord.Color.from_rgb(61, 252, 3),
+                title="**Bot has started succesfully.**",
+                description="The bot has started succesfully."
+            )
+            await channel.send(embed=content)
 
 # start bot
 with open("token.json") as file:
@@ -426,3 +455,7 @@ with open("token.json") as file:
     TOKEN = data["token"]
 
 bot.run(TOKEN)
+
+# on_ready()
+# on_disconnect()
+# on_resumed()
