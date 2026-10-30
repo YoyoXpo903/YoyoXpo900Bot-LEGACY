@@ -289,7 +289,7 @@ async def meme(ctx):
 @bot.command()
 async def to144p(ctx: commands.Context):
     if not ctx.message.attachments:
-        await ctx.reply("Please attach an image to your message.")
+        await ctx.reply("Error : no valid attachement found.")
         return
     # variables n stuff
     server = str(ctx.guild.id)
@@ -299,20 +299,42 @@ async def to144p(ctx: commands.Context):
     await attachment.save(infile)
     fileName = os.path.splitext(os.path.basename(infile))[0]
     outfile = os.path.join("usersMedia", server, fileName + "_output.png")
+    outfile2 = os.path.join("usersMedia", server, fileName + "_output2.png")
     # edit image
     if infile != outfile:
         try:
-            im = Image.open(infile)
-            im.thumbnail((144, 144), Image.Resampling.LANCZOS)
-            im.save(outfile, "PNG")
-            file = discord.File(outfile)
+            # open image
+            im = Image.open(infile).convert("RGB")
+            # get W/H 
+            w1, h1 = im.size
+            ratio = (w1/h1)
+            if w1 > h1:
+                sW = 256
+                sH = int(256 / ratio)
+            else:
+                sH = 144
+                sW = int(144 * ratio)
+            # 144p
+            im1 = im.resize((sW, sH), Image.Resampling.LANCZOS)
+            im1.save(outfile, "PNG")
+            # back to the origins
+            im2 = Image.open(outfile)
+            im3 = im2.resize((w1, h1), Image.Resampling.BILINEAR)
+            im3.save(outfile2, "PNG")
             # send
-            await ctx.reply("Succesfully downgraded image to 144p", file=file)
-            # delete images 
-            os.remove(os.path.join("usersMedia", server, (fileName+os.path.splitext(ctx.message.attachments[0].filename)[1])))
-            os.remove(os.path.join("usersMedia", server, (fileName+"_output.png")))
-        except IOError:
-            await ctx.reply("Failed to create image.")
+            file = discord.File(outfile2)
+            await ctx.reply("Succesfully downgraded image resolution.", file=file)
+        except Exception as ex:
+            await ctx.reply(f"Failed to create image. Error code : {ex}")
+
+        # delete images 
+        finally:
+            if os.path.exists(infile):
+                os.remove(infile)
+            if os.path.exists(outfile):
+                os.remove(outfile)
+            if os.path.exists(outfile2):
+                os.remove(outfile2)
 
 funny_messages = [
     "I choose to blame it on the governement",
