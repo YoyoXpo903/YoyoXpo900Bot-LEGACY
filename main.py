@@ -4,6 +4,7 @@ import json
 import random
 import os
 import time
+import datetime
 from discord.ext import commands, tasks
 from PIL import Image
 
@@ -15,6 +16,10 @@ bot = commands.Bot(
     intents=intents,
     help_command=None
 )
+
+timer_start = time.perf_counter()
+timer_connect = None
+timer_started = None
 
 # bot id (to get after bot.run())
 botId = 0
@@ -418,42 +423,75 @@ async def on_message(ctx: commands.Context):
 
     if f"<@{str(bot.user.id)}>" in str(ctx.content):
         await ctx.reply(funny_messages[random.randint(0, (len(funny_messages)-1))])
-        
+
     # anti nuclear explosion or smtng idfk
     # WARNING : DO NOT ACCIDENTALLY DELETE THIS OR ELSE BOT GO KABOOM
     await bot.process_commands(ctx)
 
-# When bot is ready
+wakeup_messages = []
+
+# when bot connects to the DC gateway
 @bot.event
-async def on_ready():
-    # sync commands
-    bot.tree.clear_commands(guild=None)
-    await bot.tree.sync()
-    # start loops
-    startCooldown.start()
-    memezTimer.start()
-    # say hello
-    print(f"\033[1;49;31m> Succesfully started bot as \033[34m{bot.user} \033[1;49;31m! <\033[40m")
-    
+async def on_connect():
+    global timer_start
+    global timer_connect
+    global timer_started
+    timer_connect = time.perf_counter()
     # send started message
     with open("saved.json", "r") as file:
         data = json.load(file)
     for server in data:
         if "uptime_channel" in data[server]:
-            channel = bot.get_channel(int(data[server]["uptime_channel"]))
+            timer_connect = time.perf_counter()
+            channel = await bot.fetch_channel(int(data[server]["uptime_channel"]))
             content = discord.Embed(
                 colour=discord.Color.from_rgb(61, 252, 3),
-                title=f"**{bot.user.name} has started**",
-                description="The bot has started succesfully."
+                title=f"**{bot.user.name}  is starting...**",
+                description=f"""
+                    **---- Times: ----**
+                    [0]: 0ms
+                    [1]: {timer_connect - timer_start:.2f}s
+                    [2]: N/A
+
+                    [0]: Bot was started
+                    [1]: Bot connected to discord gateway succesfully
+                    [2]: Bot is ready to operate
+                    """
             )
             message = await channel.send(embed=content)
-            time.sleep(3)
-            content = discord.Embed(
+            wakeup_messages.append(message)
+
+# When bot is ready
+@bot.event
+async def on_ready():
+    global timer_start
+    global timer_connect
+    global timer_started
+    timer_started = time.perf_counter()
+    # sync commands
+    bot.tree.clear_commands(guild=None)
+    # start loops
+    startCooldown.start()
+    memezTimer.start()
+    # say hello to console
+    print(f"\033[1;49;31m> Succesfully started bot as \033[34m{bot.user} \033[1;49;31m! <\033[40m")
+    # say hello to everyone
+    for message in wakeup_messages:
+        content = discord.Embed(
                 colour=discord.Color.from_rgb(61, 252, 3),
-                title=f"**{bot.user.name} has started**",
-                description="The bot has started succesfully!!!!!!!!!!!!!!!!!!!!!!."
-            )
-            await message.edit(embed=content)
+                title=f"**{bot.user.name} has started sucesfully!**",
+                description=f"""
+                    **---- Times: ----**
+                    [0]: 0ms
+                    [1]: {timer_connect - timer_start:.2f}s
+                    [2]: {timer_started - timer_start:.2f}s
+
+                    [0]: Bot was started
+                    [1]: Bot connected to discord gateway succesfully
+                    [2]: Bot is ready to operate
+                """
+        )
+        await message.edit(embed=content)
 
 # start bot
 with open("token.json") as file:
@@ -462,7 +500,3 @@ with open("token.json") as file:
 
 bot.run(TOKEN)
 botId =  bot.user.id
-
-# on_ready()
-# on_disconnect()
-# on_resumed()
