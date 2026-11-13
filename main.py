@@ -65,7 +65,7 @@ async def help(ctx: commands.Context):
             "**User commands :**\n"
             "`$>help sendAs`\n"
             "`$>help meme`\n"
-            "$>help to144p`"
+            "`$>help to144p`"
         )
 
     # per-command help
