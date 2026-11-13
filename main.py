@@ -3,6 +3,7 @@ import requests
 import json
 import random
 import os
+import time
 from discord.ext import commands, tasks
 from PIL import Image
 
@@ -14,6 +15,9 @@ bot = commands.Bot(
     intents=intents,
     help_command=None
 )
+
+# bot id (to get after bot.run())
+botId = 0
 
 # cooldown (that we must define before the "when bot is ready")
 @tasks.loop(seconds=1)
@@ -28,12 +32,6 @@ async def startCooldown():
 
         with open("cooldown.json", "w") as file:
             json.dump(data, file, indent=4)
-
-# In case u make a command that doesnt exist
-@bot.event
-async def on_command_error(ctx: commands.Context, error):
-    if isinstance(error, commands.CommandNotFound):
-        await ctx.reply("Command not found. This command either doesn't exist, or you spelled it wrong.")
 
 # Purge
 @bot.command()
@@ -420,6 +418,7 @@ async def on_message(ctx: commands.Context):
 
     if f"<@{str(bot.user.id)}>" in str(ctx.content):
         await ctx.reply(funny_messages[random.randint(0, (len(funny_messages)-1))])
+        
     # anti nuclear explosion or smtng idfk
     # WARNING : DO NOT ACCIDENTALLY DELETE THIS OR ELSE BOT GO KABOOM
     await bot.process_commands(ctx)
@@ -444,10 +443,17 @@ async def on_ready():
             channel = bot.get_channel(int(data[server]["uptime_channel"]))
             content = discord.Embed(
                 colour=discord.Color.from_rgb(61, 252, 3),
-                title="**Bot has started succesfully.**",
+                title=f"**{bot.user.name} has started**",
                 description="The bot has started succesfully."
             )
-            await channel.send(embed=content)
+            message = await channel.send(embed=content)
+            time.sleep(3)
+            content = discord.Embed(
+                colour=discord.Color.from_rgb(61, 252, 3),
+                title=f"**{bot.user.name} has started**",
+                description="The bot has started succesfully!!!!!!!!!!!!!!!!!!!!!!."
+            )
+            await message.edit(embed=content)
 
 # start bot
 with open("token.json") as file:
@@ -455,6 +461,7 @@ with open("token.json") as file:
     TOKEN = data["token"]
 
 bot.run(TOKEN)
+botId =  bot.user.id
 
 # on_ready()
 # on_disconnect()
