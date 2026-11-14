@@ -23,6 +23,7 @@ timer_started = None
 # bot id (to get after bot.run())
 botId = 0
 
+# detect if yes or no bot can send messages
 def canSendMsg(ctx: commands.Context):
     if ctx.bot_permissions.send_messages:
         return True
