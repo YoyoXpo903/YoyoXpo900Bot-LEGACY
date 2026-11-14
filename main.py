@@ -81,7 +81,8 @@ async def help(ctx: commands.Context):
             "**User commands :**\n"
             "`$>help sendAs`\n"
             "`$>help meme`\n"
-            "`$>help to144p`"
+            "`$>help to144p`\n"
+            "`$>help dig`"
         )
 
     # per-command help
@@ -134,6 +135,17 @@ async def help(ctx: commands.Context):
             "\n"
             "Use command alongside sending an image to turn that image 144p.\n"
             "Great for memes."
+        )
+    # dig
+    elif cmd == "dig":
+        if not ctx.guild is None:
+            await ctx.reply("Please check your DMs for help message.")
+        await ctx.author.send(
+            "# **===  dig  ===**\n"
+            "\n"
+            "Usage : `$>dig`\n"
+            "\n"
+            "Dig some money with a small cooldown.\n"
         )
 
     ################### TEMPLATE
@@ -392,6 +404,129 @@ async def to144p(ctx: commands.Context):
             if os.path.exists(outfile2):
                 os.remove(outfile2)
 
+################# ECONOMY : BUY, SELL, OBTAIN, USE
+# main class
+class Economy:
+    def __init__(self):
+        with open("economy.json", "r") as file:
+            self.global_economy = json.load(file)
+
+    # add money
+    def add(self, server, User, amount):
+        # load money
+        with open("economy.json", "r") as file:
+            self.global_economy = json.load(file)
+
+        # create user variable
+        user = str(User).removeprefix("<@").removesuffix(">")
+
+        # add server if needed
+        if str(server) not in self.global_economy:
+            self.global_economy[str(server)] = {}
+
+        # add user if needed
+        if user not in self.global_economy[str(server)]:
+            self.global_economy[str(server)][user] = 0
+
+        # add money to user
+        self.global_economy[str(server)][user] += int(amount)
+
+        # save
+        with open("economy.json", "w") as file:
+            json.dump(self.global_economy, file, indent=4)
+
+    # charge money
+    def charge(self, server, User, amount):
+        # load money
+        with open("economy.json", "r") as file:
+            self.global_economy = json.load(file)
+
+        # create user variable
+        user = str(User).removeprefix("<@").removesuffix(">")
+
+        # add server if needed
+        if str(server) not in self.global_economy:
+            self.global_economy[str(server)] = {}
+
+        # add user if needed
+        if user not in self.global_economy[str(server)]:
+            self.global_economy[str(server)][user] = 0
+
+        # add money to user
+        self.global_economy[str(server)][user] -= int(amount)
+
+        # save
+        with open("economy.json", "w") as file:
+            json.dump(self.global_economy, file, indent=4)
+
+    # set money
+    def set(self, server, User, amount):
+        # load money
+        with open("economy.json", "r") as file:
+            self.global_economy = json.load(file)
+
+        # create user variable
+        user = str(User).removeprefix("<@").removesuffix(">")
+
+        # add server if needed
+        if str(server) not in self.global_economy:
+            self.global_economy[str(server)] = {}
+
+        # add user if needed
+        if user not in self.global_economy[str(server)]:
+            self.global_economy[str(server)][user] = 0
+
+        # add money to user
+        self.global_economy[str(server)][user] = int(amount)
+
+        # save
+        with open("economy.json", "w") as file:
+            json.dump(self.global_economy, file, indent=4)
+
+    def get_balance(self, server, User):
+        # load money
+        with open("economy.json", "r") as file:
+            self.global_economy = json.load(file)
+
+        # user
+        user = str(User).removeprefix("<@").removesuffix(">")
+
+        # if user is broke 
+        if not str(server) in self.global_economy: return 0
+        if not user in self.global_economy[str(server)]: return 0
+
+        # if user is NOT broke
+        return self.global_economy[str(server)][user]
+
+# summon class
+economy = Economy()
+
+# admin command : add money to user
+@bot.command()
+async def eco_give(ctx: commands.Context, user, amount):
+    if not ctx.author.name == "yoyoxpo903": return
+    s = ctx.guild.id
+    economy.add(s, user, amount)
+
+# admin command : remove money from user
+@bot.command()
+async def eco_rm(ctx: commands.Context, user, amount):
+    if not ctx.author.name == "yoyoxpo903": return
+    s = ctx.guild.id
+    if economy.get_balance(s, user) < int(amount) and canSendMsg(ctx):
+        await ctx.reply("Error : this user is too broke for that lmao")
+    else:
+        economy.charge(s, user, amount)
+        if canSendMsg(ctx):
+            await ctx.reply(f"This user has been charged {amount} coins succesfully!\nWhy did you do this bro this is not so kind :()")
+
+# admin command : set money of user
+@bot.command()
+async def eco_set(ctx: commands.Context, user, amount):
+    if not ctx.author.name == "yoyoxpo903": return
+    s = ctx.guild.id
+    economy.set(s, user, amount)
+
 # get money dig dig dig dig
 dig_cooldown = {}
 @bot.command()
@@ -412,8 +547,10 @@ async def dig(ctx: commands.Context):
     # id user is NOT on cooldown
     else:
         if canSendMsg(ctx):
-            dig_cooldown[serv][usrid] = 30
-            await ctx.reply("Dig Dig Dig Dig Dig")
+            dig_cooldown[serv][usrid] = 15
+            am = random.randint(15, 30)
+            await ctx.reply(f"You dug out {am} coins!")
+            economy.add(str(ctx.guild.id), str(ctx.author.id), am)
 
 # remove cooldown little at a time
 @tasks.loop(seconds=0.1)
