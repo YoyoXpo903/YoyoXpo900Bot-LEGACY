@@ -4,7 +4,6 @@ import json
 import random
 import os
 import time
-import datetime
 from discord.ext import commands, tasks
 from PIL import Image
 
@@ -24,6 +23,12 @@ timer_started = None
 # bot id (to get after bot.run())
 botId = 0
 
+def canSendMsg(ctx: commands.Context):
+    if ctx.bot_permissions.send_messages:
+        return True
+    else:
+        return False
+
 # cooldown (that we must define before the "when bot is ready")
 @tasks.loop(seconds=1)
 async def startCooldown():
@@ -38,18 +43,28 @@ async def startCooldown():
         with open("cooldown.json", "w") as file:
             json.dump(data, file, indent=4)
 
+# when command doesnt exist
+@bot.event
+async def on_command_error(ctx: commands.Context, error):
+    pass
+
 # Purge
 @bot.command()
 async def purge(ctx: commands.Context, amount):
+    if not ctx.bot_permissions.manage_messages: 
+        if canSendMsg(ctx):
+            await ctx.reply("I am missing permitions for that!")
     if ctx.author.guild_permissions.manage_messages:
         try:
             await ctx.channel.purge(limit=int(amount) + 1)
         except ValueError:
-            await ctx.reply("Please input a valid integer number or else I will fucking nuke your ass")
+            if canSendMsg(ctx):
+                await ctx.reply("Please input a valid integer number or else I will fucking nuke your ass")
 
 # help command
 @bot.command()
 async def help(ctx: commands.Context):
+    if not canSendMsg(ctx): return
     cmd = str(ctx.message.content).removeprefix("$>help").removeprefix(" ")
 
     # general help
@@ -143,7 +158,8 @@ async def help(ctx: commands.Context):
 @bot.command()
 async def setHook(ctx: commands.Context):
     if not ctx.author.guild_permissions.manage_webhooks:
-        await ctx.reply("Nuh uh you don't have the perms to do that chucklenuts")
+        if canSendMsg(ctx):
+            await ctx.reply("Nuh uh you don't have the perms to do that chucklenuts")
     else:
         url = ctx.message.content.removeprefix("$>setHook ").strip()
 
@@ -164,9 +180,8 @@ async def setHook(ctx: commands.Context):
         with open("saved.json", "w") as file:
             json.dump(data, file, indent=4)
 
-        await ctx.reply("Successfully changed webhook URL for this channel.")
-
-    await ctx.message.delete()
+        if canSendMsg(ctx):
+            await ctx.reply("Successfully changed webhook URL for this channel.")
 
 # set logging channel
 @bot.command()
@@ -180,7 +195,8 @@ async def setLogging(ctx: commands.Context):
         with open("saved.json", "w") as file:
             json.dump(data, file, indent=4)
 
-        await ctx.message.reply("Changed logging channel succesfully.")
+        if canSendMsg(ctx):
+            await ctx.message.reply("Changed logging channel succesfully.")
 
 # send as
 @bot.command()
@@ -195,7 +211,7 @@ async def sendAs(ctx: commands.Context):
     if guildIdString not in cooldown_data:
         cooldown_data[guildIdString] = {}
 
-    if userIdString in cooldown_data[guildIdString]:
+    if userIdString in cooldown_data[guildIdString] and canSendMsg(ctx):
         await ctx.reply(f"<@{ctx.author.id}> you are on cooldown, please wait a little bit.")
         return
 
@@ -257,20 +273,21 @@ async def sendAs(ctx: commands.Context):
 @bot.command()
 async def setMemes(ctx: commands.Context):
     if not ctx.author.name == "yoyoxpo903": 
-        await ctx.reply("Nuh uh no perms chucklenuts")
+        if canSendMsg(ctx):
+            await ctx.reply("Nuh uh no perms chucklenuts")
     else: 
         with open("saved.json", "r") as file:
             data = json.load(file)
         data[str(ctx.guild.id)]["memes_channel"] = str(ctx.channel.id)
         with open("saved.json", "w") as file:
             json.dump(data, file, indent=4)
-        await ctx.reply("Succesfully changed memez channel")
-        await ctx.message.delete()
+        if canSendMsg(ctx):
+            await ctx.reply("Succesfully changed memez channel")
 
 # set channel for uptime/downtime stuff
 @bot.command()
 async def setDowntime(ctx: commands.Context):
-    if not ctx.author.id == 1109722931774357528:
+    if not ctx.author.id == 1109722931774357528 and canSendMsg(ctx):
         await ctx.reply("Nuh uh no perms buddy!")
         return
     else:
@@ -281,7 +298,8 @@ async def setDowntime(ctx: commands.Context):
         data[server]["uptime_channel"] = channel
         with open("saved.json", "w") as file:
             json.dump(data, file, indent=4)
-        await ctx.reply("Succesfully changed channel.")
+        if canSendMsg(ctx):
+            await ctx.reply("Succesfully changed channel.")
 
 # send meme of the day
 @tasks.loop(seconds=1)
@@ -309,6 +327,7 @@ async def memezTimer():
 # send meme command 
 @bot.command()
 async def meme(ctx: commands.Context):
+    if not canSendMsg(ctx): return
     if os.name == "nt":
         folder = str(os.path.abspath(__file__).removesuffix("\\main.py") + "\\memes")
         meme = folder + "\\" + random.choice(os.listdir(folder))
@@ -320,6 +339,7 @@ async def meme(ctx: commands.Context):
 # 144p
 @bot.command()
 async def to144p(ctx: commands.Context):
+    if not canSendMsg(ctx): return
     if not ctx.message.attachments:
         await ctx.reply("Error : no valid attachement found.")
         return
@@ -404,6 +424,7 @@ funny_messages = [
 # on message sent
 @bot.event
 async def on_message(ctx: commands.Context):
+    if not canSendMsg(ctx): return
     # random ragebait
     nb = random.randint(1, 200)
     if nb == 1:
