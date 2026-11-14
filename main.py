@@ -520,7 +520,7 @@ async def eco_rm(ctx: commands.Context, user, amount):
     else:
         economy.charge(s, user, amount)
         if canSendMsg(ctx):
-            await ctx.reply(f"This user has been charged {amount} coins succesfully!\nWhy did you do this bro this is not so kind :()")
+            await ctx.reply(f"This user has been charged {amount} coins succesfully!\nWhy did you do this bro this is not so kind :(")
 
 # admin command : set money of user
 @bot.command()
