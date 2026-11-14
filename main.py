@@ -507,6 +507,8 @@ async def eco_give(ctx: commands.Context, user, amount):
     if not ctx.author.name == "yoyoxpo903": return
     s = ctx.guild.id
     economy.add(s, user, amount)
+    if canSendMsg(ctx):
+        await ctx.reply(f"Succesfully added {amount} coins to this user's balance!")
 
 # admin command : remove money from user
 @bot.command()
@@ -526,6 +528,8 @@ async def eco_set(ctx: commands.Context, user, amount):
     if not ctx.author.name == "yoyoxpo903": return
     s = ctx.guild.id
     economy.set(s, user, amount)
+    if canSendMsg(ctx):
+        await ctx.reply(f"Set this user's balance to {amount} coins succesfully!")
 
 # get money dig dig dig dig
 dig_cooldown = {}
