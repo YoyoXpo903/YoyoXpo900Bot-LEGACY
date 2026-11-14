@@ -3,6 +3,7 @@ testing.py
 saved.json
 cooldown.json
 embed.png
+money.json
 __pychache__/
 __pychache__/**
 *.pyc

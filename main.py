@@ -392,6 +392,38 @@ async def to144p(ctx: commands.Context):
             if os.path.exists(outfile2):
                 os.remove(outfile2)
 
+# get money dig dig dig dig
+dig_cooldown = {}
+@bot.command()
+async def dig(ctx: commands.Context):
+    serv = str(ctx.guild.id)
+    usrid = str(ctx.author.id)
+    # add server if needed
+    if serv not in dig_cooldown:
+        dig_cooldown[serv] = {}
+    # add user to cooldown list
+    if usrid not in dig_cooldown[serv]:
+        dig_cooldown[serv][usrid] = 0
+    # if user is on cooldown
+    if not dig_cooldown[serv][usrid] <= 0:
+        if canSendMsg(ctx):
+            await ctx.reply(f"You're in cooldown! Time left : {dig_cooldown[serv][usrid]}s")
+        return
+    # id user is NOT on cooldown
+    else:
+        if canSendMsg(ctx):
+            dig_cooldown[serv][usrid] = 30
+            await ctx.reply("Dig Dig Dig Dig Dig")
+
+# remove cooldown little at a time
+@tasks.loop(seconds=0.1)
+async def digCooldown():
+    for server in dig_cooldown:
+        for user in dig_cooldown[server]:
+            if dig_cooldown[server][user] > 0:
+                dig_cooldown[server][user] -= 0.1
+                dig_cooldown[server][user] = round(dig_cooldown[server][user], 1)
+
 funny_messages = [
     "I choose to blame it on the governement",
     "its the taxes's fault",
@@ -498,6 +530,7 @@ async def on_ready():
     # start loops
     startCooldown.start()
     memezTimer.start()
+    digCooldown.start()
     # say hello to console
     print(f"\033[1;49;31m> Succesfully started bot as \033[34m{bot.user} \033[1;49;31m! <\033[40m")
     # say hello to everyone
