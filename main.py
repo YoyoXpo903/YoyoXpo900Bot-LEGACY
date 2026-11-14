@@ -304,25 +304,28 @@ async def setDowntime(ctx: commands.Context):
 # send meme of the day
 @tasks.loop(seconds=1)
 async def memezTimer():
-    with open("saved.json", "r") as file:
-        data = json.load(file)
-    for item in data:
-        if "memez_timer" in data[item]:
-            data[item]["memez_timer"] += 1
-            if data[item]["memez_timer"] >= 86400 and data[item]["memes_channel"]:
+    try:
+        with open("saved.json", "r") as file:
+            data = json.load(file)
+        for item in data:
+            if "memez_timer" in data[item]:
+                data[item]["memez_timer"] += 1
+                if data[item]["memez_timer"] >= 86400:
+                    data[item]["memez_timer"] = 0
+                    channel = bot.get_channel( int(data[item]["memes_channel"]))
+                    if os.name == "nt":
+                        folder = str(os.path.abspath(__file__).removesuffix("\\main.py") + "\\memes")
+                        meme = folder + "\\" + random.choice(os.listdir(folder))
+                    else:
+                        folder = str(os.path.abspath(__file__).removesuffix("/main.py") + "/memes")
+                        meme = folder + "/" + random.choice(os.listdir(folder))
+                    await channel.send("Meme of the day :D ", file=discord.File(meme))
+            else:
                 data[item]["memez_timer"] = 0
-                channel = bot.get_channel( int(data[item]["memes_channel"]))
-                if os.name == "nt":
-                    folder = str(os.path.abspath(__file__).removesuffix("\\main.py") + "\\memes")
-                    meme = folder + "\\" + random.choice(os.listdir(folder))
-                else:
-                    folder = str(os.path.abspath(__file__).removesuffix("/main.py") + "/memes")
-                    meme = folder + "/" + random.choice(os.listdir(folder))
-                await channel.send("Meme of the day :D ", file=discord.File(meme))
-        else:
-            data[item]["memez_timer"] = 0
-    with open("saved.json", "w") as file:
-        json.dump(data, file, indent=4)
+        with open("saved.json", "w") as file:
+            json.dump(data, file, indent=4)
+    except KeyError:
+        pass
 
 # send meme command 
 @bot.command()
