@@ -423,10 +423,10 @@ funny_messages = [
 
 # on message sent
 @bot.event
-async def on_message(ctx: commands.Context):
-    if not canSendMsg(ctx): return
+async def on_message(message: discord.Message):
+    if not message.channel.permissions_for(message.guild.me).send_messages: return
     # random ragebait
-    nb = random.randint(1, 200)
+    nb = random.randint(1, 150)
     if nb == 1:
         if os.name == "nt":
             folder = str(os.path.abspath(__file__).removesuffix("\\main.py") + "\\media")
@@ -436,18 +436,18 @@ async def on_message(ctx: commands.Context):
             meme = folder + "/ragebait.jpg"
         nb2 = random.randint(1,3)
         if nb2 == 1:
-            await ctx.reply(file=discord.File(meme))
+            await message.reply(file=discord.File(meme))
         elif nb2 == 2:
-            await ctx.reply("No.")
+            await message.reply("No.")
         elif nb2 == 3:
-            await ctx.reply("Womp Womp")
+            await message.reply("Womp Womp")
 
-    if f"<@{str(bot.user.id)}>" in str(ctx.content):
-        await ctx.reply(funny_messages[random.randint(0, (len(funny_messages)-1))])
+    if f"<@{str(bot.user.id)}>" in str(message.content):
+        await message.reply(funny_messages[random.randint(0, (len(funny_messages)-1))])
 
     # anti nuclear explosion or smtng idfk
     # WARNING : DO NOT ACCIDENTALLY DELETE THIS OR ELSE BOT GO KABOOM
-    await bot.process_commands(ctx)
+    await bot.process_commands(message)
 
 wakeup_messages = []
 
