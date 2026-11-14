@@ -309,7 +309,7 @@ async def memezTimer():
     for item in data:
         if "memez_timer" in data[item]:
             data[item]["memez_timer"] += 1
-            if data[item]["memez_timer"] >= 86400:
+            if data[item]["memez_timer"] >= 86400 and data[item]["memes_channel"]:
                 data[item]["memez_timer"] = 0
                 channel = bot.get_channel( int(data[item]["memes_channel"]))
                 if os.name == "nt":
