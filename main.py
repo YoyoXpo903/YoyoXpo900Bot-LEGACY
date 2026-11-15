@@ -20,6 +20,15 @@ timer_start = time.perf_counter()
 timer_connect = None
 timer_started = None
 
+# admin users ID (can use admin commands)
+ADMINS = [
+    1109722931774357528,
+    1400554243508797641,
+    1348357876430934067,
+    1564211285112131586,
+    1557144655861129217
+]
+
 # bot id (to get after bot.run())
 botId = 0
 
@@ -52,7 +61,7 @@ async def on_command_error(ctx: commands.Context, error):
 # Purge
 @bot.command()
 async def purge(ctx: commands.Context, amount):
-    if not ctx.bot_permissions.manage_messages: 
+    if not ctx.bot_permissions.manage_messages or not ctx.author.id in ADMINS: 
         if canSendMsg(ctx):
             await ctx.reply("I am missing permitions for that!")
     if ctx.author.guild_permissions.manage_messages:
@@ -170,7 +179,7 @@ async def help(ctx: commands.Context):
 # configure webhook
 @bot.command()
 async def setHook(ctx: commands.Context):
-    if not ctx.author.guild_permissions.manage_webhooks:
+    if not ctx.author.guild_permissions.manage_webhooks or not ctx.author.id in ADMINS:
         if canSendMsg(ctx):
             await ctx.reply("Nuh uh you don't have the perms to do that chucklenuts")
     else:
@@ -199,7 +208,7 @@ async def setHook(ctx: commands.Context):
 # set logging channel
 @bot.command()
 async def setLogging(ctx: commands.Context):
-    if ctx.author.name == "yoyoxpo903":
+    if ctx.author.id in ADMINS:
         with open("saved.json", "r") as file:
             data = json.load(file)
 
@@ -285,7 +294,7 @@ async def sendAs(ctx: commands.Context):
 # set channel for daily meme
 @bot.command()
 async def setMemes(ctx: commands.Context):
-    if not ctx.author.name == "yoyoxpo903": 
+    if not ctx.author.id in ADMINS: 
         if canSendMsg(ctx):
             await ctx.reply("Nuh uh no perms chucklenuts")
     else: 
@@ -300,9 +309,8 @@ async def setMemes(ctx: commands.Context):
 # set channel for uptime/downtime stuff
 @bot.command()
 async def setDowntime(ctx: commands.Context):
-    if not ctx.author.id == 1109722931774357528 and canSendMsg(ctx):
+    if not ctx.author.id in ADMINS and canSendMsg(ctx):
         await ctx.reply("Nuh uh no perms buddy!")
-        return
     else:
         with open("saved.json", "r") as file:
             data = json.load(file)
@@ -518,7 +526,7 @@ economy = Economy()
 # admin command : add money to user
 @bot.command()
 async def eco_give(ctx: commands.Context, user, amount):
-    if not ctx.author.name == "yoyoxpo903": return
+    if not ctx.author.id in ADMINS: return
     s = ctx.guild.id
     economy.add(s, user, amount)
     if canSendMsg(ctx):
@@ -527,7 +535,7 @@ async def eco_give(ctx: commands.Context, user, amount):
 # admin command : remove money from user
 @bot.command()
 async def eco_rm(ctx: commands.Context, user, amount):
-    if not ctx.author.name == "yoyoxpo903": return
+    if not ctx.author.id in ADMINS: return
     s = ctx.guild.id
     if economy.get_balance(s, user) < int(amount) and canSendMsg(ctx):
         await ctx.reply("Error : this user is too broke for that lmao")
@@ -539,7 +547,7 @@ async def eco_rm(ctx: commands.Context, user, amount):
 # admin command : set money of user
 @bot.command()
 async def eco_set(ctx: commands.Context, user, amount):
-    if not ctx.author.name == "yoyoxpo903": return
+    if not ctx.author.id in ADMINS: return
     s = ctx.guild.id
     economy.set(s, user, amount)
     if canSendMsg(ctx):
