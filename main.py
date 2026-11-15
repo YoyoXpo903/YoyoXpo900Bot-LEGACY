@@ -723,56 +723,56 @@ async def dig(ctx: commands.Context):
             # 136 - 140 : ruby ore (65 - 80 coins)
             # 141 - 144 : ruby gem (75 - 100 coins)
             # 145 - 149 : sapphire ore (150 - 300 coins)
-            # 150 : sapphire ore (500 - 1500 coins)
+            # 150 : sapphire gem (500 - 1500 coins)
 
             # dirt
             if level == 0:
                 am = 1
-                content = getEmbed4Dig((230, 126, 62), "Dirt", f"You dug up dirt!\n**Obtained: {am} coin!**")
+                content = getEmbed4Dig((230, 126, 62), "Dirt", f"You dug up dirt!\n**Obtained: {am} coin!**\n*Chance : 1/150*")
             # wooden plank
             elif level >= 1 and level <= 75:
                 am = random.randint(5, 10)
-                content = getEmbed4Dig((230, 152, 62), "Wooden Plank", f"You dug up a wooden plank!\n**Obtained: {am} coins!**")
+                content = getEmbed4Dig((230, 152, 62), "Wooden Plank", f"You dug up a wooden plank!\n**Obtained: {am} coins!**\n*Chance : 1/2*")
             # rock
             elif level >= 76 and level <= 100:
                 am = random.randint(8, 13)
-                content = getEmbed4Dig((176, 176, 176), "Rock", f"You dug up a rock!\n**Obtained: {am} coins!**")
+                content = getEmbed4Dig((176, 176, 176), "Rock", f"You dug up a rock!\n**Obtained: {am} coins!**\n*Chance : 1/6*")
             # big rock
             elif level >= 101 and level <= 109:
                 am = random.randint(15, 25)
-                content = getEmbed4Dig((130, 130, 130), "Big Rock", f"You dug up a big rock!\n**Obtained: {am} coins!**")
+                content = getEmbed4Dig((130, 130, 130), "Big Rock", f"You dug up a big rock!\n**Obtained: {am} coins!**\n*Chance : 1/17*")
             # silver ore
             elif level >= 110 and level <= 120:
                 am = random.randint(15, 25)
-                content = getEmbed4Dig((190, 198, 207), "Silver Ore", f"You dug up some silver ore!\n**Obtained: {am} coins!**")
+                content = getEmbed4Dig((190, 198, 207), "Silver Ore", f"You dug up some silver ore!\n**Obtained: {am} coins!**\n*Chance : 1/14*")
             # silver bar
             elif level >= 121 and level <= 125:
                 am = random.randint(35, 45)
-                content = getEmbed4Dig((232, 242, 252), "Silver Bar", f"You dug up some silver bar!\n**Obtained: {am} coins!**")
+                content = getEmbed4Dig((232, 242, 252), "Silver Bar", f"You dug up a silver bar!\n**Obtained: {am} coins!**\n*Chance : 1/30*")
             # gold ore
             elif level >= 126 and level <= 130:
                 am = random.randint(43, 55)
-                content = getEmbed4Dig((232, 190, 93), "Gold Ore", f"You dug up some gold ore!\n**Obtained: {am} coins!**")
+                content = getEmbed4Dig((232, 190, 93), "Gold Ore", f"You dug up some gold ore!\n**Obtained: {am} coins!**\n*Chance : 1/30*")
             # gold bar
             elif level >= 131 and level <= 135:
                 am = random.randint(50, 70)
-                content = getEmbed4Dig((245, 226, 59), "Gold Bar", f"You dug up some gold bar!\n**Obtained: {am} coins!**")
+                content = getEmbed4Dig((245, 226, 59), "Gold Bar", f"You dug up a gold bar!\n**Obtained: {am} coins!**\n*Chance : 1/30*")
             # ruby ore
             elif level >= 136 and level <= 140:
                 am = random.randint(40, 65)
-                content = getEmbed4Dig((204, 87, 71), "Ruby Ore", f"You dug up some ruby ore!\n**Obtained: {am} coins!**")
+                content = getEmbed4Dig((204, 87, 71), "Ruby Ore", f"You dug up some ruby ore!\n**Obtained: {am} coins!**\n*Chance : 1/30*")
             # ruby gem
             elif level >= 141 and level <= 144:
                 am = random.randint(75, 100)
-                content = getEmbed4Dig((212, 57, 57), "Ruby Gem", f"You dug up some ruby gem!\n**Obtained: {am} coins!**")
+                content = getEmbed4Dig((212, 57, 57), "Ruby Gem", f"You dug up a ruby gem!\n**Obtained: {am} coins!**\n*Chance : 1/38*")
             # sapphire ore
             elif level >= 145 and level <= 149:
                 am = random.randint(150, 300)
-                content = getEmbed4Dig((90, 140, 219), "Sapphire Ore", f"You dug up some sapphire ore!\n**Obtained: {am} coins!**")
+                content = getEmbed4Dig((90, 140, 219), "Sapphire Ore", f"You dug up some sapphire ore!\n**Obtained: {am} coins!**\n*Chance : 1/30*")
             # sapphire gem
             elif level == 150:
                 am = random.randint(500, 1500)
-                content = getEmbed4Dig((14, 100, 235), "Sapphire Gem", f"You dug up some sapphire gem!\n**Obtained: {am} coins!**")
+                content = getEmbed4Dig((14, 100, 235), "Sapphire Gem", f"You dug up a sapphire gem!\n**Obtained: {am} coins!**\n*Chance : 1/150*")
 
             # tell user what they got
             await ctx.reply(embed=content)
