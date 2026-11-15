@@ -74,7 +74,7 @@ async def purge(ctx: commands.Context, amount):
 # help command
 @bot.command()
 async def help(ctx: commands.Context):
-    if not canSendMsg(ctx): return
+    if (not canSendMsg(ctx)) and (not ctx.guild is None): return
     cmd = str(ctx.message.content).removeprefix("$>help").removeprefix(" ")
 
     # general help
@@ -83,8 +83,6 @@ async def help(ctx: commands.Context):
             await ctx.reply("Please check your DMs for help message.")
         await ctx.author.send(
             "# **===  Help  ===**\n"
-            "\n"
-            "*Discamer : this bot is running on hopes and dreams. Do pretty much anything you're not supposed to and it won't work at all.*\n"
             "\n"
             "**Use `$>help [command]` to get help for any of the following commands :**\n"
             "**User commands :**\n"
@@ -175,6 +173,85 @@ async def help(ctx: commands.Context):
     else:
         if cmd: 
             await ctx.reply(f"Unknown command : `{cmd}`")
+
+# admin help command
+@bot.command()
+async def adminhelp(ctx: commands.Context):
+    if (not ctx.author.id in ADMINS) and (not ctx.guild is None): return
+    if (not canSendMsg(ctx)) and (not ctx.guild is None): return
+
+    cmd = str(ctx.message.content).removeprefix("$>adminhelp").removeprefix(" ")
+
+    # general help
+    if str(ctx.message.content).strip() == "$>adminhelp" and (not ctx.guild is None):
+        await ctx.reply("Admin help message sent in your DMs.")
+    if not cmd:
+        await ctx.author.send(
+            "# **===== Admin Help =====**\n"
+            "**Use `$>adminhelp [command]` to get help for any of the following commands :**\n"
+            "\n"
+            "`$>adminhelp setHook`\n"
+            "`$>adminhelp setLogging`\n"
+            "`$>adminhelp setMemes`\n"
+            "`$>adminhelp setDowntime`\n"
+            "\n"
+            "[Economy related stuff]:\n"
+            "`$>adminhelp eco_give`\n"
+            "`$>adminhelp eco_rm`\n"
+            "`$>adminhelp eco_set`"
+        )
+
+    # setHook
+    elif cmd == "setHook":
+        if not ctx.guild is None:
+            await ctx.reply("Please check your DMs for help message.")
+        await ctx.author.send(
+            "# **===  setHook  ===**\n"
+            "\n"
+            "Usage : `$>setHook [urm]`\n"
+            "`url` : webhook url\n"
+            "\n"
+            "Sets a webhook for current channel.\n"
+            "This is for the `sendAs` command."
+        )
+
+    # setLogging
+    elif cmd == "setLogging":
+        if not ctx.guild is None:
+            await ctx.reply("Please check your DMs for help message.")
+        await ctx.author.send(
+            "# **===  setLogging  ===**\n"
+            "\n"
+            "Usage : `$>setLogging`\n"
+            "\n"
+            "Sets logging channel to current channel."
+        )
+        
+    # setMemes
+    elif cmd == "setMemes":
+        if not ctx.guild is None:
+            await ctx.reply("Please check your DMs for help message.")
+        await ctx.author.send(
+            "# **===  setMemes  ===**\n"
+            "\n"
+            "Usage : `$>setMemes`\n"
+            "\n"
+            "Sets current channel as the channel that will recieve daily memes\n"
+        )
+
+    ################### TEMPLATE
+    # commandName
+    # elif cmd == "commandName":
+    #     if not ctx.guild is None:
+    #         await ctx.reply("Please check your DMs for help message.")
+    #     await ctx.author.send(
+    #         "# **===  commandName  ===**\n"
+    #         "\n"
+    #         "Usage : `$>commandName [arg]`\n"
+    #         "`arg` : description\n"
+    #         "\n"
+    #         "Other stuff here\n"
+    #     )
 
 # configure webhook
 @bot.command()
@@ -637,7 +714,10 @@ funny_messages = [
 # on message sent
 @bot.event
 async def on_message(message: discord.Message):
-    if not message.channel.permissions_for(message.guild.me).send_messages: return
+    try:
+        if not message.channel.permissions_for(message.guild.me).send_messages: return
+    except AttributeError:
+        pass
     # random ragebait
     if not message.author.id == bot.user.id:
         nb = random.randint(1, 150)
