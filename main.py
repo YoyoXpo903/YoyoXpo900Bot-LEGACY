@@ -262,7 +262,7 @@ async def adminhelp(ctx: commands.Context):
             "`user` : ping any user\n"
             "`amount` : the amount to give\n"
             "\n"
-            "Gives money to a player"
+            "Gives money to a user"
         )
 
     # eco_rm
@@ -276,7 +276,7 @@ async def adminhelp(ctx: commands.Context):
             "`user` : ping any user\n"
             "`amount` : the amount to give\n"
             "\n"
-            "Removes money from a player"
+            "Removes money from a user"
         )
 
     # eco_set
@@ -290,7 +290,7 @@ async def adminhelp(ctx: commands.Context):
             "`user` : ping any user\n"
             "`amount` : the amount to give\n"
             "\n"
-            "Sets the amount of money a player has"
+            "Sets the amount of money a user has"
         )
 
     ################### TEMPLATE
