@@ -74,6 +74,105 @@ async def purge ( ctx: commands.Context, amount ) :
 # help command
 @bot.command ( )
 async def help ( ctx: commands.Context ) :
+if (not canSendMsg(ctx)) and (not ctx.guild is None): return
+    cmd = str(ctx.message.content).removeprefix("$>help").removeprefix(" ")
+
+    # general help
+    if str(ctx.message.content).strip() == "$>help":
+        if not ctx.guild is None:
+            await ctx.reply("Please check your DMs for help message.")
+        await ctx.author.send(
+            "# **===  Help  ===**\n"
+            "\n"
+            "**Use `$>help [command]` to get help for any of the following commands :**\n"
+            "**User commands :**\n"
+            "`$>help sendAs`\n"
+            "`$>help meme`\n"
+            "`$>help to144p`\n"
+            "`$>help dig`"
+        )
+
+    # per-command help
+    # sendAs
+    if cmd == "sendAs":
+        if not ctx.guild is None:
+            await ctx.reply("Please check your DMs for help message.")
+        await ctx.author.send(
+            "# **===  sendAs  ===**\n"
+            "\n"
+            "Usage : `$>sendAs [username] | [content] | [noDelete] | [customPfp]`\n"
+            "`username` : The username that will be sent as.\n"
+            "`content` : The content of the message (text only)\n"
+            "`noDelete` : \"true\" or \"false\" : true = your original message won't get deleted. Optional argumen.t\n"
+            "`customPfp` : \"true\" or \"false\" : true = the first integration of your message will be used as profile picture. Optional argument.\n"
+            "\n"
+            "**====== Exemples : ======**\n"
+            "\n"
+            "```$>sendAs The Wind | Yo bro mb this one's one me```\n"
+            "^^^^  The above command will send the message \"Yo bro mb this one's one me\" with the username \"The Wind\"\n"
+            " \n"
+            "```$>sendAs The Wind | Yo bro mb this one's one me | true```\n"
+            "^^^^  The above command is pretty much the same as the previous one, except that this time it won't delete your original message.\n"
+            "*Set it to anything else than \"true\" and it will still delete your message.*\n"
+            "\n"
+            "```$>sendAs The Wind | Yo bro mb this one's one me | true | true```\n"
+            "^^^^  The above command is the same as the previous one, but this one will use whatever the first integration to your message is and use it as pfp.\n"
+            "*If the first integration is not an image, nuclear explosion.*\n"
+            "*If you send 2 messages in a row with the same username and that no other messages are sent in-between, they will share the same pfp no matter what. I can't do anything about it, that's how discord works.*"
+        )
+    # meme
+    elif cmd == "meme":
+        if not ctx.guild is None:
+            await ctx.reply("Please check your DMs for help message.")
+        await ctx.author.send(
+            "# **===  meme  ===**\n"
+            "\n"
+            "Usage : `$>meme`\n"
+            "\n"
+            "Sends you a random meme.\n"
+        )
+    # to144p
+    elif cmd == "to144p":
+        if not ctx.guild is None:
+            await ctx.reply("Please check your DMs for help message.")
+        await ctx.author.send(
+            "# **===  to144p  ===**\n"
+            "\n"
+            "Usage : `$>to144p`\n"
+            "\n"
+            "Use command alongside sending an image to turn that image 144p.\n"
+            "Great for memes."
+        )
+    # dig
+    elif cmd == "dig":
+        if not ctx.guild is None:
+            await ctx.reply("Please check your DMs for help message.")
+        await ctx.author.send(
+            "# **===  dig  ===**\n"
+            "\n"
+            "Usage : `$>dig`\n"
+            "\n"
+            "Dig some money with a small cooldown.\n"
+        )
+
+    ################### TEMPLATE
+    # commandName
+    # elif cmd == "commandName":
+    #     if not ctx.guild is None:
+    #         await ctx.reply("Please check your DMs for help message.")
+    #     await ctx.author.send(
+    #         "# **===  commandName  ===**\n"
+    #         "\n"
+    #         "Usage : `$>commandName [arg]`\n"
+    #         "`arg` : description\n"
+    #         "\n"
+    #         "Other stuff here\n"
+    #     )
+
+    # else
+    else:
+        if cmd: 
+            await ctx.reply(f"Unknown command : `{cmd}`")
 
 # admin help command
 @bot.command ( )
