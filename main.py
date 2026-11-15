@@ -424,12 +424,16 @@ class Economy:
         if str(server) not in self.global_economy:
             self.global_economy[str(server)] = {}
 
+        # add "coins" if needed
+        if "coins" not in self.global_economy[str(server)]:
+            self.global_economy[str(server)]["coins"] = {}
+
         # add user if needed
-        if user not in self.global_economy[str(server)]:
-            self.global_economy[str(server)][user] = 0
+        if user not in self.global_economy[str(server)]["coins"]:
+            self.global_economy[str(server)]["coins"][user] = 0
 
         # add money to user
-        self.global_economy[str(server)][user] += int(amount)
+        self.global_economy[str(server)]["coins"][user] += int(amount)
 
         # save
         with open("economy.json", "w") as file:
@@ -448,12 +452,16 @@ class Economy:
         if str(server) not in self.global_economy:
             self.global_economy[str(server)] = {}
 
+        # add "coins" if needed
+        if "coins" not in self.global_economy[str(server)]:
+            self.global_economy[str(server)]["coins"] = {}
+
         # add user if needed
-        if user not in self.global_economy[str(server)]:
-            self.global_economy[str(server)][user] = 0
+        if user not in self.global_economy[str(server)]["coins"]:
+            self.global_economy[str(server)]["coins"][user] = 0
 
         # add money to user
-        self.global_economy[str(server)][user] -= int(amount)
+        self.global_economy[str(server)]["coins"][user] -= int(amount)
 
         # save
         with open("economy.json", "w") as file:
@@ -472,12 +480,16 @@ class Economy:
         if str(server) not in self.global_economy:
             self.global_economy[str(server)] = {}
 
+        # add "coins" if needed
+        if "coins" not in self.global_economy[str(server)]:
+            self.global_economy[str(server)]["coins"] = {}
+
         # add user if needed
-        if user not in self.global_economy[str(server)]:
-            self.global_economy[str(server)][user] = 0
+        if user not in self.global_economy[str(server)]["coins"] :
+            self.global_economy[str(server)]["coins"] [user] = 0
 
         # add money to user
-        self.global_economy[str(server)][user] = int(amount)
+        self.global_economy[str(server)]["coins"] [user] = int(amount)
 
         # save
         with open("economy.json", "w") as file:
@@ -494,10 +506,11 @@ class Economy:
 
         # if user is broke 
         if not str(server) in self.global_economy: return 0
-        if not user in self.global_economy[str(server)]: return 0
+        if not "coins" in self.global_economy[str(server)]: return 0
+        if not user in self.global_economy[str(server)]["coins"] : return 0
 
         # if user is NOT broke
-        return self.global_economy[str(server)][user]
+        return self.global_economy[str(server)]["coins"][user]
 
 # summon class
 economy = Economy()
