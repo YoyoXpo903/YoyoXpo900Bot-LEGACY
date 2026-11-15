@@ -290,7 +290,7 @@ async def adminhelp(ctx: commands.Context):
             "`user` : ping any user\n"
             "`amount` : the amount to give\n"
             "\n"
-            "Sets the amount of money a player has."
+            "Sets the amount of money a player has"
         )
 
     ################### TEMPLATE
