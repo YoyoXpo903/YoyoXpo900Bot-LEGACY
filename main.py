@@ -239,6 +239,60 @@ async def adminhelp(ctx: commands.Context):
             "Sets current channel as the channel that will recieve daily memes\n"
         )
 
+    # setDowntime
+    elif cmd == "setDowntime":
+        if not ctx.guild is None:
+            await ctx.reply("Please check your DMs for help message.")
+        await ctx.author.send(
+            "# **===  setDowntime  ===**\n"
+            "\n"
+            "Usage : `$>setDowntime`\n"
+            "\n"
+            "Sets current channel as the channel that will recieve uptime/downtime related stuff\n"
+        )
+        
+    # eco_give
+    elif cmd == "eco_give":
+        if not ctx.guild is None:
+            await ctx.reply("Please check your DMs for help message.")
+        await ctx.author.send(
+            "# **===  eco_give  ===**\n"
+            "\n"
+            "Usage : `$>eco_give [user] [amount]`\n"
+            "`user` : ping any user\n"
+            "`amount` : the amount to give\n"
+            "\n"
+            "Gives money to a player"
+        )
+
+    # eco_rm
+    elif cmd == "eco_rm":
+        if not ctx.guild is None:
+            await ctx.reply("Please check your DMs for help message.")
+        await ctx.author.send(
+            "# **===  eco_rm  ===**\n"
+            "\n"
+            "Usage : `$>eco_rm [user] [amount]`\n"
+            "`user` : ping any user\n"
+            "`amount` : the amount to give\n"
+            "\n"
+            "Removes money from a player"
+        )
+
+    # eco_set
+    elif cmd == "eco_set":
+        if not ctx.guild is None:
+            await ctx.reply("Please check your DMs for help message.")
+        await ctx.author.send(
+            "# **===  eco_set  ===**\n"
+            "\n"
+            "Usage : `$>eco_set [user] [amount]`\n"
+            "`user` : ping any user\n"
+            "`amount` : the amount to give\n"
+            "\n"
+            "Sets the amount of money a player has."
+        )
+
     ################### TEMPLATE
     # commandName
     # elif cmd == "commandName":
