@@ -483,6 +483,7 @@ class Economy:
         with open("economy.json", "w") as file:
             json.dump(self.global_economy, file, indent=4)
 
+    # get user balance 
     def get_balance(self, server, User):
         # load money
         with open("economy.json", "r") as file:
@@ -564,6 +565,20 @@ async def digCooldown():
             if dig_cooldown[server][user] > 0:
                 dig_cooldown[server][user] -= 0.1
                 dig_cooldown[server][user] = round(dig_cooldown[server][user], 1)
+
+# get your balance
+@bot.command()
+async def balance(ctx: commands.Context, user=None):
+    if user is None:
+        am = economy.get_balance(str(ctx.guild.id), str(ctx.author.id))
+        if canSendMsg(ctx):
+            await ctx.reply(f"<@{ctx.author.id}>'s balance is currently sitting at **{am} coins**.")
+    else:
+        am = economy.get_balance(str(ctx.guild.id), str(user))
+        if canSendMsg(ctx):
+            await ctx.reply(f"{user}'s balance is currently sitting at **{am} coins**.")
+
+#################### other stuff (not economy anymore)
 
 funny_messages = [
     "I choose to blame it on the governement",
