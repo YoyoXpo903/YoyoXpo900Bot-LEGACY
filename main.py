@@ -877,6 +877,22 @@ async def digCooldown():
 
 # get chances for dig command
 @bot.command()
+async def digodds(ctx: commands.Context):
+    if canSendMsg(ctx):
+        await ctx.reply(embed=discord.Embed(colour=discord.Color.red(),
+            title="Odds for the `$>dig` command",
+            description="**Rock** : 1/2 chance\n"
+            "**Wooden plank** : 1/6 chance\n"
+            "**Big Rock** : 1/17 chance\n"
+            "**Silver Ore** : 1/14 chance\n"
+            "**Silver Bar** : 1/19 chance\n"
+            "**Gold Ore** : 1/25 chance\n"
+            "**Gold Bar** : 1/30 chance\n"
+            "**Ruby Ore** : 1/38 chance\n"
+            "**Ruby Gem** : 1/50 chance\n"
+            "**Sapphire Ore** : 1/75 chance\n"
+            "**Sapphire Gem** : 1/150 chance\n"
+        ))
 
 # get your balance
 @bot.command()
