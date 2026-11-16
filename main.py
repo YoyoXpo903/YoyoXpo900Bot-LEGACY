@@ -197,7 +197,8 @@ async def help(ctx: commands.Context):
             "`$>help sendAs`\n"
             "`$>help meme`\n"
             "`$>help to144p`\n"
-            "`$>help dig`"
+            "`$>help dig`\n"
+            "`$>help digodds`"
         )
 
     # per-command help
@@ -261,6 +262,18 @@ async def help(ctx: commands.Context):
             "Usage : `$>dig`\n"
             "\n"
             "Dig some money with a small cooldown.\n"
+        )
+
+    # digodds
+    elif cmd == "digodds":
+        if not ctx.guild is None:
+            await ctx.reply("Please check your DMs for help message.")
+        await ctx.author.send(
+            "# **===  digodds  ===**\n"
+            "\n"
+            "Usage : `$>digodds`\n"
+            "\n"
+            "Gives you the odds for the `$>dig` command\n"
         )
 
     ################### TEMPLATE
