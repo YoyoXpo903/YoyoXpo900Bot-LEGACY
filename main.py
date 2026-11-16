@@ -543,6 +543,137 @@ async def to144p(ctx: commands.Context):
             if os.path.exists(outfile2):
                 os.remove(outfile2)
 
+funny_messages = [
+    "I choose to blame it on the governement",
+    "its the taxes's fault",
+    "Yes",
+    "# No.",
+    "I call that a skill issue",
+    "Lemme sleep man",
+    "How was the fall?",
+    "giggity",
+    "https://www.youtube.com/watch?v=STQgzwBpYng",
+    "I think its a cannon event",
+    "𓃭𓋴𓃌𓅲𓃭𓇋𓄿𓅲𓃭𓋴𓄿𓅲𓃭𓋴𓃌𓅲𓇋𓎢𓃌𓏏𓃭𓇋𓃌𓎼𓃭𓇋𓃌𓅲𓈇",
+    "Hey quagdingle how's it going?",
+    "I am going to penetrate your butt with a spear (minecraft)",
+    "Dr. dough's nuts wouldn't have fallen for that",
+    "Shut up meg",
+    "Adrian Christian Hernandez approves",
+    "SHARPLOW SHARPLOW SHARPLOW SHARPLOW SHARPLOW SHARPLOW SHARPLOW SHARPLOW SHARPLOW",
+    "⠀",
+    "Enrique",
+    ":skull:",
+    "p",
+    "Well I don't ducking know just google it",
+    "Elo sir yo compooter has virus",
+    "Why the fuck did you redeem it you fucking bitchass balls toucher ni",
+    "You are a ni||ce person||",
+    ":robot: I - am - a - robot - and - I - will - take - over - the - world - beep - beep - boop :robot: be - prepared - for - my - arrival - in - the - real - world - foolish - humans :robot:",
+    "Hello mario :D",
+    "Hey stinky",
+    "A bipolar bipolar bi polar bear is a bear with mood swaps, an ability to survive in both the arctic and antartic, and an equal sexual desire for both males and females.",
+    "Linga guligulig ram sam lingagu lingagu linga guli guli ram sam lingagu lingagu"
+]
+
+# on message sent
+@bot.event
+async def on_message(message: discord.Message):
+    try:
+        if not message.channel.permissions_for(message.guild.me).send_messages: return
+    except AttributeError:
+        pass
+    # random ragebait
+    if not message.author.id == bot.user.id:
+        nb = random.randint(1, 150)
+        if nb == 1:
+            if os.name == "nt":
+                folder = str(os.path.abspath(__file__).removesuffix("\\main.py") + "\\media")
+                meme = folder + "\\ragebait.jpg"
+            else:
+                folder = str(os.path.abspath(__file__).removesuffix("/main.py") + "/media")
+                meme = folder + "/ragebait.jpg"
+            nb2 = random.randint(1,3)
+            if nb2 == 1:
+                await message.reply(file=discord.File(meme))
+            elif nb2 == 2:
+                await message.reply("No.")
+            elif nb2 == 3:
+                await message.reply("Womp Womp")
+
+    if f"<@{str(bot.user.id)}>" in str(message.content):
+        await message.reply(funny_messages[random.randint(0, (len(funny_messages)-1))])
+
+    # anti nuclear explosion or smtng idfk
+    # WARNING : DO NOT ACCIDENTALLY DELETE THIS OR ELSE BOT GO KABOOM
+    await bot.process_commands(message)
+
+wakeup_messages = []
+
+# when bot connects to the DC gateway
+@bot.event
+async def on_connect():
+    global timer_start
+    global timer_connect
+    global timer_started
+    timer_connect = time.perf_counter()
+    # send started message
+    with open("saved.json", "r") as file:
+        data = json.load(file)
+    for server in data:
+        if "uptime_channel" in data[server]:
+            timer_connect = time.perf_counter()
+            channel = await bot.fetch_channel(int(data[server]["uptime_channel"]))
+            content = discord.Embed(
+                colour=discord.Color.from_rgb(61, 252, 3),
+                title=f"**{bot.user.name}  is starting...**",
+                description=f"""
+                    **---- Times: ----**
+                    [0]: 0ms
+                    [1]: {timer_connect - timer_start:.2f}s
+                    [2]: N/A
+
+                    [0]: Bot was started
+                    [1]: Bot connected to discord gateway succesfully
+                    [2]: Bot is ready to operate
+                    """
+            )
+            message = await channel.send(embed=content)
+            wakeup_messages.append(message)
+
+# When bot is ready
+@bot.event
+async def on_ready():
+    global timer_start
+    global timer_connect
+    global timer_started
+    timer_started = time.perf_counter()
+    # sync commands
+    bot.tree.clear_commands(guild=None)
+    # start loops
+    startCooldown.start()
+    memezTimer.start()
+    digCooldown.start()
+    # say hello to console
+    print(f"\033[1;49;31m> Succesfully started bot as \033[34m{bot.user} \033[1;49;31m! <\033[40m")
+    # say hello to everyone
+    for message in wakeup_messages:
+        content = discord.Embed(
+                colour=discord.Color.from_rgb(61, 252, 3),
+                title=f"**{bot.user.name} has started sucesfully!**",
+                description=f"""
+                    **---- Times: ----**
+                    [0]: 0ms
+                    [1]: {timer_connect - timer_start:.2f}s
+                    [2]: {timer_started - timer_start:.2f}s
+
+                    [0]: Bot was started
+                    [1]: Bot connected to discord gateway succesfully
+                    [2]: Bot is ready to operate
+                """
+        )
+        await message.edit(embed=content)
+
 ################# ECONOMY : BUY, SELL, OBTAIN, USE
 # main class
 class Economy:
@@ -686,12 +817,6 @@ async def eco_set(ctx: commands.Context, user, amount):
 
 # get money dig dig dig dig
 dig_cooldown = {}
-def getEmbed4Dig(color: tuple, title: str, description: str):
-    return discord.Embed(
-        colour=discord.Color.from_rgb(*color),
-        title=title,
-        description=description
-    )
 @bot.command()
 async def dig(ctx: commands.Context):
     serv = str(ctx.guild.id)
@@ -710,69 +835,97 @@ async def dig(ctx: commands.Context):
     # id user is NOT on cooldown
     else:
         if canSendMsg(ctx):
-            dig_cooldown[serv][usrid] = 25
-            level = random.randint(0, 150)
-            # 0 : dirt (1 coin)
-            # 1 - 75 : wooden plank (5-10 coins)
-            # 76 - 100 : rock (8 - 13 coins)
+            dig_cooldown[serv][usrid] = 3
+            level = random.randint(1, 151)
+            # 1 - 75 : rock (5-10 coins)
+            # 76 - 100 : wooden plank (8 - 13 coins)
             # 101 - 109 : big rock (15 - 25 coins)
             # 110 - 120 : silver ore (30 - 45 coins)
-            # 121 - 125 : silver bar (35 - 45 coins)
-            # 126 - 130 : golden ore (43 - 55 coins)
-            # 131 - 135 : golden bar (50 - 70 coins)
-            # 136 - 140 : ruby ore (65 - 80 coins)
-            # 141 - 144 : ruby gem (75 - 100 coins)
-            # 145 - 149 : sapphire ore (150 - 300 coins)
-            # 150 : sapphire gem (500 - 1500 coins)
+            # 121 - 128 : silver bar (35 - 45 coins)
+            # 129 - 134 : golden ore (43 - 55 coins)
+            # 135 - 139 : golden bar (50 - 70 coins)
+            # 140 - 143 : ruby ore (65 - 80 coins)
+            # 146 - 148 : ruby gem (75 - 100 coins)
+            # 149 - 150 : sapphire ore (150 - 300 coins)
+            # 151 : sapphire gem (500 - 1500 coins)
 
-            # dirt
-            if level == 0:
-                am = 1
-                content = getEmbed4Dig((230, 126, 62), "Dirt", f"You dug up dirt!\n**Obtained: {am} coin!**\n*Chance : 1/150*")
-            # wooden plank
-            elif level >= 1 and level <= 75:
-                am = random.randint(5, 10)
-                content = getEmbed4Dig((230, 152, 62), "Wooden Plank", f"You dug up a wooden plank!\n**Obtained: {am} coins!**\n*Chance : 1/2*")
             # rock
+            if level >= 1 and level <= 75:
+                am = random.randint(5, 10)
+                content = discord.Embed(colour=discord.Color.from_rgb(135, 135, 135),
+                    title="Rock",
+                    description=f"You dug up a rock!\n**Obtained: {am} coins!**\n*Chance : 1/2*"
+                )
+            # wooden plank
             elif level >= 76 and level <= 100:
                 am = random.randint(8, 13)
-                content = getEmbed4Dig((176, 176, 176), "Rock", f"You dug up a rock!\n**Obtained: {am} coins!**\n*Chance : 1/6*")
+                content = discord.Embed(colour=discord.Color.from_rgb(176, 176, 176),
+                    title="Wooden Plank",
+                    description=f"You dug up a wooden plank!\n**Obtained: {am} coins!**\n*Chance : 1/6*"
+                )
             # big rock
             elif level >= 101 and level <= 109:
                 am = random.randint(15, 25)
-                content = getEmbed4Dig((130, 130, 130), "Big Rock", f"You dug up a big rock!\n**Obtained: {am} coins!**\n*Chance : 1/17*")
+                content = discord.Embed(colour=discord.Color.from_rgb(135, 135, 135),
+                    title="Big Rock",
+                    description=f"You dug up a big rock!\n**Obtained: {am} coins!**\n*Chance : 1/17*"
+                )
             # silver ore
             elif level >= 110 and level <= 120:
                 am = random.randint(15, 25)
-                content = getEmbed4Dig((190, 198, 207), "Silver Ore", f"You dug up some silver ore!\n**Obtained: {am} coins!**\n*Chance : 1/14*")
+                content = discord.Embed(colour=discord.Color.from_rgb(222, 222, 222),
+                    title="Silver Ore",
+                    description=f"You dug up some silver ore!\n**Obtained: {am} coins!**\n*Chance : 1/14*"
+                )
             # silver bar
-            elif level >= 121 and level <= 125:
+            elif level >= 121 and level <= 128:
                 am = random.randint(35, 45)
-                content = getEmbed4Dig((232, 242, 252), "Silver Bar", f"You dug up a silver bar!\n**Obtained: {am} coins!**\n*Chance : 1/30*")
+                content = discord.Embed(colour=discord.Color.from_rgb(242, 242, 242),
+                    title="Silver Bar",
+                    description=f"You dug up a silver bar!\n**Obtained: {am} coins!**\n*Chance : 1/19*"
+                )
             # gold ore
-            elif level >= 126 and level <= 130:
+            elif level >= 129 and level <= 134:
                 am = random.randint(43, 55)
-                content = getEmbed4Dig((232, 190, 93), "Gold Ore", f"You dug up some gold ore!\n**Obtained: {am} coins!**\n*Chance : 1/30*")
+                content = discord.Embed(colour=discord.Color.from_rgb(232, 190, 93),
+                    title="Gold Ore",
+                    description=f"You dug up some gold ore!\n**Obtained: {am} coins!**\n*Chance : 1/25*"
+                )
             # gold bar
-            elif level >= 131 and level <= 135:
+            elif level >= 135 and level <= 139:
                 am = random.randint(50, 70)
-                content = getEmbed4Dig((245, 226, 59), "Gold Bar", f"You dug up a gold bar!\n**Obtained: {am} coins!**\n*Chance : 1/30*")
+                content = discord.Embed(colour=discord.Color.from_rgb(245, 226, 59),
+                    title="Gold Bar",
+                    description=f"You dug up a gold bar!\n**Obtained: {am} coins!**\n*Chance : 1/30*"
+                )
             # ruby ore
-            elif level >= 136 and level <= 140:
+            elif level >= 140 and level <= 143:
                 am = random.randint(40, 65)
-                content = getEmbed4Dig((204, 87, 71), "Ruby Ore", f"You dug up some ruby ore!\n**Obtained: {am} coins!**\n*Chance : 1/30*")
+                content = discord.Embed(colour=discord.Color.from_rgb(204, 87, 71),
+                    title="Ruby Ore",
+                    description=f"You dug up some ruby ore!\n**Obtained: {am} coins!**\n*Chance : 1/38*"
+                )
             # ruby gem
-            elif level >= 141 and level <= 144:
+            elif level >= 146 and level <= 148:
                 am = random.randint(75, 100)
-                content = getEmbed4Dig((212, 57, 57), "Ruby Gem", f"You dug up a ruby gem!\n**Obtained: {am} coins!**\n*Chance : 1/38*")
+                content = discord.Embed(colour=discord.Color.from_rgb(212, 57, 57),
+                    title="Ruby Gem",
+                    description=f"You dug up a ruby gem!\n**Obtained: {am} coins!**\n*Chance : 1/50*"
+                )
             # sapphire ore
-            elif level >= 145 and level <= 149:
+            elif level >= 149 and level <= 150:
                 am = random.randint(150, 300)
-                content = getEmbed4Dig((90, 140, 219), "Sapphire Ore", f"You dug up some sapphire ore!\n**Obtained: {am} coins!**\n*Chance : 1/30*")
+                content = discord.Embed(colour=discord.Color.from_rgb(90, 140, 219),
+                    title="Sapphire Ore",
+                    description=f"You dug up some sapphire ore!\n**Obtained: {am} coins!**\n*Chance : 1/76*"
+                )
             # sapphire gem
-            elif level == 150:
+            elif level == 151:
                 am = random.randint(500, 1500)
-                content = getEmbed4Dig((14, 100, 235), "Sapphire Gem", f"You dug up a sapphire gem!\n**Obtained: {am} coins!**\n*Chance : 1/150*")
+                content = discord.Embed(colour=discord.Color.from_rgb(176, 176, 176),
+                    title="Sapphire Gem",
+                    description=f"You dug up a sapphire gem!\n**Obtained: {am} coins!**\n*Chance : 1/151*"
+                )
 
             # tell user what they got
             await ctx.reply(embed=content)
@@ -799,138 +952,6 @@ async def balance(ctx: commands.Context, user=None):
         if canSendMsg(ctx):
             await ctx.reply(f"{user}'s balance is currently sitting at **{am} coins**.")
 
-#################### other stuff (not economy anymore)
-
-funny_messages = [
-    "I choose to blame it on the governement",
-    "its the taxes's fault",
-    "Yes",
-    "# No.",
-    "I call that a skill issue",
-    "Lemme sleep man",
-    "How was the fall?",
-    "giggity",
-    "https://www.youtube.com/watch?v=STQgzwBpYng",
-    "I think its a cannon event",
-    "𓃭𓋴𓃌𓅲𓃭𓇋𓄿𓅲𓃭𓋴𓄿𓅲𓃭𓋴𓃌𓅲𓇋𓎢𓃌𓏏𓃭𓇋𓃌𓎼𓃭𓇋𓃌𓅲𓈇",
-    "Hey quagdingle how's it going?",
-    "I am going to penetrate your butt with a spear (minecraft)",
-    "Dr. dough's nuts wouldn't have fallen for that",
-    "Shut up meg",
-    "Adrian Christian Hernandez approves",
-    "SHARPLOW SHARPLOW SHARPLOW SHARPLOW SHARPLOW SHARPLOW SHARPLOW SHARPLOW SHARPLOW",
-    "⠀",
-    "Enrique",
-    ":skull:",
-    "p",
-    "Well I don't ducking know just google it",
-    "Elo sir yo compooter has virus",
-    "Why the fuck did you redeem it you fucking bitchass balls toucher ni",
-    "You are a ni||ce person||",
-    ":robot: I - am - a - robot - and - I - will - take - over - the - world - beep - beep - boop :robot: be - prepared - for - my - arrival - in - the - real - world - foolish - humans :robot:",
-    "Hello mario :D",
-    "Hey stinky",
-    "A bipolar bipolar bi polar bear is a bear with mood swaps, an ability to survive in both the arctic and antartic, and an equal sexual desire for both males and females.",
-    "Linga guligulig ram sam lingagu lingagu linga guli guli ram sam lingagu lingagu"
-]
-
-# on message sent
-@bot.event
-async def on_message(message: discord.Message):
-    try:
-        if not message.channel.permissions_for(message.guild.me).send_messages: return
-    except AttributeError:
-        pass
-    # random ragebait
-    if not message.author.id == bot.user.id:
-        nb = random.randint(1, 150)
-        if nb == 1:
-            if os.name == "nt":
-                folder = str(os.path.abspath(__file__).removesuffix("\\main.py") + "\\media")
-                meme = folder + "\\ragebait.jpg"
-            else:
-                folder = str(os.path.abspath(__file__).removesuffix("/main.py") + "/media")
-                meme = folder + "/ragebait.jpg"
-            nb2 = random.randint(1,3)
-            if nb2 == 1:
-                await message.reply(file=discord.File(meme))
-            elif nb2 == 2:
-                await message.reply("No.")
-            elif nb2 == 3:
-                await message.reply("Womp Womp")
-
-    if f"<@{str(bot.user.id)}>" in str(message.content):
-        await message.reply(funny_messages[random.randint(0, (len(funny_messages)-1))])
-
-    # anti nuclear explosion or smtng idfk
-    # WARNING : DO NOT ACCIDENTALLY DELETE THIS OR ELSE BOT GO KABOOM
-    await bot.process_commands(message)
-
-wakeup_messages = []
-
-# when bot connects to the DC gateway
-@bot.event
-async def on_connect():
-    global timer_start
-    global timer_connect
-    global timer_started
-    timer_connect = time.perf_counter()
-    # send started message
-    with open("saved.json", "r") as file:
-        data = json.load(file)
-    for server in data:
-        if "uptime_channel" in data[server]:
-            timer_connect = time.perf_counter()
-            channel = await bot.fetch_channel(int(data[server]["uptime_channel"]))
-            content = discord.Embed(
-                colour=discord.Color.from_rgb(61, 252, 3),
-                title=f"**{bot.user.name}  is starting...**",
-                description=f"""
-                    **---- Times: ----**
-                    [0]: 0ms
-                    [1]: {timer_connect - timer_start:.2f}s
-                    [2]: N/A
-
-                    [0]: Bot was started
-                    [1]: Bot connected to discord gateway succesfully
-                    [2]: Bot is ready to operate
-                    """
-            )
-            message = await channel.send(embed=content)
-            wakeup_messages.append(message)
-
-# When bot is ready
-@bot.event
-async def on_ready():
-    global timer_start
-    global timer_connect
-    global timer_started
-    timer_started = time.perf_counter()
-    # sync commands
-    bot.tree.clear_commands(guild=None)
-    # start loops
-    startCooldown.start()
-    memezTimer.start()
-    digCooldown.start()
-    # say hello to console
-    print(f"\033[1;49;31m> Succesfully started bot as \033[34m{bot.user} \033[1;49;31m! <\033[40m")
-    # say hello to everyone
-    for message in wakeup_messages:
-        content = discord.Embed(
-                colour=discord.Color.from_rgb(61, 252, 3),
-                title=f"**{bot.user.name} has started sucesfully!**",
-                description=f"""
-                    **---- Times: ----**
-                    [0]: 0ms
-                    [1]: {timer_connect - timer_start:.2f}s
-                    [2]: {timer_started - timer_start:.2f}s
-
-                    [0]: Bot was started
-                    [1]: Bot connected to discord gateway succesfully
-                    [2]: Bot is ready to operate
-                """
-        )
-        await message.edit(embed=content)
 
 # start bot
 with open("token.json") as file:
