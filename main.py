@@ -61,9 +61,10 @@ async def on_command_error(ctx: commands.Context, error):
 # Purge
 @bot.command()
 async def purge(ctx: commands.Context, amount):
-    if not ctx.bot_permissions.manage_messages or not ctx.author.id in ADMINS: 
-        if canSendMsg(ctx):
-            await ctx.reply("I am missing permitions for that!")
+    if not ctx.author.id in ADMINS and canSendMsg(ctx):
+        await ctx.reply("You are missing permitions for that!")
+    if not ctx.bot_permissions.manage_messages and canSendMsg(ctx):
+        await ctx.reply("I am missing permitions for that!")
     if ctx.author.guild_permissions.manage_messages:
         try:
             await ctx.channel.purge(limit=int(amount) + 1)
