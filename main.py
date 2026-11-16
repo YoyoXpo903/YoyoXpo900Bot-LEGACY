@@ -802,7 +802,7 @@ async def dig(ctx: commands.Context):
     # id user is NOT on cooldown
     else:
         if canSendMsg(ctx):
-            dig_cooldown[serv][usrid] = 0
+            dig_cooldown[serv][usrid] = 3
             level = random.randint(1, 151)
             # 1 - 75 : rock (5-10 coins)
             # 76 - 100 : wooden plank (8 - 13 coins)
