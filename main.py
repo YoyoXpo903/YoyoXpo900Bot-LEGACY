@@ -794,7 +794,7 @@ async def dig(ctx: commands.Context):
             # wooden plank
             elif level >= 76 and level <= 100:
                 am = random.randint(8, 13)
-                content = discord.Embed(colour=discord.Color.from_rgb(176, 176, 176),
+                content = discord.Embed(colour=discord.Color.from_rgb(196, 127, 37),
                     title="Wooden Plank",
                     description=f"You dug up a wooden plank!\n**Obtained: {am} coins!**\n*Chance : 1/6*"
                 )
