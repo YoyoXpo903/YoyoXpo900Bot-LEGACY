@@ -29,8 +29,115 @@ ADMINS = [
     1557144655861129217
 ]
 
-# bot id (to get after bot.run())
-botId = 0
+# economy class
+class Economy:
+    def __init__(self):
+        with open("economy.json", "r") as file:
+            self.global_economy = json.load(file)
+
+    # add money
+    def add(self, server, User, amount):
+        # load money
+        with open("economy.json", "r") as file:
+            self.global_economy = json.load(file)
+
+        # create user variable
+        user = str(User).removeprefix("<@").removesuffix(">")
+
+        # add server if needed
+        if str(server) not in self.global_economy:
+            self.global_economy[str(server)] = {}
+
+        # add "coins" if needed
+        if "coins" not in self.global_economy[str(server)]:
+            self.global_economy[str(server)]["coins"] = {}
+
+        # add user if needed
+        if user not in self.global_economy[str(server)]["coins"]:
+            self.global_economy[str(server)]["coins"][user] = 0
+
+        # add money to user
+        self.global_economy[str(server)]["coins"][user] += int(amount)
+
+        # save
+        with open("economy.json", "w") as file:
+            json.dump(self.global_economy, file, indent=4)
+
+    # charge money
+    def charge(self, server, User, amount):
+        # load money
+        with open("economy.json", "r") as file:
+            self.global_economy = json.load(file)
+
+        # create user variable
+        user = str(User).removeprefix("<@").removesuffix(">")
+
+        # add server if needed
+        if str(server) not in self.global_economy:
+            self.global_economy[str(server)] = {}
+
+        # add "coins" if needed
+        if "coins" not in self.global_economy[str(server)]:
+            self.global_economy[str(server)]["coins"] = {}
+
+        # add user if needed
+        if user not in self.global_economy[str(server)]["coins"]:
+            self.global_economy[str(server)]["coins"][user] = 0
+
+        # add money to user
+        self.global_economy[str(server)]["coins"][user] -= int(amount)
+
+        # save
+        with open("economy.json", "w") as file:
+            json.dump(self.global_economy, file, indent=4)
+
+    # set money
+    def set(self, server, User, amount):
+        # load money
+        with open("economy.json", "r") as file:
+            self.global_economy = json.load(file)
+
+        # create user variable
+        user = str(User).removeprefix("<@").removesuffix(">")
+
+        # add server if needed
+        if str(server) not in self.global_economy:
+            self.global_economy[str(server)] = {}
+
+        # add "coins" if needed
+        if "coins" not in self.global_economy[str(server)]:
+            self.global_economy[str(server)]["coins"] = {}
+
+        # add user if needed
+        if user not in self.global_economy[str(server)]["coins"] :
+            self.global_economy[str(server)]["coins"] [user] = 0
+
+        # add money to user
+        self.global_economy[str(server)]["coins"] [user] = int(amount)
+
+        # save
+        with open("economy.json", "w") as file:
+            json.dump(self.global_economy, file, indent=4)
+
+    # get user balance 
+    def get_balance(self, server, User):
+        # load money
+        with open("economy.json", "r") as file:
+            self.global_economy = json.load(file)
+
+        # user
+        user = str(User).removeprefix("<@").removesuffix(">")
+
+        # if user is broke 
+        if not str(server) in self.global_economy: return 0
+        if not "coins" in self.global_economy[str(server)]: return 0
+        if not user in self.global_economy[str(server)]["coins"] : return 0
+
+        # if user is NOT broke
+        return self.global_economy[str(server)]["coins"][user]
+
+# summon class
+economy = Economy()
 
 # detect if yes or no bot can send messages
 def canSendMsg(ctx: commands.Context):
@@ -578,8 +685,10 @@ funny_messages = [
 ]
 
 # on message sent
+money_cooldown = {}
 @bot.event
 async def on_message(message: discord.Message):
+    if message.author.id == bot.user.id: return
     try:
         if not message.channel.permissions_for(message.guild.me).send_messages: return
     except AttributeError:
@@ -605,120 +714,31 @@ async def on_message(message: discord.Message):
     if f"<@{str(bot.user.id)}>" in str(message.content):
         await message.reply(funny_messages[random.randint(0, (len(funny_messages)-1))])
 
+    # random chance to get coins
+    uid = str(message.author.id)
+    if random.randint(0,4) == 0:
+        if money_cooldown.get(uid) is None:
+            money_cooldown[uid] = 0
+        if money_cooldown[uid] <= 0:
+            economy.add(str(message.guild.id), uid, random.randint(1,3))
+            money_cooldown[uid] = 5
+            await message.reply("money")
+        else: pass
+
     # anti nuclear explosion or smtng idfk
     # WARNING : DO NOT ACCIDENTALLY DELETE THIS OR ELSE BOT GO KABOOM
     await bot.process_commands(message)
 
+# cooldowns for the random chance to get money when sending a message
+@tasks.loop(seconds=1)
+async def randomMoneyCd():
+    try:
+        for user in money_cooldown:
+            money_cooldown[user] -= 1
+    except KeyError: pass
+
 ################# ECONOMY : BUY, SELL, OBTAIN, USE
-# main class
-class Economy:
-    def __init__(self):
-        with open("economy.json", "r") as file:
-            self.global_economy = json.load(file)
-
-    # add money
-    def add(self, server, User, amount):
-        # load money
-        with open("economy.json", "r") as file:
-            self.global_economy = json.load(file)
-
-        # create user variable
-        user = str(User).removeprefix("<@").removesuffix(">")
-
-        # add server if needed
-        if str(server) not in self.global_economy:
-            self.global_economy[str(server)] = {}
-
-        # add "coins" if needed
-        if "coins" not in self.global_economy[str(server)]:
-            self.global_economy[str(server)]["coins"] = {}
-
-        # add user if needed
-        if user not in self.global_economy[str(server)]["coins"]:
-            self.global_economy[str(server)]["coins"][user] = 0
-
-        # add money to user
-        self.global_economy[str(server)]["coins"][user] += int(amount)
-
-        # save
-        with open("economy.json", "w") as file:
-            json.dump(self.global_economy, file, indent=4)
-
-    # charge money
-    def charge(self, server, User, amount):
-        # load money
-        with open("economy.json", "r") as file:
-            self.global_economy = json.load(file)
-
-        # create user variable
-        user = str(User).removeprefix("<@").removesuffix(">")
-
-        # add server if needed
-        if str(server) not in self.global_economy:
-            self.global_economy[str(server)] = {}
-
-        # add "coins" if needed
-        if "coins" not in self.global_economy[str(server)]:
-            self.global_economy[str(server)]["coins"] = {}
-
-        # add user if needed
-        if user not in self.global_economy[str(server)]["coins"]:
-            self.global_economy[str(server)]["coins"][user] = 0
-
-        # add money to user
-        self.global_economy[str(server)]["coins"][user] -= int(amount)
-
-        # save
-        with open("economy.json", "w") as file:
-            json.dump(self.global_economy, file, indent=4)
-
-    # set money
-    def set(self, server, User, amount):
-        # load money
-        with open("economy.json", "r") as file:
-            self.global_economy = json.load(file)
-
-        # create user variable
-        user = str(User).removeprefix("<@").removesuffix(">")
-
-        # add server if needed
-        if str(server) not in self.global_economy:
-            self.global_economy[str(server)] = {}
-
-        # add "coins" if needed
-        if "coins" not in self.global_economy[str(server)]:
-            self.global_economy[str(server)]["coins"] = {}
-
-        # add user if needed
-        if user not in self.global_economy[str(server)]["coins"] :
-            self.global_economy[str(server)]["coins"] [user] = 0
-
-        # add money to user
-        self.global_economy[str(server)]["coins"] [user] = int(amount)
-
-        # save
-        with open("economy.json", "w") as file:
-            json.dump(self.global_economy, file, indent=4)
-
-    # get user balance 
-    def get_balance(self, server, User):
-        # load money
-        with open("economy.json", "r") as file:
-            self.global_economy = json.load(file)
-
-        # user
-        user = str(User).removeprefix("<@").removesuffix(">")
-
-        # if user is broke 
-        if not str(server) in self.global_economy: return 0
-        if not "coins" in self.global_economy[str(server)]: return 0
-        if not user in self.global_economy[str(server)]["coins"] : return 0
-
-        # if user is NOT broke
-        return self.global_economy[str(server)]["coins"][user]
-
-# summon class
-economy = Economy()
+# economy class if defined at the beggining of this script
 
 # admin command : add money to user
 @bot.command()
@@ -952,6 +972,7 @@ async def on_ready():
     startCooldown.start()
     memezTimer.start()
     digCooldown.start()
+    randomMoneyCd.start()
     # say hello to console
     print(f"\033[1;49;31m> Succesfully started bot as \033[34m{bot.user} \033[1;49;31m! <\033[40m")
     # say hello to everyone
@@ -978,4 +999,3 @@ with open("token.json") as file:
     TOKEN = data["token"]
 
 bot.run(TOKEN)
-botId =  bot.user.id
