@@ -722,7 +722,6 @@ async def on_message(message: discord.Message):
         if money_cooldown[uid] <= 0:
             economy.add(str(message.guild.id), uid, random.randint(1,3))
             money_cooldown[uid] = 5
-            await message.reply("money")
         else: pass
 
     # anti nuclear explosion or smtng idfk
