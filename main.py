@@ -20,7 +20,7 @@ timer_start = time.perf_counter()
 timer_connect = None
 timer_started = None
 
-# admin users ID (can use admin commands)
+# admin users IDs (can use admin commands)
 ADMINS = [
     1109722931774357528,
     1400554243508797641,
@@ -802,7 +802,7 @@ async def dig(ctx: commands.Context):
     # id user is NOT on cooldown
     else:
         if canSendMsg(ctx):
-            dig_cooldown[serv][usrid] = 3
+            dig_cooldown[serv][usrid] = 0
             level = random.randint(1, 151)
             # 1 - 75 : rock (5-10 coins)
             # 76 - 100 : wooden plank (8 - 13 coins)
@@ -823,6 +823,11 @@ async def dig(ctx: commands.Context):
                     title="Rock",
                     description=f"You dug up a rock!\n**Obtained: {am} coins!**\n*Chance : 1/2*"
                 )
+                if os.name == "nt":
+                    file = discord.File("media\\rock.png", filename="rock.png")
+                else:
+                    file = discord.File("media/rock.png", filename="rock.png")
+                content.set_thumbnail(url="attachment://rock.png")
             # wooden plank
             elif level >= 76 and level <= 100:
                 am = random.randint(8, 13)
@@ -830,6 +835,11 @@ async def dig(ctx: commands.Context):
                     title="Wooden Plank",
                     description=f"You dug up a wooden plank!\n**Obtained: {am} coins!**\n*Chance : 1/6*"
                 )
+                if os.name == "nt":
+                    file = discord.File("media\\wooden_plank.png", filename="wooden_plank.png")
+                else:
+                    file = discord.File("media/wooden_plank.png", filename="wooden_plank.png")
+                content.set_thumbnail(url="attachment://wooden_plank.png")
             # big rock
             elif level >= 101 and level <= 109:
                 am = random.randint(15, 25)
@@ -837,6 +847,11 @@ async def dig(ctx: commands.Context):
                     title="Big Rock",
                     description=f"You dug up a big rock!\n**Obtained: {am} coins!**\n*Chance : 1/17*"
                 )
+                if os.name == "nt":
+                    file = discord.File("media\\big_rock.png", filename="big_rock.png")
+                else:
+                    file = discord.File("media/big_rock.png", filename="big_rock.png")
+                content.set_thumbnail(url="attachment://big_rock.png")
             # silver ore
             elif level >= 110 and level <= 120:
                 am = random.randint(15, 25)
@@ -844,6 +859,11 @@ async def dig(ctx: commands.Context):
                     title="Silver Ore",
                     description=f"You dug up some silver ore!\n**Obtained: {am} coins!**\n*Chance : 1/14*"
                 )
+                if os.name == "nt":
+                    file = discord.File("media\\silver_ore.png", filename="silver_ore.png")
+                else:
+                    file = discord.File("media/silver_ore.png", filename="silver_ore.png")
+                content.set_thumbnail(url="attachment://silver_ore.png")
             # silver bar
             elif level >= 121 and level <= 128:
                 am = random.randint(35, 45)
@@ -851,6 +871,11 @@ async def dig(ctx: commands.Context):
                     title="Silver Bar",
                     description=f"You dug up a silver bar!\n**Obtained: {am} coins!**\n*Chance : 1/19*"
                 )
+                if os.name == "nt":
+                    file = discord.File("media\\silver_bar.png", filename="silver_bar.png")
+                else:
+                    file = discord.File("media/silver_bar.png", filename="silver_bar.png")
+                content.set_thumbnail(url="attachment://silver_bar.png")
             # gold ore
             elif level >= 129 and level <= 134:
                 am = random.randint(43, 55)
@@ -858,6 +883,11 @@ async def dig(ctx: commands.Context):
                     title="Gold Ore",
                     description=f"You dug up some gold ore!\n**Obtained: {am} coins!**\n*Chance : 1/25*"
                 )
+                if os.name == "nt":
+                    file = discord.File("media\\gold_ore.png", filename="gold_ore.png")
+                else:
+                    file = discord.File("media/gold_ore.png", filename="gold_ore.png")
+                content.set_thumbnail(url="attachment://gold_ore.png")
             # gold bar
             elif level >= 135 and level <= 139:
                 am = random.randint(50, 70)
@@ -865,6 +895,11 @@ async def dig(ctx: commands.Context):
                     title="Gold Bar",
                     description=f"You dug up a gold bar!\n**Obtained: {am} coins!**\n*Chance : 1/30*"
                 )
+                if os.name == "nt":
+                    file = discord.File("media\\gold_bar.png", filename="gold_bar.png")
+                else:
+                    file = discord.File("media/gold_bar.png", filename="gold_bar.png")
+                content.set_thumbnail(url="attachment://gold_bar.png")
             # ruby ore
             elif level >= 140 and level <= 143:
                 am = random.randint(40, 65)
@@ -872,6 +907,11 @@ async def dig(ctx: commands.Context):
                     title="Ruby Ore",
                     description=f"You dug up some ruby ore!\n**Obtained: {am} coins!**\n*Chance : 1/38*"
                 )
+                if os.name == "nt":
+                    file = discord.File("media\\ruby_ore.png", filename="ruby_ore.png")
+                else:
+                    file = discord.File("media/ruby_ore.png", filename="ruby_ore.png")
+                content.set_thumbnail(url="attachment://ruby_ore.png")
             # ruby gem
             elif level >= 146 and level <= 148:
                 am = random.randint(75, 100)
@@ -879,6 +919,11 @@ async def dig(ctx: commands.Context):
                     title="Ruby Gem",
                     description=f"You dug up a ruby gem!\n**Obtained: {am} coins!**\n*Chance : 1/50*"
                 )
+                if os.name == "nt":
+                    file = discord.File("media\\ruby.png", filename="ruby.png")
+                else:
+                    file = discord.File("media/ruby.png", filename="ruby.png")
+                content.set_thumbnail(url="attachment://ruby.png")
             # sapphire ore
             elif level >= 149 and level <= 150:
                 am = random.randint(150, 300)
@@ -886,6 +931,11 @@ async def dig(ctx: commands.Context):
                     title="Sapphire Ore",
                     description=f"You dug up some sapphire ore!\n**Obtained: {am} coins!**\n*Chance : 1/75*"
                 )
+                if os.name == "nt":
+                    file = discord.File("media\\sapphire_ore.png", filename="sapphire_ore.png")
+                else:
+                    file = discord.File("media/sapphire_ore.png", filename="sapphire_ore.png")
+                content.set_thumbnail(url="attachment://sapphire_ore.png")
             # sapphire gem
             elif level == 151:
                 am = random.randint(500, 1500)
@@ -893,9 +943,14 @@ async def dig(ctx: commands.Context):
                     title="Sapphire Gem",
                     description=f"You dug up a sapphire gem!\n**Obtained: {am} coins!**\n*Chance : 1/150*"
                 )
+                if os.name == "nt":
+                    file = discord.File("media\\sapphire.png", filename="sapphire.png")
+                else:
+                    file = discord.File("media/sapphire.png", filename="sapphire.png")
+                content.set_thumbnail(url="attachment://sapphire.png")
 
             # tell user what they got
-            await ctx.reply(embed=content)
+            await ctx.reply(embed=content, file=file)
             economy.add(str(ctx.guild.id), str(ctx.author.id), am)
 
 # remove cooldown little at a time
