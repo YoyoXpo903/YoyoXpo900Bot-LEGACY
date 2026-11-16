@@ -852,14 +852,14 @@ async def dig(ctx: commands.Context):
                 am = random.randint(150, 300)
                 content = discord.Embed(colour=discord.Color.from_rgb(90, 140, 219),
                     title="Sapphire Ore",
-                    description=f"You dug up some sapphire ore!\n**Obtained: {am} coins!**\n*Chance : 1/76*"
+                    description=f"You dug up some sapphire ore!\n**Obtained: {am} coins!**\n*Chance : 1/75*"
                 )
             # sapphire gem
             elif level == 151:
                 am = random.randint(500, 1500)
                 content = discord.Embed(colour=discord.Color.from_rgb(176, 176, 176),
                     title="Sapphire Gem",
-                    description=f"You dug up a sapphire gem!\n**Obtained: {am} coins!**\n*Chance : 1/151*"
+                    description=f"You dug up a sapphire gem!\n**Obtained: {am} coins!**\n*Chance : 1/150*"
                 )
 
             # tell user what they got
