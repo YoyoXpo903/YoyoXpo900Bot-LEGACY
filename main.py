@@ -138,6 +138,94 @@ class Economy:
 
 economy = Economy()
 
+# inventory class
+class Inventory:
+    def __init__(self):
+        with open("inv.json", "r") as file:
+            self.global_inventories = json.load(file)
+
+        with open("c/items.json", "r") as file:
+            self.items = json.load(file)
+
+    def setup(self, ctx: commands.Context, user, item):
+        serv = str(ctx.guild.id)
+        user = str(user).strip().removeprefix("<@").removesuffix(">")
+        if serv not in self.global_inventories:
+            self.global_inventories[serv] = {}
+        if user not in self.global_inventories[serv]:
+            self.global_inventories[serv][user] = {}
+        if item not in self.global_inventories[serv][user]:
+            self.global_inventories[serv][user][item] = 0
+
+    def reload(self):
+        with open("inv.json", "r") as file:
+            self.global_inventories = json.load(file)
+    def save(self):
+        with open("inv.json", "w") as file:
+            json.dump(self.global_inventories, file, indent=4)
+
+    def itemExists(self, item: str):
+        self.reload()
+        item = str(item)
+        if not item in self.items:
+            return  False
+        else:
+            return True
+
+    def getItemAmount(self, ctx: commands.Context, user, item):
+        self.reload()
+        if not self.itemExists(item):
+            return
+        
+        serv = str(ctx.guild.id)
+        user = str(user).strip().removeprefix("<@").removesuffix(">")
+
+        if serv not in self.global_inventories:
+            return 0
+        if user not in self.global_inventories[serv]:
+            return 0
+        if item not in self.global_inventories[serv][user]:
+            return 0
+
+        return self.global_inventories[serv][user][item]
+
+    def give(self, ctx: commands.Context, user, item: str, amount: int):
+        self.reload()
+        # make sure the item exists
+        if not self.itemExists(item):
+            return
+        serv = str(ctx.guild.id)
+        user = str(user).strip().removeprefix("<@").removesuffix(">")
+        # make sure everything exists to avoid errors
+        self.setup(ctx, user, item)
+        # then, give item
+        self.global_inventories[serv][user][item] += int(amount)
+        # and save
+        self.save()
+
+    def remove(self, ctx: commands.Context, user, item: str, amount: int):
+        self.reload()
+        # make sure the item exists
+        if not self.itemExists(item):
+            return
+
+        # make sure the player has enough
+        if int(amount) > self.getItemAmount(ctx, user, item):
+            return
+
+        serv = str(ctx.guild.id)
+        user = str(user).strip().removeprefix("<@").removesuffix(">")
+
+        # make sure everything exists to avoid errors
+        self.setup(ctx, user, item)
+
+        # then, remove item
+        self.global_inventories[serv][user][item] -= int(amount)
+        # and save
+        self.save()
+
+inventory = Inventory()
+
 # detect if yes or no bot can send messages
 def canSendMsg(ctx: commands.Context):
     if ctx.bot_permissions.send_messages:
@@ -318,7 +406,9 @@ async def adminhelp(ctx: commands.Context):
             "[Economy related stuff]:\n"
             "`$>adminhelp eco_give`\n"
             "`$>adminhelp eco_rm`\n"
-            "`$>adminhelp eco_set`"
+            "`$>adminhelp eco_set`\n"
+            "`$>adminhelp item_give`\n"
+            "`$>adminhelp item_rm`"
         )
 
     # setHook
@@ -411,6 +501,36 @@ async def adminhelp(ctx: commands.Context):
             "`amount` : the amount to give\n"
             "\n"
             "Sets the amount of money a user has"
+        )
+
+    # item_give
+    elif cmd == "item_give":
+        if not ctx.guild is None:
+            await ctx.reply("Please check your DMs for help message.")
+        await ctx.author.send(
+            "# **===  item_give  ===**\n"
+            "\n"
+            "Usage : `$>item_give [user] [item] [amount]`\n"
+            "`user` : ping any user\n"
+            "`item` : the item id (exemple : the item ID of stone is `stone`, the item ID of sapphire ore is `sapphire_ore` etc.)\n"
+            "`amount` : the amount to give\n"
+            "\n"
+            "Gives item to a user"
+        )
+        
+    # item_rm
+    elif cmd == "item_rm":
+        if not ctx.guild is None:
+            await ctx.reply("Please check your DMs for help message.")
+        await ctx.author.send(
+            "# **===  item_rm  ===**\n"
+            "\n"
+            "Usage : `$>item_rm [user] [item] [amount]`\n"
+            "`user` : ping any user\n"
+            "`item` : the item id (exemple : the item ID of stone is `stone`, the item ID of sapphire ore is `sapphire_ore` etc.)\n"
+            "`amount` : the amount to give\n"
+            "\n"
+            "Removes item from a user"
         )
 
     ################### TEMPLATE
@@ -750,6 +870,7 @@ async def randomMoneyCd():
 
 ################# ECONOMY : BUY, SELL, OBTAIN, USE
 # economy class if defined at the beggining of this file
+# same for inventory class
 
 # admin command : add money to user
 @bot.command()
@@ -780,6 +901,37 @@ async def eco_set(ctx: commands.Context, user, amount):
     economy.set(s, user, amount)
     if canSendMsg(ctx):
         await ctx.reply(f"Set this user's balance to {amount} coins succesfully!")
+
+# admin command : give item
+@bot.command()
+async def item_give(ctx: commands.Context, user, item, amount):
+    if not ctx.author.id in ADMINS: 
+        await ctx.reply("You are missing permitions for that!")
+        return
+    if not inventory.itemExists(item):
+        await ctx.reply(f"Unknown item : `{item}`")
+        return
+    # actually give the item
+    inventory.give(ctx, user, item, amount)
+    if canSendMsg(ctx):
+        await ctx.reply(f"Succesfully gave user **{user}** the item **{amount}x {item}**") 
+
+# admin command : remove item
+@bot.command()
+async def item_rm(ctx: commands.Context, user, item, amount):
+    if not ctx.author.id in ADMINS: 
+        await ctx.reply("You are missing permitions for that!")
+        return
+    if not inventory.itemExists(item):
+        await ctx.reply(f"Unknown item : `{item}`")
+        return
+    if int(amount) > inventory.getItemAmount(ctx, user, item):
+        await ctx.reply(f"User does not have enough items for that;\n**User has: {inventory.getItemAmount(ctx, user, item)}**\n**Trying to remove : {amount}**")
+        return
+    # actually give the item
+    inventory.remove(ctx, user, item, amount)
+    if canSendMsg(ctx):
+        await ctx.reply(f"Succesfully removed user **{user}** the item **{amount}x {item}**") 
 
 # get money dig dig dig dig
 dig_cooldown = {}

@@ -1,0 +1,72 @@
+{
+    "stone": {
+        "name": "Stone",
+        "emoji": {
+            "main": "<:rock:1572136396452405328>",
+            "test": "<:rock:1572136927740690523>"
+        }
+    },
+    "wood": {
+        "name": "Wood",
+        "emoji": {
+            "main": "<:wooden_plank:1572136917149941870>",
+            "test": "<:wooden_plank:1572136917149941870>"
+        }
+    },
+    "silver_ore": {
+        "name": "Silver Ore",
+        "emoji": {
+            "main": "<:silver_ore:1572136388038492211>",
+            "test": "<:silver_ore:1572136918945366036>"
+        }
+    },
+    "silver_bar": {
+        "name": "Silver Bar",
+        "emoji": {
+            "main": "<:silver_bar:1572136389728804894>",
+            "test": "<:silver_bar:1572136920237088788>"
+        }
+    },
+    "gold_ore": {
+        "name": "Gold Ore",
+        "emoji": {
+            "main": "<:gold_ore:1572136929464684615>",
+            "test": "<:gold_ore:1572136397618421830>"
+        }
+    },
+    "gold_bar": {
+        "name": "Gold Bar",
+        "emoji": {
+            "main": "<:gold_bar:1572136932203561062>",
+            "test": "<:gold_bar:1572136398922842112>"
+        }
+    },
+    "ruby_ore": {
+        "name": "Ruby Ore",
+        "emoji": {
+            "main": "<:ruby_ore:1572136395252834354>",
+            "test": "<:ruby_ore:1572136925719040001>"
+        }
+    },
+    "ruby_gem": {
+        "name": "Ruby Gem",
+        "emoji": {
+            "main": "<:ruby:1572136391112921220>",
+            "test": "<:ruby:1572136923773014077>"
+        }
+    },
+    "sapphire_ore": {
+        "name": "Sapphire Ore",
+        "emoji": {
+            "main": "<:sapphire_ore:1572136393809858601>",
+            "test": "<:sapphire_ore:1572136922703339553>"
+        }
+    },
+    "sapphire_gem": {
+        "name": "Sapphire Gem",
+        "emoji": {
+            "main": "<:sapphire:1572136392614477824>",
+            "test": "<:sapphire:1572136921382129704>"
+        }
+    }
+}
