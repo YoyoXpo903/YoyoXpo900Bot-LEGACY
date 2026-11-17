@@ -1180,14 +1180,14 @@ async def on_connect():
                 colour=discord.Color.from_rgb(61, 252, 3),
                 title=f"**{bot.user.name}  is starting...**",
                 description=f"""
-                    **---- Times: ----**
-                    [0]: 0ms
-                    [1]: {timer_connect - timer_start:.2f}s
-                    [2]: N/A
+**---- Times: ----**
+[0]: 0ms
+[1]: {timer_connect - timer_start:.2f}s
+[2]: N/A
 
-                    [0]: Bot was started
-                    [1]: Bot connected to discord gateway succesfully
-                    [2]: Bot is ready to operate
+[0]: Bot was started
+[1]: Bot connected to discord gateway succesfully
+[2]: Bot is ready to operate
                     """
             )
             message = await channel.send(embed=content)
@@ -1215,14 +1215,14 @@ async def on_ready():
                 colour=discord.Color.from_rgb(61, 252, 3),
                 title=f"**{bot.user.name} has started sucesfully!**",
                 description=f"""
-                    **---- Times: ----**
-                    [0]: 0ms
-                    [1]: {timer_connect - timer_start:.2f}s
-                    [2]: {timer_started - timer_start:.2f}s
+**---- Times: ----**
+[0]: 0ms
+[1]: {timer_connect - timer_start:.2f}s
+[2]: {timer_started - timer_start:.2f}s
 
-                    [0]: Bot was started
-                    [1]: Bot connected to discord gateway succesfully
-                    [2]: Bot is ready to operate
+[0]: Bot was started
+[1]: Bot connected to discord gateway succesfully
+[2]: Bot is ready to operate
                 """
         )
         await message.edit(embed=content)
