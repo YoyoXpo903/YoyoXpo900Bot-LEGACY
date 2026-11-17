@@ -238,7 +238,8 @@ class Inventory:
         else:
             emoji = self.items[item]["emoji"]["test"]
 
-        return f"{emoji} **{self.items[item]["name"]}**"
+        name = str(self.items[item]["name"])
+        return f"{emoji} **{name}**"
 
     def getUserInv(self, ctx: commands.Context, user: str):
         self.reload()
@@ -1013,7 +1014,7 @@ async def dig(ctx: commands.Context):
                 iam = random.randint(1,2)
                 content = discord.Embed(colour=discord.Color.from_rgb(135, 135, 135),
                     title="Rock",
-                    description=f"You dug up a rock!\n**Obtained: {am} coins!**\n*Chance : 1/2*\n**+{iam}** {inventory.itemsDisplay("stone")}!"
+                    description=f"You dug up a rock!\n**Obtained: {am} coins!**\n*Chance : 1/2*\n**+{iam}** {inventory.itemsDisplay('stone')}!"
                 )
                 if os.name == "nt":
                     file = discord.File("media\\rock.png", filename="rock.png")
@@ -1027,7 +1028,7 @@ async def dig(ctx: commands.Context):
                 iam = random.randint(2,4)
                 content = discord.Embed(colour=discord.Color.from_rgb(196, 127, 37),
                     title="Wooden Plank",
-                    description=f"You dug up a wooden plank!\n**Obtained: {am} coins!**\n*Chance : 1/6*\n**+{iam}** {inventory.itemsDisplay("wood")}!"
+                    description=f"You dug up a wooden plank!\n**Obtained: {am} coins!**\n*Chance : 1/6*\n**+{iam}** {inventory.itemsDisplay('wood')}!"
                 )
                 if os.name == "nt":
                     file = discord.File("media\\wooden_plank.png", filename="wooden_plank.png")
@@ -1041,7 +1042,7 @@ async def dig(ctx: commands.Context):
                 iam = random.randint(8, 14)
                 content = discord.Embed(colour=discord.Color.from_rgb(135, 135, 135),
                     title="Big Rock",
-                    description=f"You dug up a big rock!\n**Obtained: {am} coins!**\n*Chance : 1/17*\n**+{iam}** {inventory.itemsDisplay("stone")}!"
+                    description=f"You dug up a big rock!\n**Obtained: {am} coins!**\n*Chance : 1/17*\n**+{iam}** {inventory.itemsDisplay('stone')}!"
                 )
                 if os.name == "nt":
                     file = discord.File("media\\big_rock.png", filename="big_rock.png")
@@ -1055,7 +1056,7 @@ async def dig(ctx: commands.Context):
                 iam = random.randint(2,5)
                 content = discord.Embed(colour=discord.Color.from_rgb(222, 222, 222),
                     title="Silver Ore",
-                    description=f"You dug up some silver ore!\n**Obtained: {am} coins!**\n*Chance : 1/14\n**+{iam}** {inventory.itemsDisplay("silver_ore")}!*"
+                    description=f"You dug up some silver ore!\n**Obtained: {am} coins!**\n*Chance : 1/14\n**+{iam}** {inventory.itemsDisplay('silver_ore')}!*"
                 )
                 if os.name == "nt":
                     file = discord.File("media\\silver_ore.png", filename="silver_ore.png")
@@ -1069,7 +1070,7 @@ async def dig(ctx: commands.Context):
                 iam = random.randint(2,5)
                 content = discord.Embed(colour=discord.Color.from_rgb(242, 242, 242),
                     title="Silver Bar",
-                    description=f"You dug up a silver bar!\n**Obtained: {am} coins!**\n*Chance : 1/19*\n**+{iam}** {inventory.itemsDisplay("silver_bar")}!"
+                    description=f"You dug up a silver bar!\n**Obtained: {am} coins!**\n*Chance : 1/19*\n**+{iam}** {inventory.itemsDisplay('silver_bar')}!"
                 )
                 if os.name == "nt":
                     file = discord.File("media\\silver_bar.png", filename="silver_bar.png")
@@ -1083,7 +1084,7 @@ async def dig(ctx: commands.Context):
                 iam = random.randint(2,5)
                 content = discord.Embed(colour=discord.Color.from_rgb(232, 190, 93),
                     title="Gold Ore",
-                    description=f"You dug up some gold ore!\n**Obtained: {am} coins!**\n*Chance : 1/25*\n**+{iam}** {inventory.itemsDisplay("gold_ore")}!"
+                    description=f"You dug up some gold ore!\n**Obtained: {am} coins!**\n*Chance : 1/25*\n**+{iam}** {inventory.itemsDisplay('gold_ore')}!"
                 )
                 if os.name == "nt":
                     file = discord.File("media\\gold_ore.png", filename="gold_ore.png")
@@ -1097,7 +1098,7 @@ async def dig(ctx: commands.Context):
                 iam = random.randint(2,5)
                 content = discord.Embed(colour=discord.Color.from_rgb(245, 226, 59),
                     title="Gold Bar",
-                    description=f"You dug up a gold bar!\n**Obtained: {am} coins!**\n*Chance : 1/30*\n**+{iam}** {inventory.itemsDisplay("gold_bar")}!"
+                    description=f"You dug up a gold bar!\n**Obtained: {am} coins!**\n*Chance : 1/30*\n**+{iam}** {inventory.itemsDisplay('gold_bar')}!"
                 )
                 if os.name == "nt":
                     file = discord.File("media\\gold_bar.png", filename="gold_bar.png")
@@ -1111,7 +1112,7 @@ async def dig(ctx: commands.Context):
                 iam = random.randint(2,5)
                 content = discord.Embed(colour=discord.Color.from_rgb(204, 87, 71),
                     title="Ruby Ore",
-                    description=f"You dug up some ruby ore!\n**Obtained: {am} coins!**\n*Chance : 1/38*\n**+{iam}** {inventory.itemsDisplay("ruby_ore")}!"
+                    description=f"You dug up some ruby ore!\n**Obtained: {am} coins!**\n*Chance : 1/38*\n**+{iam}** {inventory.itemsDisplay('ruby_ore')}!"
                 )
                 if os.name == "nt":
                     file = discord.File("media\\ruby_ore.png", filename="ruby_ore.png")
@@ -1125,7 +1126,7 @@ async def dig(ctx: commands.Context):
                 iam = random.randint(2,4)
                 content = discord.Embed(colour=discord.Color.from_rgb(212, 57, 57),
                     title="Ruby Gem",
-                    description=f"You dug up a ruby gem!\n**Obtained: {am} coins!**\n*Chance : 1/50*\n**+{iam}** {inventory.itemsDisplay("ruby_gem")}!"
+                    description=f"You dug up a ruby gem!\n**Obtained: {am} coins!**\n*Chance : 1/50*\n**+{iam}** {inventory.itemsDisplay('ruby_gem')}!"
                 )
                 if os.name == "nt":
                     file = discord.File("media\\ruby.png", filename="ruby.png")
@@ -1139,7 +1140,7 @@ async def dig(ctx: commands.Context):
                 iam = random.randint(2,5)
                 content = discord.Embed(colour=discord.Color.from_rgb(90, 140, 219),
                     title="Sapphire Ore",
-                    description=f"You dug up some sapphire ore!\n**Obtained: {am} coins!**\n*Chance : 1/75*\n**+{iam}** {inventory.itemsDisplay("sapphire_ore")}!"
+                    description=f"You dug up some sapphire ore!\n**Obtained: {am} coins!**\n*Chance : 1/75*\n**+{iam}** {inventory.itemsDisplay('sapphire_ore')}!"
                 )
                 if os.name == "nt":
                     file = discord.File("media\\sapphire_ore.png", filename="sapphire_ore.png")
@@ -1153,7 +1154,7 @@ async def dig(ctx: commands.Context):
                 iam = random.randint(2,3)
                 content = discord.Embed(colour=discord.Color.from_rgb(176, 176, 176),
                     title="Sapphire Gem",
-                    description=f"You dug up a sapphire gem!\n**Obtained: {am} coins!**\n*Chance : 1/150*\n**+{iam}** {inventory.itemsDisplay("sapphire_gem")}!"
+                    description=f"You dug up a sapphire gem!\n**Obtained: {am} coins!**\n*Chance : 1/150*\n**+{iam}** {inventory.itemsDisplay('sapphire_gem')}!"
                 )
                 if os.name == "nt":
                     file = discord.File("media\\sapphire.png", filename="sapphire.png")
