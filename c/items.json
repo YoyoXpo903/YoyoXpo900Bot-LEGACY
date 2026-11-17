@@ -30,15 +30,15 @@
     "gold_ore": {
         "name": "Gold Ore",
         "emoji": {
-            "main": "<:gold_ore:1572136929464684615>",
-            "test": "<:gold_ore:1572136397618421830>"
+            "main": "<:gold_ore:1572136397618421830>",
+            "test": "<:gold_ore:1572136929464684615>"
         }
     },
     "gold_bar": {
         "name": "Gold Bar",
         "emoji": {
-            "main": "<:gold_bar:1572136932203561062>",
-            "test": "<:gold_bar:1572136398922842112>"
+            "main": "<:gold_bar:1572136398922842112>",
+            "test": "<:gold_bar:1572136932203561062>"
         }
     },
     "ruby_ore": {
