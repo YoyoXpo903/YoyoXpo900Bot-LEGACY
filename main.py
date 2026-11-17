@@ -136,7 +136,6 @@ class Economy:
         # if user is NOT broke
         return self.global_economy[str(server)]["coins"][user]
 
-# summon class
 economy = Economy()
 
 # detect if yes or no bot can send messages
@@ -750,7 +749,7 @@ async def randomMoneyCd():
     except KeyError: pass
 
 ################# ECONOMY : BUY, SELL, OBTAIN, USE
-# economy class if defined at the beggining of this script
+# economy class if defined at the beggining of this file
 
 # admin command : add money to user
 @bot.command()
@@ -966,20 +965,36 @@ async def digCooldown():
 @bot.command()
 async def digodds(ctx: commands.Context):
     if canSendMsg(ctx):
-        await ctx.reply(embed=discord.Embed(colour=discord.Color.red(),
-            title="Odds for the `$>dig` command",
-            description="**Rock** : 1/2 chance\n"
-            "**Wooden plank** : 1/6 chance\n"
-            "**Big Rock** : 1/17 chance\n"
-            "**Silver Ore** : 1/14 chance\n"
-            "**Silver Bar** : 1/19 chance\n"
-            "**Gold Ore** : 1/25 chance\n"
-            "**Gold Bar** : 1/30 chance\n"
-            "**Ruby Ore** : 1/38 chance\n"
-            "**Ruby Gem** : 1/50 chance\n"
-            "**Sapphire Ore** : 1/75 chance\n"
-            "**Sapphire Gem** : 1/150 chance\n"
-        ))
+        if bot.user.id == 1564211285112131586:
+            await ctx.reply(embed=discord.Embed(colour=discord.Color.red(),
+                title="Odds for the `$>dig` command",
+                description="<:rock:1572136927740690523> **Rock** : 1/2 chance\n"
+                "<:wooden_plank:1572136917149941870> **Wooden plank** : 1/6 chance\n"
+                "<:big_rock:1572136934212374568> **Big Rock** : 1/17 chance\n"
+                "<:silver_ore:1572136918945366036> **Silver Ore** : 1/14 chance\n"
+                "<:silver_bar:1572136920237088788> **Silver Bar** : 1/19 chance\n"
+                "<:gold_ore:1572136929464684615> **Gold Ore** : 1/25 chance\n"
+                "<:gold_bar:1572136932203561062> **Gold Bar** : 1/30 chance\n"
+                "<:ruby_ore:1572136925719040001> **Ruby Ore** : 1/38 chance\n"
+                "<:ruby:1572136923773014077> **Ruby Gem** : 1/50 chance\n"
+                "<:sapphire_ore:1572136922703339553> **Sapphire Ore** : 1/75 chance\n"
+                "<:sapphire:1572136921382129704> **Sapphire Gem** : 1/150 chance\n"
+            ))
+        else:
+            await ctx.reply(embed=discord.Embed(colour=discord.Color.red(),
+                title="Odds for the `$>dig` command",
+                description="<:rock:1572136396452405328> **Rock** : 1/2 chance\n"
+                "<:wooden_plank:1572136386033881119> **Wooden plank** : 1/6 chance\n"
+                "<:big_rock:1572136400147582986> **Big Rock** : 1/17 chance\n"
+                "<:silver_ore:1572136388038492211> **Silver Ore** : 1/14 chance\n"
+                "<:silver_bar:1572136389728804894> **Silver Bar** : 1/19 chance\n"
+                "<:gold_ore:1572136397618421830> **Gold Ore** : 1/25 chance\n"
+                "<:gold_bar:1572136398922842112> **Gold Bar** : 1/30 chance\n"
+                "<:ruby_ore:1572136395252834354> **Ruby Ore** : 1/38 chance\n"
+                "<:ruby:1572136391112921220> **Ruby Gem** : 1/50 chance\n"
+                "<:sapphire_ore:1572136393809858601> **Sapphire Ore** : 1/75 chance\n"
+                "<:sapphire:1572136392614477824> **Sapphire Gem** : 1/150 chance\n"
+            ))
 
 # get your balance
 @bot.command()
