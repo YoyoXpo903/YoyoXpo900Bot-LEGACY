@@ -1,0 +1,35 @@
+{
+    "1556309929084588032": {
+        "channels": {
+            "1556309931353837651": {
+                "url": "https://discord.com/api/webhooks/1556319168314347622/NfRn2gGekax39Dx_MKE9vpZC5CbxN8v16Mvy6imd7Ku4g5PsAaZI4ZwqgkrkjjbBIf4n"
+            },
+            "1556695334099619964": {
+                "url": "https://discord.com/api/webhooks/1556695653092954257/ETa2H5evv8BqgbE-Zzwtsp54OtkYducIU3wRbrSn3HwpueI7UxB0dFQ5YmN45FtzoRxv"
+            },
+            "1564217197851582585": {
+                "url": "https://discord.com/api/webhooks/1564217277447151667/xibHka1hMamfswKg-J-cKHVFlO_aENifBZbBf_BcmC44e0NYRZx64w7x0uiBz7lmfWpw"
+            }
+        },
+        "logging_channel": "1556697514525065226",
+        "memez_timer": 77309,
+        "memes_channel": "1560985229131517972",
+        "uptime_channel": "1565746987217715260"
+    },
+    "1387149260306255952": {
+        "channels": {
+            "1387149261468073997": {
+                "url": "https://discord.com/api/webhooks/1556366278430556230/zwQgUnOWHohLcyO3ubKHWYk17t1s5NzWrGip4UAHLVUxvcSAySy3XqpRXH-jYzig02p1"
+            },
+            "1387475443451433040": {
+                "url": "https://discord.com/api/webhooks/1556721139273703424/zDfLdQDREoqWBvB2FmiOTKCCusypJwhZMa4EH3j1GEmwGIub6yZ1tSI7mLcydW62e33W"
+            },
+            "1397933325607243888": {
+                "url": "https://discord.com/api/webhooks/1556721303749267606/En3A7Jg7C8iNbFeg1cYskAO6vckRA9hWrX1Pd5R2SPTUM7rlVSswdQcgo3am_udt0QA2"
+            }
+        },
+        "logging_channel": "1556727379500736544",
+        "memez_timer": 77309,
+        "memes_channel": "1397933325607243888"
+    }
+}

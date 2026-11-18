@@ -35,13 +35,183 @@ botIds = {
     "test": 1564211285112131586
 }
 
+# Buttons for messages
+class MsgButtons:
+    # auto miners buttons
+    class auto_miners(discord.ui.View):
+        def __init__(self, user):
+            super().__init__(timeout=60)
+            self.uid = int(str(user).removeprefix("<@").removesuffix(">"))
+
+        @discord.ui.button(label="Hire miners", style=discord.ButtonStyle.primary)
+        async def btn_buy(self, interaction: discord.Interaction, button: discord.ui.Button):
+            if not interaction.user.id == self.uid:
+                await interaction.response.defer()
+            else:
+                view = MsgButtons.auto_miners_hire(self.uid)
+                await interaction.response.send_message(f"# Choose how many workers you want to hire :\n<@{interaction.user.id}>\n**Current : 1**", view=view)
+
+        @discord.ui.button(label="Fire miners", style=discord.ButtonStyle.danger)
+        async def btn_sell(self, interaction: discord.Interaction, button: discord.ui.Button):
+            if not interaction.user.id == self.uid:
+                await interaction.response.defer()
+            else:
+                view = MsgButtons.auto_miners_fire(self.uid)
+                await interaction.response.send_message(f"# Choose how many workers you want to fire :\n<@{interaction.user.id}>\n**Current : 1**", view=view)
+
+    class auto_miners_hire(discord.ui.View):
+        def __init__(self, user):
+            super().__init__(timeout=60)
+            self.amount = 1
+            self.uid = user
+
+        @discord.ui.button(label="+1", style=discord.ButtonStyle.primary)
+        async def btn_plus_1(self, interaction: discord.Interaction, button: discord.ui.Button):
+            if not interaction.user.id == self.uid:
+                await interaction.response.defer()
+                return
+            self.amount += 1
+            await interaction.response.edit_message(content=f"# Choose how many workers you want to hire :\n<@{interaction.user.id}>\n**Current : {self.amount}**")
+
+        @discord.ui.button(label="+5", style=discord.ButtonStyle.primary)
+        async def btn_plus_5(self, interaction: discord.Interaction, button: discord.ui.Button):
+            if not interaction.user.id == self.uid:
+                await interaction.response.defer()
+                return
+            self.amount += 5
+            await interaction.response.edit_message(content=f"# Choose how many workers you want to hire :\n<@{interaction.user.id}>\n**Current : {self.amount}**")
+
+        @discord.ui.button(label="+10", style=discord.ButtonStyle.primary)
+        async def btn_plus_10(self, interaction: discord.Interaction, button: discord.ui.Button):
+            if not interaction.user.id == self.uid:
+                await interaction.response.defer()
+                return
+            self.amount += 10
+            await interaction.response.edit_message(content=f"# Choose how many workers you want to hire :\n<@{interaction.user.id}>\n**Current : {self.amount}**")
+
+        @discord.ui.button(label="-1", style=discord.ButtonStyle.secondary)
+        async def btn_minus_1(self, interaction: discord.Interaction, button: discord.ui.Button):
+            if not interaction.user.id == self.uid:
+                await interaction.response.defer()
+                return
+            if self.amount - 1 <= 0:
+                await interaction.response.defer()
+            else:
+                self.amount -= 1
+                await interaction.response.edit_message(content=f"# Choose how many workers you want to hire :\n<@{interaction.user.id}>\n**Current : {self.amount}**")
+
+        @discord.ui.button(label="-5", style=discord.ButtonStyle.secondary)
+        async def btn_minus_5(self, interaction: discord.Interaction, button: discord.ui.Button):
+            if not interaction.user.id == self.uid:
+                await interaction.response.defer()
+                return
+            if self.amount - 5 <= 0: 
+                await interaction.response.defer()
+            else:
+                self.amount -= 5
+                await interaction.response.edit_message(content=f"# Choose how many workers you want to hire :\n<@{interaction.user.id}>\n**Current : {self.amount}**")
+
+        @discord.ui.button(label="-10", style=discord.ButtonStyle.secondary)
+        async def btn_minus_10(self, interaction: discord.Interaction, button: discord.ui.Button):
+            if not interaction.user.id == self.uid:
+                await interaction.response.defer()
+                return
+            if self.amount - 10 <= 0:
+                await interaction.response.defer()
+            else:
+                self.amount -= 10
+                await interaction.response.edit_message(content=f"# Choose how many workers you want to hire :\n<@{interaction.user.id}>\n**Current : {self.amount}**")
+
+        @discord.ui.button(label="Confirm", style=discord.ButtonStyle.success)
+        async def btn_confirm(self, interaction: discord.Interaction, button: discord.ui.Button):
+            if not interaction.user.id == self.uid:
+                await interaction.response.defer()
+                return
+            s = str(interaction.guild.id)
+            u = interaction.user.id
+            if not economy.get_balance(s, u) >= (economy.get_price("autominer") * self.amount):
+                await interaction.response.send_message(content=f"**You don't have enough money for that <@{interaction.user.id}> !**\nNeeds : **{economy.get_price('autominer') * self.amount} coins/h**\nYou have : **{economy.get_balance(s, u)} coins**")
+            else:
+                autominers.buy(str(interaction.guild.id), str(interaction.user.id), int(self.amount))
+                await interaction.response.send_message(content=f"**Succesfully hired {self.amount} miners <@{interaction.user.id}> !**\nThey will cost : **{economy.get_price('autominer') * self.amount} coins/h**")
+
+    class auto_miners_fire(discord.ui.View):
+        def __init__(self, user):
+            super().__init__(timeout=60)
+            self.amount = 1
+            self.uid = user
+
+        @discord.ui.button(label="+1", style=discord.ButtonStyle.primary)
+        async def btn_plus_1(self, interaction: discord.Interaction, button: discord.ui.Button):
+            if not interaction.user.id == self.uid:
+                await interaction.response.defer()
+                return
+            self.amount += 1
+            await interaction.response.edit_message(content=f"# Choose how many workers you want to fire :\n<@{interaction.user.id}>\n**Current : {self.amount}**")
+
+        @discord.ui.button(label="+5", style=discord.ButtonStyle.primary)
+        async def btn_plus_5(self, interaction: discord.Interaction, button: discord.ui.Button):
+            if not interaction.user.id == self.uid:
+                await interaction.response.defer()
+                return
+            self.amount += 5
+            await interaction.response.edit_message(content=f"# Choose how many workers you want to fire :\n<@{interaction.user.id}>\n**Current : {self.amount}**")
+
+        @discord.ui.button(label="+10", style=discord.ButtonStyle.primary)
+        async def btn_plus_10(self, interaction: discord.Interaction, button: discord.ui.Button):
+            if not interaction.user.id == self.uid:
+                await interaction.response.defer()
+                return
+            self.amount += 10
+            await interaction.response.edit_message(content=f"# Choose how many workers you want to fire :\n<@{interaction.user.id}>\n**Current : {self.amount}**")
+
+        @discord.ui.button(label="-1", style=discord.ButtonStyle.secondary)
+        async def btn_minus_1(self, interaction: discord.Interaction, button: discord.ui.Button):
+            if not interaction.user.id == self.uid:
+                await interaction.response.defer()
+                return
+            if self.amount - 1 <= 0:
+                await interaction.response.defer()
+            else:
+                self.amount -= 1
+                await interaction.response.edit_message(content=f"# Choose how many workers you want to fire :\n<@{interaction.user.id}>\n**Current : {self.amount}**")
+
+        @discord.ui.button(label="-5", style=discord.ButtonStyle.secondary)
+        async def btn_minus_5(self, interaction: discord.Interaction, button: discord.ui.Button):
+            if not interaction.user.id == self.uid:
+                await interaction.response.defer()
+                return
+            if self.amount - 5 <= 0: 
+                await interaction.response.defer()
+            else:
+                self.amount -= 5
+                await interaction.response.edit_message(content=f"# Choose how many workers you want to fire :\n<@{interaction.user.id}>\n**Current : {self.amount}**")
+
+        @discord.ui.button(label="-10", style=discord.ButtonStyle.secondary)
+        async def btn_minus_10(self, interaction: discord.Interaction, button: discord.ui.Button):
+            if not interaction.user.id == self.uid:
+                await interaction.response.defer()
+                return
+            if self.amount - 10 <= 0:
+                await interaction.response.defer()
+            else:
+                self.amount -= 10
+                await interaction.response.edit_message(content=f"# Choose how many workers you want to fire :\n<@{interaction.user.id}>\n**Current : {self.amount}**")
+
+        @discord.ui.button(label="Confirm", style=discord.ButtonStyle.success)
+        async def btn_confirm(self, interaction: discord.Interaction, button: discord.ui.Button):
+            if not interaction.user.id == self.uid:
+                await interaction.response.defer()
+                return
+            autominers.fire(str(interaction.guild.id), str(interaction.user.id), int(self.amount))
+            await interaction.response.send_message(content=f"**Succesfully fired {self.amount} miners <@{interaction.user.id}> !**\nYou are no longer paying : **{economy.get_price('autominer') * self.amount} coins/h**")
+
 # economy class
 class Economy:
     def __init__(self):
         with open("economy.json", "r") as file:
             self.global_economy = json.load(file)
 
-    # add money
     def add(self, server, User, amount):
         # load money
         with open("economy.json", "r") as file:
@@ -69,7 +239,6 @@ class Economy:
         with open("economy.json", "w") as file:
             json.dump(self.global_economy, file, indent=4)
 
-    # charge money
     def charge(self, server, User, amount):
         # load money
         with open("economy.json", "r") as file:
@@ -97,7 +266,6 @@ class Economy:
         with open("economy.json", "w") as file:
             json.dump(self.global_economy, file, indent=4)
 
-    # set money
     def set(self, server, User, amount):
         # load money
         with open("economy.json", "r") as file:
@@ -125,7 +293,6 @@ class Economy:
         with open("economy.json", "w") as file:
             json.dump(self.global_economy, file, indent=4)
 
-    # get user balance 
     def get_balance(self, server, User):
         # load money
         with open("economy.json", "r") as file:
@@ -142,12 +309,21 @@ class Economy:
         # if user is NOT broke
         return self.global_economy[str(server)]["coins"][user]
 
+    def get_price(self, item):
+        with open("c/prices.json") as file:
+            data = json.load(file)
+        try:
+            if not data[item]: return 0
+            return data[item]
+
+        except KeyError: return 0
+
 economy = Economy()
 
 # inventory class
 class Inventory:
     def __init__(self):
-        with open("inv.json", "r") as file:
+        with open("miners.json", "r") as file:
             self.global_inventories = json.load(file)
 
         with open("c/items.json", "r") as file:
@@ -257,6 +433,72 @@ class Inventory:
 
 inventory = Inventory()
 
+# class autominers
+class Autominers:
+    def __init__(self):
+        with open("miners.json", "r") as file:
+            self._global = json.load(file)
+
+    def setup(self, ctx: commands.Context):
+        self.reload()
+        serv = str(ctx.guild.id)
+        user = str(ctx.author.id)
+        if serv not in self._global:
+            self._global[serv] = {}
+        if user not in self._global[serv]:
+            self._global[serv][user] = 0
+        self.save()
+
+    def setup_alt(self, serv, user):
+        self.reload()
+        serv = str(serv)
+        user = str(user)
+        if serv not in self._global:
+            self._global[serv] = {}
+        if user not in self._global[serv]:
+            self._global[serv][user] = 0
+        self.save()
+
+    def reload(self):
+        with open("miners.json", "r") as file:
+            self._global = json.load(file)
+    def save(self):
+        with open("miners.json", "w") as file:
+            json.dump(self._global, file, indent=4)
+
+    def buy(self, serv, user, amount):
+        self.reload()
+        self.setup_alt(serv, user)
+        serv = str(serv)
+        user = str(user)
+        amount = int(amount)
+        self._global[serv][user] += amount
+        self.save()
+
+    def fire(self, serv, user, amount):
+        self.reload()
+        self.setup_alt(serv, user)
+        serv = str(serv)
+        user = str(user)
+        amount = int(amount)
+        left = amount
+
+        while left > 0:
+            self._global[serv][user] = max(0, self._global[serv][user] - 1)
+            self.save()
+            left -= 1
+
+        self.save()
+
+    def get_amount(self, ctx: commands.Context):
+        self.reload()
+        self.setup(ctx)
+        serv = str(ctx.guild.id)
+        user = str(ctx.author.id)
+        return self._global[serv][user]
+
+autominers = Autominers()
+
 # detect if yes or no bot can send messages
 def canSendMsg(ctx: commands.Context):
     if ctx.bot_permissions.send_messages:
@@ -317,7 +559,8 @@ async def help(ctx: commands.Context):
             "`$>help to144p`\n"
             "`$>help dig`\n"
             "`$>help digodds`\n"
-            "`$>help inv`"
+            "`$>help inv`\n"
+            "`$>help autominer`"
         )
 
     # per-command help
@@ -406,6 +649,18 @@ async def help(ctx: commands.Context):
             "`user` : Optional argument : a ping of the user you want to see the inventory of\n"
             "\n"
             "Shows a user's inventory\n"
+        )
+
+    # commandName
+    elif cmd == "autominer":
+        if not ctx.guild is None:
+            await ctx.reply("Please check your DMs for help message.")
+        await ctx.author.send(
+            "# **===  autominer  ===**\n"
+            "\n"
+            "Usage : `$>autominer`\n"
+            "\n"
+            "Opens the auto miners config panel\n"
         )
 
     ################### TEMPLATE
@@ -979,6 +1234,168 @@ async def item_rm(ctx: commands.Context, user, item, amount):
         await ctx.reply(f"Succesfully removed user **{user}** the item **{amount}x {item}**") 
 
 # get money dig dig dig dig
+def doDig(ctx):
+    if canSendMsg(ctx):
+        level = random.randint(1, 150)
+        item = {"item": "stone", "amount": 1}
+
+        # rock
+        if level >= 1 and level <= 75:
+            am = random.randint(5, 10)
+            iam = random.randint(1,2)
+            content = discord.Embed(colour=discord.Color.from_rgb(135, 135, 135),
+                title="Rock",
+                description=f"You dug up a rock!\n**Obtained: {am} coins!**\n*Chance : 1/2*\n**+{iam}** {inventory.itemsDisplay('stone')}!"
+            )
+            if os.name == "nt":
+                file = discord.File("media\\rock.png", filename="rock.png")
+            else:
+                file = discord.File("media/rock.png", filename="rock.png")
+            item = {"item": "stone", "amount": iam}
+            content.set_thumbnail(url="attachment://rock.png")
+        # wooden plank
+        elif level >= 76 and level <= 100:
+            am = random.randint(8, 13)
+            iam = random.randint(2,4)
+            content = discord.Embed(colour=discord.Color.from_rgb(196, 127, 37),
+                title="Wooden Plank",
+                description=f"You dug up a wooden plank!\n**Obtained: {am} coins!**\n*Chance : 1/6*\n**+{iam}** {inventory.itemsDisplay('wood')}!"
+            )
+            if os.name == "nt":
+                file = discord.File("media\\wooden_plank.png", filename="wooden_plank.png")
+            else:
+                file = discord.File("media/wooden_plank.png", filename="wooden_plank.png")
+            item = {"item": "wood", "amount": iam}
+            content.set_thumbnail(url="attachment://wooden_plank.png")
+        # big rock
+        elif level >= 101 and level <= 109:
+            am = random.randint(15, 25)
+            iam = random.randint(8, 14)
+            content = discord.Embed(colour=discord.Color.from_rgb(135, 135, 135),
+                title="Big Rock",
+                description=f"You dug up a big rock!\n**Obtained: {am} coins!**\n*Chance : 1/17*\n**+{iam}** {inventory.itemsDisplay('stone')}!"
+            )
+            if os.name == "nt":
+                file = discord.File("media\\big_rock.png", filename="big_rock.png")
+            else:
+                file = discord.File("media/big_rock.png", filename="big_rock.png")
+            item = {"item": "stone", "amount": iam}
+            content.set_thumbnail(url="attachment://big_rock.png")
+        # silver ore
+        elif level >= 110 and level <= 120:
+            am = random.randint(15, 25)
+            iam = random.randint(2,5)
+            content = discord.Embed(colour=discord.Color.from_rgb(222, 222, 222),
+                title="Silver Ore",
+                description=f"You dug up some silver ore!\n**Obtained: {am} coins!**\n*Chance : 1/14\n**+{iam}** {inventory.itemsDisplay('silver_ore')}!*"
+            )
+            if os.name == "nt":
+                file = discord.File("media\\silver_ore.png", filename="silver_ore.png")
+            else:
+                file = discord.File("media/silver_ore.png", filename="silver_ore.png")
+            item = {"item": "silver_ore", "amount": iam}
+            content.set_thumbnail(url="attachment://silver_ore.png")
+        # silver bar
+        elif level >= 121 and level <= 128:
+            am = random.randint(35, 45)
+            iam = random.randint(2,5)
+            content = discord.Embed(colour=discord.Color.from_rgb(242, 242, 242),
+                title="Silver Bar",
+                description=f"You dug up a silver bar!\n**Obtained: {am} coins!**\n*Chance : 1/19*\n**+{iam}** {inventory.itemsDisplay('silver_bar')}!"
+            )
+            if os.name == "nt":
+                file = discord.File("media\\silver_bar.png", filename="silver_bar.png")
+            else:
+                file = discord.File("media/silver_bar.png", filename="silver_bar.png")
+            item = {"item": "silver_bar", "amount": iam}
+            content.set_thumbnail(url="attachment://silver_bar.png")
+        # gold ore
+        elif level >= 129 and level <= 134:
+            am = random.randint(43, 55)
+            iam = random.randint(2,5)
+            content = discord.Embed(colour=discord.Color.from_rgb(232, 190, 93),
+                title="Gold Ore",
+                description=f"You dug up some gold ore!\n**Obtained: {am} coins!**\n*Chance : 1/25*\n**+{iam}** {inventory.itemsDisplay('gold_ore')}!"
+            )
+            if os.name == "nt":
+                file = discord.File("media\\gold_ore.png", filename="gold_ore.png")
+            else:
+                file = discord.File("media/gold_ore.png", filename="gold_ore.png")
+            item = {"item": "gold_ore", "amount": iam}
+            content.set_thumbnail(url="attachment://gold_ore.png")
+        # gold bar
+        elif level >= 135 and level <= 139:
+            am = random.randint(50, 70)
+            iam = random.randint(2,5)
+            content = discord.Embed(colour=discord.Color.from_rgb(245, 226, 59),
+                title="Gold Bar",
+                description=f"You dug up a gold bar!\n**Obtained: {am} coins!**\n*Chance : 1/30*\n**+{iam}** {inventory.itemsDisplay('gold_bar')}!"
+            )
+            if os.name == "nt":
+                file = discord.File("media\\gold_bar.png", filename="gold_bar.png")
+            else:
+                file = discord.File("media/gold_bar.png", filename="gold_bar.png")
+            item = {"item": "gold_bar", "amount": iam}
+            content.set_thumbnail(url="attachment://gold_bar.png")
+        # ruby ore
+        elif level >= 140 and level <= 143:
+            am = random.randint(40, 65)
+            iam = random.randint(2,5)
+            content = discord.Embed(colour=discord.Color.from_rgb(204, 87, 71),
+                title="Ruby Ore",
+                description=f"You dug up some ruby ore!\n**Obtained: {am} coins!**\n*Chance : 1/38*\n**+{iam}** {inventory.itemsDisplay('ruby_ore')}!"
+            )
+            if os.name == "nt":
+                file = discord.File("media\\ruby_ore.png", filename="ruby_ore.png")
+            else:
+                file = discord.File("media/ruby_ore.png", filename="ruby_ore.png")
+            item = {"item": "ruby_ore", "amount": iam}
+            content.set_thumbnail(url="attachment://ruby_ore.png")
+        # ruby gem
+        elif level >= 144 and level <= 146:
+            am = random.randint(75, 100)
+            iam = random.randint(2,4)
+            content = discord.Embed(colour=discord.Color.from_rgb(212, 57, 57),
+                title="Ruby Gem",
+                description=f"You dug up a ruby gem!\n**Obtained: {am} coins!**\n*Chance : 1/50*\n**+{iam}** {inventory.itemsDisplay('ruby_gem')}!"
+            )
+            if os.name == "nt":
+                file = discord.File("media\\ruby.png", filename="ruby.png")
+            else:
+                file = discord.File("media/ruby.png", filename="ruby.png")
+            item = {"item": "ruby_gem", "amount": iam}
+            content.set_thumbnail(url="attachment://ruby.png")
+        # sapphire ore
+        elif level >= 147 and level <= 149:
+            am = random.randint(150, 300)
+            iam = random.randint(2,5)
+            content = discord.Embed(colour=discord.Color.from_rgb(90, 140, 219),
+                title="Sapphire Ore",
+                description=f"You dug up some sapphire ore!\n**Obtained: {am} coins!**\n*Chance : 1/75*\n**+{iam}** {inventory.itemsDisplay('sapphire_ore')}!"
+            )
+            if os.name == "nt":
+                file = discord.File("media\\sapphire_ore.png", filename="sapphire_ore.png")
+            else:
+                file = discord.File("media/sapphire_ore.png", filename="sapphire_ore.png")
+            item = {"item": "sapphire_ore", "amount": iam}
+            content.set_thumbnail(url="attachment://sapphire_ore.png")
+        # sapphire gem
+        elif level == 150:
+            am = random.randint(500, 1500)
+            iam = random.randint(2,3)
+            content = discord.Embed(colour=discord.Color.from_rgb(176, 176, 176),
+                title="Sapphire Gem",
+                description=f"You dug up a sapphire gem!\n**Obtained: {am} coins!**\n*Chance : 1/150*\n**+{iam}** {inventory.itemsDisplay('sapphire_gem')}!"
+            )
+            if os.name == "nt":
+                file = discord.File("media\\sapphire.png", filename="sapphire.png")
+            else:
+                file = discord.File("media/sapphire.png", filename="sapphire.png")
+            item = {"item": "sapphire_gem", "amount": iam}
+            content.set_thumbnail(url="attachment://sapphire.png")
+
+        return content, am, item, file
+
 dig_cooldown = {}
 @bot.command()
 async def dig(ctx: commands.Context):
@@ -997,181 +1414,13 @@ async def dig(ctx: commands.Context):
         return
     # id user is NOT on cooldown
     else:
-        if canSendMsg(ctx):
-            dig_cooldown[serv][usrid] = 3
-            level = random.randint(1, 150)
-            item = {"item": "stone", "amount": 1}
-            # 1 - 75 : rock (5-10 coins)
-            # 76 - 100 : wooden plank (8 - 13 coins)
-            # 101 - 109 : big rock (15 - 25 coins)
-            # 110 - 120 : silver ore (30 - 45 coins)
-            # 121 - 128 : silver bar (35 - 45 coins)
-            # 129 - 134 : golden ore (43 - 55 coins)
-            # 135 - 139 : golden bar (50 - 70 coins)
-            # 140 - 143 : ruby ore (65 - 80 coins)
-            # 146 - 148 : ruby gem (75 - 100 coins)
-            # 149 - 150 : sapphire ore (150 - 300 coins)
-            # 151 : sapphire gem (500 - 1500 coins)
+        content, am, item, file = doDig(ctx)  
+        dig_cooldown[serv][usrid] = 3
 
-            # rock
-            if level >= 1 and level <= 75:
-                am = random.randint(5, 10)
-                iam = random.randint(1,2)
-                content = discord.Embed(colour=discord.Color.from_rgb(135, 135, 135),
-                    title="Rock",
-                    description=f"You dug up a rock!\n**Obtained: {am} coins!**\n*Chance : 1/2*\n**+{iam}** {inventory.itemsDisplay('stone')}!"
-                )
-                if os.name == "nt":
-                    file = discord.File("media\\rock.png", filename="rock.png")
-                else:
-                    file = discord.File("media/rock.png", filename="rock.png")
-                item = {"item": "stone", "amount": iam}
-                content.set_thumbnail(url="attachment://rock.png")
-            # wooden plank
-            elif level >= 76 and level <= 100:
-                am = random.randint(8, 13)
-                iam = random.randint(2,4)
-                content = discord.Embed(colour=discord.Color.from_rgb(196, 127, 37),
-                    title="Wooden Plank",
-                    description=f"You dug up a wooden plank!\n**Obtained: {am} coins!**\n*Chance : 1/6*\n**+{iam}** {inventory.itemsDisplay('wood')}!"
-                )
-                if os.name == "nt":
-                    file = discord.File("media\\wooden_plank.png", filename="wooden_plank.png")
-                else:
-                    file = discord.File("media/wooden_plank.png", filename="wooden_plank.png")
-                item = {"item": "wood", "amount": iam}
-                content.set_thumbnail(url="attachment://wooden_plank.png")
-            # big rock
-            elif level >= 101 and level <= 109:
-                am = random.randint(15, 25)
-                iam = random.randint(8, 14)
-                content = discord.Embed(colour=discord.Color.from_rgb(135, 135, 135),
-                    title="Big Rock",
-                    description=f"You dug up a big rock!\n**Obtained: {am} coins!**\n*Chance : 1/17*\n**+{iam}** {inventory.itemsDisplay('stone')}!"
-                )
-                if os.name == "nt":
-                    file = discord.File("media\\big_rock.png", filename="big_rock.png")
-                else:
-                    file = discord.File("media/big_rock.png", filename="big_rock.png")
-                item = {"item": "stone", "amount": iam}
-                content.set_thumbnail(url="attachment://big_rock.png")
-            # silver ore
-            elif level >= 110 and level <= 120:
-                am = random.randint(15, 25)
-                iam = random.randint(2,5)
-                content = discord.Embed(colour=discord.Color.from_rgb(222, 222, 222),
-                    title="Silver Ore",
-                    description=f"You dug up some silver ore!\n**Obtained: {am} coins!**\n*Chance : 1/14\n**+{iam}** {inventory.itemsDisplay('silver_ore')}!*"
-                )
-                if os.name == "nt":
-                    file = discord.File("media\\silver_ore.png", filename="silver_ore.png")
-                else:
-                    file = discord.File("media/silver_ore.png", filename="silver_ore.png")
-                item = {"item": "silver_ore", "amount": iam}
-                content.set_thumbnail(url="attachment://silver_ore.png")
-            # silver bar
-            elif level >= 121 and level <= 128:
-                am = random.randint(35, 45)
-                iam = random.randint(2,5)
-                content = discord.Embed(colour=discord.Color.from_rgb(242, 242, 242),
-                    title="Silver Bar",
-                    description=f"You dug up a silver bar!\n**Obtained: {am} coins!**\n*Chance : 1/19*\n**+{iam}** {inventory.itemsDisplay('silver_bar')}!"
-                )
-                if os.name == "nt":
-                    file = discord.File("media\\silver_bar.png", filename="silver_bar.png")
-                else:
-                    file = discord.File("media/silver_bar.png", filename="silver_bar.png")
-                item = {"item": "silver_bar", "amount": iam}
-                content.set_thumbnail(url="attachment://silver_bar.png")
-            # gold ore
-            elif level >= 129 and level <= 134:
-                am = random.randint(43, 55)
-                iam = random.randint(2,5)
-                content = discord.Embed(colour=discord.Color.from_rgb(232, 190, 93),
-                    title="Gold Ore",
-                    description=f"You dug up some gold ore!\n**Obtained: {am} coins!**\n*Chance : 1/25*\n**+{iam}** {inventory.itemsDisplay('gold_ore')}!"
-                )
-                if os.name == "nt":
-                    file = discord.File("media\\gold_ore.png", filename="gold_ore.png")
-                else:
-                    file = discord.File("media/gold_ore.png", filename="gold_ore.png")
-                item = {"item": "gold_ore", "amount": iam}
-                content.set_thumbnail(url="attachment://gold_ore.png")
-            # gold bar
-            elif level >= 135 and level <= 139:
-                am = random.randint(50, 70)
-                iam = random.randint(2,5)
-                content = discord.Embed(colour=discord.Color.from_rgb(245, 226, 59),
-                    title="Gold Bar",
-                    description=f"You dug up a gold bar!\n**Obtained: {am} coins!**\n*Chance : 1/30*\n**+{iam}** {inventory.itemsDisplay('gold_bar')}!"
-                )
-                if os.name == "nt":
-                    file = discord.File("media\\gold_bar.png", filename="gold_bar.png")
-                else:
-                    file = discord.File("media/gold_bar.png", filename="gold_bar.png")
-                item = {"item": "gold_bar", "amount": iam}
-                content.set_thumbnail(url="attachment://gold_bar.png")
-            # ruby ore
-            elif level >= 140 and level <= 143:
-                am = random.randint(40, 65)
-                iam = random.randint(2,5)
-                content = discord.Embed(colour=discord.Color.from_rgb(204, 87, 71),
-                    title="Ruby Ore",
-                    description=f"You dug up some ruby ore!\n**Obtained: {am} coins!**\n*Chance : 1/38*\n**+{iam}** {inventory.itemsDisplay('ruby_ore')}!"
-                )
-                if os.name == "nt":
-                    file = discord.File("media\\ruby_ore.png", filename="ruby_ore.png")
-                else:
-                    file = discord.File("media/ruby_ore.png", filename="ruby_ore.png")
-                item = {"item": "ruby_ore", "amount": iam}
-                content.set_thumbnail(url="attachment://ruby_ore.png")
-            # ruby gem
-            elif level >= 144 and level <= 146:
-                am = random.randint(75, 100)
-                iam = random.randint(2,4)
-                content = discord.Embed(colour=discord.Color.from_rgb(212, 57, 57),
-                    title="Ruby Gem",
-                    description=f"You dug up a ruby gem!\n**Obtained: {am} coins!**\n*Chance : 1/50*\n**+{iam}** {inventory.itemsDisplay('ruby_gem')}!"
-                )
-                if os.name == "nt":
-                    file = discord.File("media\\ruby.png", filename="ruby.png")
-                else:
-                    file = discord.File("media/ruby.png", filename="ruby.png")
-                item = {"item": "ruby_gem", "amount": iam}
-                content.set_thumbnail(url="attachment://ruby.png")
-            # sapphire ore
-            elif level >= 147 and level <= 149:
-                am = random.randint(150, 300)
-                iam = random.randint(2,5)
-                content = discord.Embed(colour=discord.Color.from_rgb(90, 140, 219),
-                    title="Sapphire Ore",
-                    description=f"You dug up some sapphire ore!\n**Obtained: {am} coins!**\n*Chance : 1/75*\n**+{iam}** {inventory.itemsDisplay('sapphire_ore')}!"
-                )
-                if os.name == "nt":
-                    file = discord.File("media\\sapphire_ore.png", filename="sapphire_ore.png")
-                else:
-                    file = discord.File("media/sapphire_ore.png", filename="sapphire_ore.png")
-                item = {"item": "sapphire_ore", "amount": iam}
-                content.set_thumbnail(url="attachment://sapphire_ore.png")
-            # sapphire gem
-            elif level == 150:
-                am = random.randint(500, 1500)
-                iam = random.randint(2,3)
-                content = discord.Embed(colour=discord.Color.from_rgb(176, 176, 176),
-                    title="Sapphire Gem",
-                    description=f"You dug up a sapphire gem!\n**Obtained: {am} coins!**\n*Chance : 1/150*\n**+{iam}** {inventory.itemsDisplay('sapphire_gem')}!"
-                )
-                if os.name == "nt":
-                    file = discord.File("media\\sapphire.png", filename="sapphire.png")
-                else:
-                    file = discord.File("media/sapphire.png", filename="sapphire.png")
-                item = {"item": "sapphire_gem", "amount": iam}
-                content.set_thumbnail(url="attachment://sapphire.png")
-
-            # tell user what they got
-            await ctx.reply(embed=content, file=file)
-            economy.add(str(ctx.guild.id), str(ctx.author.id), am)
-            inventory.give(ctx, str(ctx.author.id), item["item"], item["amount"])
+        # tell user what they got
+        await ctx.reply(embed=content, file=file)
+        economy.add(str(ctx.guild.id), str(ctx.author.id), am)
+        inventory.give(ctx, str(ctx.author.id), item["item"], item["amount"])
 
 # remove cooldown little at a time
 @tasks.loop(seconds=0.1)
@@ -1246,7 +1495,7 @@ async def inv(ctx: commands.Context, user: discord.Member=None):
             if order in items:
                 desc = desc + f"\n{inventory.itemsDisplay(order)} **x{items[order]}**"
 
-        content = discord.Embed(colour=discord.Colour.blue(), title=f"{ctx.author.name}'s inventory :", description=desc)
+        content = discord.Embed(colour=discord.Colour.blue(), title=f"{ctx.author.display_name}'s inventory :", description=desc)
 
         if canSendMsg(ctx):
             await ctx.reply(embed=content)
@@ -1269,6 +1518,18 @@ async def inv(ctx: commands.Context, user: discord.Member=None):
 
         if canSendMsg(ctx):
             await ctx.reply(embed=content)
+
+# autominers config menu
+@bot.command()
+async def autominer(ctx: commands.Context):
+    if not canSendMsg(ctx): return
+    view = MsgButtons.auto_miners(ctx.author.id)
+    content = discord.Embed(
+        colour=discord.Color.blue(),
+        title=f"{ctx.author.display_name}'s Auto Miners",
+        description=f"**You own : {autominers.get_amount(ctx)} autominers**\n**Price : {economy.get_price("autominer")} coins per hour**"
+    )
+    await ctx.reply(embed=content, view=view)
 
 ###########################
 wakeup_messages = []
@@ -1344,3 +1605,7 @@ with open("token.json") as file:
     TOKEN = data["token"]
 
 bot.run(TOKEN)
+
+
+############# TODO : 
+# MAKE AUTO MINERS DO STUFF
