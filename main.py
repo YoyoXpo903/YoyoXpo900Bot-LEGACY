@@ -4,6 +4,7 @@ import json
 import random
 import os
 import time
+import traceback
 from discord.ext import commands, tasks
 from PIL import Image
 
@@ -250,6 +251,11 @@ class Inventory:
 
         return self.global_inventories[serv][user]
 
+    def getItemsOrder(self):
+        with open("c/items_order.json", "r") as file:
+            data = json.load(file)
+        return data["order"]
+
 inventory = Inventory()
 
 # detect if yes or no bot can send messages
@@ -273,10 +279,10 @@ async def startCooldown():
         with open("cooldown.json", "w") as file:
             json.dump(data, file, indent=4)
 
-# when command doesnt exist
+# when a command errors
 @bot.event
 async def on_command_error(ctx: commands.Context, error):
-    pass
+    traceback.print_exception(type(error), error, error.__traceback__)
 
 # Purge
 @bot.command()
@@ -1227,6 +1233,7 @@ async def balance(ctx: commands.Context, user=None):
 # get your inventory
 @bot.command()
 async def inv(ctx: commands.Context, user: discord.Member=None):
+    # get self
     if user is None:
         items = inventory.getUserInv(ctx, str(ctx.author.id))
         # if inv is empty
@@ -1235,14 +1242,17 @@ async def inv(ctx: commands.Context, user: discord.Member=None):
                 await ctx.reply("**Your inventory is empty!**")
             return
         # if inv's not empty
-        desc = ""
-        for item, am in items.items():
-            desc = desc + f"\n{inventory.itemsDisplay(item)} **x{am}**"
+        desc = f"Coins : {economy.get_balance(ctx.guild.id, ctx.author.id)}\n"
+        for order in inventory.getItemsOrder():
+            if order in items:
+                desc = desc + f"\n{inventory.itemsDisplay(order)} **x{items[order]}**"
 
         content = discord.Embed(colour=discord.Colour.blue(), title=f"{ctx.author.name}'s inventory :", description=desc)
 
         if canSendMsg(ctx):
             await ctx.reply(embed=content)
+
+    # get someone else
     else:
         items = inventory.getUserInv(ctx, user.id)
         # if inv is empty
@@ -1251,13 +1261,12 @@ async def inv(ctx: commands.Context, user: discord.Member=None):
                 await ctx.reply("**This user's inventory is empty!**")
             return
         # if inv's not empty
-        desc = ""
-        for item, am in items.items():
-            desc = desc + f"\n{inventory.itemsDisplay(item)} **x{am}**"
+        desc = f"Coins : {economy.get_balance(ctx.guild.id, ctx.author.id)}\n"
+        for order in inventory.getItemsOrder():
+            if order in items:
+                desc = desc + f"\n{inventory.itemsDisplay(order)} **x{items[order]}**"
 
         content = discord.Embed(colour=discord.Colour.blue(), title=f"{user}'s inventory :", description=desc)
-
-        print(content)
 
         if canSendMsg(ctx):
             await ctx.reply(embed=content)
