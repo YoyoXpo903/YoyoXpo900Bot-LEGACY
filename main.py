@@ -4,7 +4,6 @@ import json
 import random
 import os
 import time
-import traceback
 from discord.ext import commands, tasks
 from PIL import Image
 
@@ -282,7 +281,7 @@ async def startCooldown():
 # when a command errors
 @bot.event
 async def on_command_error(ctx: commands.Context, error):
-    traceback.print_exception(type(error), error, error.__traceback__)
+    pass
 
 # Purge
 @bot.command()
@@ -1000,7 +999,7 @@ async def dig(ctx: commands.Context):
     else:
         if canSendMsg(ctx):
             dig_cooldown[serv][usrid] = 3
-            level = random.randint(1, 151)
+            level = random.randint(1, 150)
             item = {"item": "stone", "amount": 1}
             # 1 - 75 : rock (5-10 coins)
             # 76 - 100 : wooden plank (8 - 13 coins)
@@ -1127,7 +1126,7 @@ async def dig(ctx: commands.Context):
                 item = {"item": "ruby_ore", "amount": iam}
                 content.set_thumbnail(url="attachment://ruby_ore.png")
             # ruby gem
-            elif level >= 146 and level <= 148:
+            elif level >= 144 and level <= 146:
                 am = random.randint(75, 100)
                 iam = random.randint(2,4)
                 content = discord.Embed(colour=discord.Color.from_rgb(212, 57, 57),
@@ -1141,7 +1140,7 @@ async def dig(ctx: commands.Context):
                 item = {"item": "ruby_gem", "amount": iam}
                 content.set_thumbnail(url="attachment://ruby.png")
             # sapphire ore
-            elif level >= 149 and level <= 150:
+            elif level >= 147 and level <= 149:
                 am = random.randint(150, 300)
                 iam = random.randint(2,5)
                 content = discord.Embed(colour=discord.Color.from_rgb(90, 140, 219),
@@ -1155,7 +1154,7 @@ async def dig(ctx: commands.Context):
                 item = {"item": "sapphire_ore", "amount": iam}
                 content.set_thumbnail(url="attachment://sapphire_ore.png")
             # sapphire gem
-            elif level == 151:
+            elif level == 150:
                 am = random.randint(500, 1500)
                 iam = random.randint(2,3)
                 content = discord.Embed(colour=discord.Color.from_rgb(176, 176, 176),
