@@ -1427,7 +1427,7 @@ async def dig(ctx: commands.Context):
         return
     # id user is NOT on cooldown
     else:
-        content, am, item, file = doDig(ctx)  
+        content, am, item, file = doDig()  
         dig_cooldown[serv][usrid] = 3
 
         # tell user what they got
