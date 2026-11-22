@@ -1552,7 +1552,7 @@ async def autominer(ctx: commands.Context):
     await ctx.reply(embed=content, view=view)
 
 # autominers : make them auto mine!
-@tasks.loop(seconds=120)
+@tasks.loop(seconds=240)
 async def autominersLoop():
     # get amount to mine
     with open("miners.json", "r") as file:
@@ -1575,7 +1575,7 @@ async def autominersLoop():
     ticksData["ticks"] += 1
 
     # send messages if we need to
-    if ticksData["ticks"] >= 720:
+    if ticksData["ticks"] >= 360:
         with open("autominers_remind.json", "r") as file:
             reminds = json.load(file)
         try:
@@ -1583,33 +1583,39 @@ async def autominersLoop():
         except KeyError:
             noSend = False
         if not noSend:
-            ticksData["ticks"] = 0
-            guild = await bot.fetch_guild(int(s))
-            user = await bot.fetch_user(int(u))
-            # embed base
-            content = discord.Embed(
-                colour=discord.Color.from_rgb(66, 135, 245),
-                title=f"**Daily autominers recap in server {guild.name}**",
-                description="\n"
-            )
-            # for each item the autominers mined
-            with open("autominers_items.json", "r") as file:
-                data = json.load(file)
-            with open("c/items_order.json", "r") as file:
-                order = json.load(file)
-            order = order["order"]
-            for se in data:
-                for us in data[se]:
-                    for _item in order:
-                        for Item, Amount in data[se][us].items():
-                            if _item == Item:
-                                content.description = content.description + f"\n{Amount}x {inventory.itemsDisplay(str(Item))}"
-            # send
-            await user.send(embed=content, view=MsgButtons.no_daily_remind())
+            # send messages
+            try:
+                ticksData["ticks"] = 0
+                guild = await bot.fetch_guild(int(s))
+                user = await guild.fetch_member(int(u))
+                # embed base
+                content = discord.Embed(
+                    colour=discord.Color.from_rgb(66, 135, 245),
+                    title=f"**Daily autominers recap in server {guild.name}**",
+                    description="\n"
+                )
+                # for each item the autominers mined
+                with open("autominers_items.json", "r") as file:
+                    data = json.load(file)
+                with open("c/items_order.json", "r") as file:
+                    order = json.load(file)
+                order = order["order"]
+                for se in data:
+                    for us in data[se]:
+                        for _item in order:
+                            for Item, Amount in data[se][us].items():
+                                if _item == Item:
+                                    content.description = content.description + f"\n{Amount}x {inventory.itemsDisplay(str(Item))}"
+                # send
+                await user.send(embed=content, view=MsgButtons.no_daily_remind())
 
-            # clear 
-            with open("autominers_items.json", "w") as file:
-                json.dump({}, file, indent=4)
+                # clear 
+                with open("autominers_items.json", "w") as file:
+                    json.dump({}, file, indent=4)
+            except discord.NotFound:
+                print("Error in loop \"autominersLoop\" : discord.NotFound")
+            except discord.Forbidden:
+                print("Error in loop \"autominersLoop\" : discord.Forbidden")
 
     # save
     with open("autominers_ticks.json", "w") as file:
