@@ -49,74 +49,75 @@ class MsgButtons:
                 await interaction.response.defer()
             else:
                 view = MsgButtons.auto_miners_hire(self.uid)
-                await interaction.response.send_message(f"# Choose how many workers you want to hire :\n<@{interaction.user.id}>\n**Current : 1**", view=view)
+                await interaction.response.send_message(f"# Choose how many workers you want to hire :\n<@{interaction.user.id}>\n**Current : 1**\n**Price : {autominers.getPrice(int(interaction.guild.id), self.uid, 1)}**", view=view)
 
     class auto_miners_hire(discord.ui.View):
         def __init__(self, user):
             super().__init__(timeout=60)
             self.amount = 1
             self.uid = user
+            self.finished = False
 
         @discord.ui.button(label="+1", style=discord.ButtonStyle.primary)
         async def btn_plus_1(self, interaction: discord.Interaction, button: discord.ui.Button):
-            if not interaction.user.id == self.uid:
+            if not interaction.user.id == self.uid or self.finished:
                 await interaction.response.defer()
                 return
             self.amount += 1
-            await interaction.response.edit_message(content=f"# Choose how many workers you want to hire :\n<@{interaction.user.id}>\n**Current : {self.amount}**")
+            await interaction.response.edit_message(content=f"# Choose how many workers you want to hire :\n<@{interaction.user.id}>\n**Current : {self.amount}**\n**Price: {autominers.getPrice(int(interaction.guild.id), self.uid, self.amount)}**")
 
         @discord.ui.button(label="+5", style=discord.ButtonStyle.primary)
         async def btn_plus_5(self, interaction: discord.Interaction, button: discord.ui.Button):
-            if not interaction.user.id == self.uid:
+            if not interaction.user.id == self.uid or self.finished:
                 await interaction.response.defer()
                 return
             self.amount += 5
-            await interaction.response.edit_message(content=f"# Choose how many workers you want to hire :\n<@{interaction.user.id}>\n**Current : {self.amount}**")
+            await interaction.response.edit_message(content=f"# Choose how many workers you want to hire :\n<@{interaction.user.id}>\n**Current : {self.amount}**\n**Price: {autominers.getPrice(int(interaction.guild.id), self.uid, self.amount)}**")
 
         @discord.ui.button(label="+10", style=discord.ButtonStyle.primary)
         async def btn_plus_10(self, interaction: discord.Interaction, button: discord.ui.Button):
-            if not interaction.user.id == self.uid:
+            if not interaction.user.id == self.uid or self.finished:
                 await interaction.response.defer()
                 return
             self.amount += 10
-            await interaction.response.edit_message(content=f"# Choose how many workers you want to hire :\n<@{interaction.user.id}>\n**Current : {self.amount}**")
+            await interaction.response.edit_message(content=f"# Choose how many workers you want to hire :\n<@{interaction.user.id}>\n**Current : {self.amount}**\n**Price: {autominers.getPrice(int(interaction.guild.id), self.uid, self.amount)}**")
 
         @discord.ui.button(label="-1", style=discord.ButtonStyle.secondary)
         async def btn_minus_1(self, interaction: discord.Interaction, button: discord.ui.Button):
-            if not interaction.user.id == self.uid:
+            if not interaction.user.id == self.uid or self.finished:
                 await interaction.response.defer()
                 return
             if self.amount - 1 <= 0:
                 await interaction.response.defer()
             else:
                 self.amount -= 1
-                await interaction.response.edit_message(content=f"# Choose how many workers you want to hire :\n<@{interaction.user.id}>\n**Current : {self.amount}**")
+                await interaction.response.edit_message(content=f"# Choose how many workers you want to hire :\n<@{interaction.user.id}>\n**Current : {self.amount}**\n**Price: {autominers.getPrice(int(interaction.guild.id), self.uid, self.amount)}**")
 
         @discord.ui.button(label="-5", style=discord.ButtonStyle.secondary)
         async def btn_minus_5(self, interaction: discord.Interaction, button: discord.ui.Button):
-            if not interaction.user.id == self.uid:
+            if not interaction.user.id == self.uid or self.finished:
                 await interaction.response.defer()
                 return
             if self.amount - 5 <= 0: 
                 await interaction.response.defer()
             else:
                 self.amount -= 5
-                await interaction.response.edit_message(content=f"# Choose how many workers you want to hire :\n<@{interaction.user.id}>\n**Current : {self.amount}**")
+                await interaction.response.edit_message(content=f"# Choose how many workers you want to hire :\n<@{interaction.user.id}>\n**Current : {self.amount}**\n**Price: {autominers.getPrice(int(interaction.guild.id), self.uid, self.amount)}**")
 
         @discord.ui.button(label="-10", style=discord.ButtonStyle.secondary)
         async def btn_minus_10(self, interaction: discord.Interaction, button: discord.ui.Button):
-            if not interaction.user.id == self.uid:
+            if not interaction.user.id == self.uid or self.finished:
                 await interaction.response.defer()
                 return
             if self.amount - 10 <= 0:
                 await interaction.response.defer()
             else:
                 self.amount -= 10
-                await interaction.response.edit_message(content=f"# Choose how many workers you want to hire :\n<@{interaction.user.id}>\n**Current : {self.amount}**")
+                await interaction.response.edit_message(content=f"# Choose how many workers you want to hire :\n<@{interaction.user.id}>\n**Current : {self.amount}**\n**Price: {autominers.getPrice(int(interaction.guild.id), self.uid, self.amount)}**")
 
         @discord.ui.button(label="Confirm", style=discord.ButtonStyle.success)
         async def btn_confirm(self, interaction: discord.Interaction, button: discord.ui.Button):
-            if not interaction.user.id == self.uid:
+            if not interaction.user.id == self.uid or self.finished:
                 await interaction.response.defer()
                 return
             s = str(interaction.guild.id)
@@ -130,6 +131,7 @@ class MsgButtons:
                 economy.charge(s,u, price)
                 autominers.buy(str(interaction.guild.id), str(interaction.user.id), int(self.amount))
                 await interaction.response.send_message(content=f"**Succesfully hired {self.amount} miners <@{interaction.user.id}> !**\nYou got charged **{price} coins**")
+            self.finished = True
 
     class no_daily_remind(discord.ui.View):
         def __init__(self):
@@ -454,16 +456,6 @@ class Autominers:
         user = str(ctx.author.id)
         return self._global[serv][user]
 
-    def getNextPrice(self, serv, user):
-        serv = str(serv)
-        user = str(user)
-        self.setup_alt(serv, user)
-        with open("miners.json", "r") as file:
-            data = json.load(file)
-        try:
-            return (data[serv][user] * 1500) + 1000
-        except KeyError: return 100
-
     def getPrice(self, serv, user, amount):
         serv = str(serv)
         user = str(user)
@@ -471,11 +463,22 @@ class Autominers:
         with open("miners.json", "r") as file:
             data = json.load(file)
         try:
-            x = data[serv][user]
-            if x == 0:
-                return (x * 1500) + (amount * 1500) - 500
+            owned = data[serv][user]
+            total = owned * 1500
+            last = 1000 + total
+
+            if owned == 0 and amount == 1:
+                total = 1000
+
             else:
-                return amount * 1500
+                while amount > 1:
+                    total += (last + 1500)
+                    last += 1500
+                    amount -= 1
+
+                total += 1000
+
+            return total
         except KeyError: return 1000
 
     def addItem(self, serv, user, item, amount):
@@ -500,7 +503,6 @@ class Autominers:
             json.dump(data, file, indent=4)
 
 autominers = Autominers()
-
 # detect if yes or no bot can send messages
 def canSendMsg(ctx: commands.Context):
     if ctx.bot_permissions.send_messages:
@@ -991,6 +993,36 @@ async def setMemes(ctx: commands.Context):
         if canSendMsg(ctx):
             await ctx.reply("Succesfully changed memez channel")
 
+# send meme of the day
+@tasks.loop(seconds=1)
+async def memezTimer():
+    try:
+        with open("saved.json", "r") as file:
+            data = json.load(file)
+        for item in data:
+            if "memez_timer" in data[item]:
+                data[item]["memez_timer"] += 1
+                if data[item]["memez_timer"] >= 86400:
+                    # send meme
+                    data[item]["memez_timer"] = 0
+                    channel = await bot.fetch_channel( int(data[item]["memes_channel"]))
+                    if os.name == "nt":
+                        folder = str(os.path.abspath(__file__).removesuffix("\\main.py") + "\\memes")
+                        meme = folder + "\\" + random.choice(os.listdir(folder))
+                    else:
+                        folder = str(os.path.abspath(__file__).removesuffix("/main.py") + "/memes")
+                        meme = folder + "/" + random.choice(os.listdir(folder))
+                    await channel.send("Meme of the day :D ", file=discord.File(meme))
+            else:
+                data[item]["memez_timer"] = 0
+        with open("saved.json", "w") as file:
+            json.dump(data, file, indent=4)
+    except KeyError:
+        pass
+    except Exception as e:
+        pass
+        # print(f"An error happened in loop memezTimer() : {e}")
+
 # set channel for uptime/downtime stuff
 @bot.command()
 async def setDowntime(ctx: commands.Context):
@@ -1006,32 +1038,6 @@ async def setDowntime(ctx: commands.Context):
             json.dump(data, file, indent=4)
         if canSendMsg(ctx):
             await ctx.reply("Succesfully changed channel.")
-
-# send meme of the day
-@tasks.loop(seconds=1)
-async def memezTimer():
-    try:
-        with open("saved.json", "r") as file:
-            data = json.load(file)
-        for item in data:
-            if "memez_timer" in data[item]:
-                data[item]["memez_timer"] += 1
-                if data[item]["memez_timer"] >= 86400:
-                    data[item]["memez_timer"] = 0
-                    channel = bot.get_channel( int(data[item]["memes_channel"]))
-                    if os.name == "nt":
-                        folder = str(os.path.abspath(__file__).removesuffix("\\main.py") + "\\memes")
-                        meme = folder + "\\" + random.choice(os.listdir(folder))
-                    else:
-                        folder = str(os.path.abspath(__file__).removesuffix("/main.py") + "/memes")
-                        meme = folder + "/" + random.choice(os.listdir(folder))
-                    await channel.send("Meme of the day :D ", file=discord.File(meme))
-            else:
-                data[item]["memez_timer"] = 0
-        with open("saved.json", "w") as file:
-            json.dump(data, file, indent=4)
-    except KeyError:
-        pass
 
 # send meme command 
 @bot.command()
@@ -1130,11 +1136,24 @@ funny_messages = [
     "Linga guligulig ram sam lingagu lingagu linga guli guli ram sam lingagu lingagu"
 ]
 
+# cooldowns for the random chance to get money when sending a message
+@tasks.loop(seconds=1)
+async def randomMoneyCd():
+    try:
+        for user in money_cooldown:
+            money_cooldown[user] -= 1
+    except KeyError: pass
+
 # on message sent
 money_cooldown = {}
 @bot.event
 async def on_message(message: discord.Message):
-    if message.author.id == bot.user.id: return
+    try:
+        if message.author.id == bot.user.id: return
+        if message.guild is None: return
+    except Exception:
+        return
+
     try:
         if not message.channel.permissions_for(message.guild.me).send_messages: return
     except AttributeError:
@@ -1174,17 +1193,7 @@ async def on_message(message: discord.Message):
     # WARNING : DO NOT ACCIDENTALLY DELETE THIS OR ELSE BOT GO KABOOM
     await bot.process_commands(message)
 
-# cooldowns for the random chance to get money when sending a message
-@tasks.loop(seconds=1)
-async def randomMoneyCd():
-    try:
-        for user in money_cooldown:
-            money_cooldown[user] -= 1
-    except KeyError: pass
-
 ################# ECONOMY : BUY, SELL, OBTAIN, USE
-# economy class if defined at the beggining of this file
-# same for inventory class
 
 # admin command : add money to user
 @bot.command()
@@ -1578,45 +1587,53 @@ async def autominersLoop():
     if ticksData["ticks"] >= 360:
         with open("autominers_remind.json", "r") as file:
             reminds = json.load(file)
-        try:
-            noSend = reminds[str(u)]
-        except KeyError:
-            noSend = False
-        if not noSend:
-            # send messages
-            try:
-                ticksData["ticks"] = 0
-                guild = await bot.fetch_guild(int(s))
-                user = await guild.fetch_member(int(u))
-                # embed base
-                content = discord.Embed(
-                    colour=discord.Color.from_rgb(66, 135, 245),
-                    title=f"**Daily autominers recap in server {guild.name}**",
-                    description="\n"
-                )
-                # for each item the autominers mined
-                with open("autominers_items.json", "r") as file:
-                    data = json.load(file)
-                with open("c/items_order.json", "r") as file:
-                    order = json.load(file)
-                order = order["order"]
-                for se in data:
-                    for us in data[se]:
-                        for _item in order:
-                            for Item, Amount in data[se][us].items():
-                                if _item == Item:
-                                    content.description = content.description + f"\n{Amount}x {inventory.itemsDisplay(str(Item))}"
-                # send
-                await user.send(embed=content, view=MsgButtons.no_daily_remind())
 
-                # clear 
-                with open("autominers_items.json", "w") as file:
-                    json.dump({}, file, indent=4)
-            except discord.NotFound:
-                print("Error in loop \"autominersLoop\" : discord.NotFound")
-            except discord.Forbidden:
-                print("Error in loop \"autominersLoop\" : discord.Forbidden")
+        for s in data:
+            for u in data[s]:
+                try:
+                    noSend = reminds[str(u)]
+                except KeyError:
+                    noSend = False
+                if not noSend:
+                    # send messages
+                    try:
+                        guild = await bot.fetch_guild(int(s))
+                        user = await guild.fetch_member(int(u))
+                        # embed base
+                        content = discord.Embed(
+                            colour=discord.Color.from_rgb(66, 135, 245),
+                            title=f"**Daily autominers recap in server {guild.name}**",
+                            description="\n"
+                        )
+                        # for each item the autominers mined
+                        with open("autominers_items.json", "r") as file:
+                            data = json.load(file)
+                        with open("c/items_order.json", "r") as file:
+                            order = json.load(file)
+                        order = order["order"]
+                        for se in data:
+                            for us in data[se]:
+                                for _item in order:
+                                    for Item, Amount in data[se][us].items():
+                                        if _item == Item:
+                                            content.description = content.description + f"\n{Amount}x {inventory.itemsDisplay(str(Item))}"
+                        # send
+                        await user.send(embed=content, view=MsgButtons.no_daily_remind())
+                        content = None
 
+                        # clear 
+                        data[s][u] = {}
+                        with open("autominers_items.json", "w") as file:
+                            json.dump(data, file, indent=4)
+
+                    except discord.NotFound:
+                        print("Error in loop autominersLoop() : discord.NotFound")
+                    except discord.Forbidden:
+                        print("Error in loop autominersLoop() : discord.Forbidden")
+                    except Exception as e:
+                        print(f"Unhandled error in loop autominersLoop() : {e}")
+
+        ticksData["ticks"] = 0
     # save
     with open("autominers_ticks.json", "w") as file:
         json.dump(ticksData, file, indent=4)

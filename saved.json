@@ -12,24 +12,8 @@
             }
         },
         "logging_channel": "1556697514525065226",
-        "memez_timer": 85714,
+        "memez_timer": 7,
         "memes_channel": "1560985229131517972",
         "uptime_channel": "1565746987217715260"
-    },
-    "1387149260306255952": {
-        "channels": {
-            "1387149261468073997": {
-                "url": "https://discord.com/api/webhooks/1556366278430556230/zwQgUnOWHohLcyO3ubKHWYk17t1s5NzWrGip4UAHLVUxvcSAySy3XqpRXH-jYzig02p1"
-            },
-            "1387475443451433040": {
-                "url": "https://discord.com/api/webhooks/1556721139273703424/zDfLdQDREoqWBvB2FmiOTKCCusypJwhZMa4EH3j1GEmwGIub6yZ1tSI7mLcydW62e33W"
-            },
-            "1397933325607243888": {
-                "url": "https://discord.com/api/webhooks/1556721303749267606/En3A7Jg7C8iNbFeg1cYskAO6vckRA9hWrX1Pd5R2SPTUM7rlVSswdQcgo3am_udt0QA2"
-            }
-        },
-        "logging_channel": "1556727379500736544",
-        "memez_timer": 85714,
-        "memes_channel": "1397933325607243888"
     }
 }

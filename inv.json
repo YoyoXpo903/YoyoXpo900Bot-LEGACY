@@ -1,16 +1,28 @@
 {
     "1556309929084588032": {
         "1109722931774357528": {
-            "stone": 33257,
-            "silver_bar": 4445,
-            "silver_ore": 6018,
-            "ruby_gem": 1472,
-            "gold_ore": 3466,
-            "wood": 12099,
-            "ruby_ore": 2220,
-            "gold_bar": 2664,
-            "sapphire_ore": 1656,
-            "sapphire_gem": 356
+            "stone": 33504,
+            "silver_bar": 4489,
+            "silver_ore": 6068,
+            "ruby_gem": 1493,
+            "gold_ore": 3493,
+            "wood": 12212,
+            "ruby_ore": 2230,
+            "gold_bar": 2687,
+            "sapphire_ore": 1663,
+            "sapphire_gem": 359
+        },
+        "1323657003608051814": {
+            "stone": 456,
+            "gold_bar": 55,
+            "silver_bar": 43,
+            "wood": 171,
+            "ruby_gem": 28,
+            "silver_ore": 74,
+            "gold_ore": 43,
+            "sapphire_gem": 18,
+            "sapphire_ore": 27,
+            "ruby_ore": 17
         }
     }
 }
