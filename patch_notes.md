@@ -1,0 +1,6 @@
+- Rewrote the autominers code so that it makes you pay the right amoiunt of money (it didn't previously)
+- Refunded all autominers that got bough
+- Note that the more autominers you buy, the more expensive it becomes - it gets expensive really fast!
+- When buying autominers, it now displays how much you're about to pay
+- Fixed 10 bilion bugs
+- Fixed small issue with the wooden plank texture 
