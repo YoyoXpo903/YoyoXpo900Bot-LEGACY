@@ -1,4 +1,6 @@
-__pychache__/
-__pychache__/**
-*.pyc
-testing.py
+*
+
+!.gitignore
+!main.py
+!embed.png
+!patch_notes.md
