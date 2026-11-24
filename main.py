@@ -135,7 +135,7 @@ class MsgButtons:
 
     class no_daily_remind(discord.ui.View):
         def __init__(self):
-            super().__init__(timeout=60)
+            super().__init__(timeout=6000)
 
         @discord.ui.button(label="Turn off daily reminder", style=discord.ButtonStyle.danger)
         async def btn_plus_1(self, interaction: discord.Interaction, button: discord.ui.Button):
@@ -1561,15 +1561,15 @@ async def autominer(ctx: commands.Context):
     await ctx.reply(embed=content, view=view)
 
 # autominers : make them auto mine!
-@tasks.loop(seconds=240)
+@tasks.loop(seconds=10)
 async def autominersLoop():
     # get amount to mine
     with open("miners.json", "r") as file:
-        data = json.load(file)
+        miners_json = json.load(file)
     # mine like a fucking crypto miner
-    for s in data:
-        for u in data[s]:
-            for i in range(data[s][u]):
+    for s in miners_json:
+        for u in miners_json[s]:
+            for i in range(miners_json[s][u]):
                 content, am, item, image = doDig()
                 inventory.give_alt(s,u, item["item"], item["amount"])
                 autominers.addItem(s,u, item["item"], item["amount"])
@@ -1584,12 +1584,12 @@ async def autominersLoop():
     ticksData["ticks"] += 1
 
     # send messages if we need to
-    if ticksData["ticks"] >= 360:
+    if ticksData["ticks"] >= 0:
         with open("autominers_remind.json", "r") as file:
             reminds = json.load(file)
 
-        for s in data:
-            for u in data[s]:
+        for s in miners_json:
+            for u in miners_json[s]:
                 try:
                     noSend = reminds[str(u)]
                 except KeyError:
@@ -1611,15 +1611,15 @@ async def autominersLoop():
                         with open("c/items_order.json", "r") as file:
                             order = json.load(file)
                         order = order["order"]
-                        for se in data:
-                            for us in data[se]:
-                                for _item in order:
-                                    for Item, Amount in data[se][us].items():
-                                        if _item == Item:
-                                            content.description = content.description + f"\n{Amount}x {inventory.itemsDisplay(str(Item))}"
+                        # idk its confusing 
+                        for _item in order:
+                            for Item, Amount in data[s][u].items():
+                                if _item == Item:
+                                    if content is None: continue
+                                    else:
+                                        content.description = content.description + f"\n{Amount}x {inventory.itemsDisplay(str(Item))}"
                         # send
                         await user.send(embed=content, view=MsgButtons.no_daily_remind())
-                        content = None
 
                         # clear 
                         data[s][u] = {}
