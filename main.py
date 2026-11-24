@@ -1561,7 +1561,7 @@ async def autominer(ctx: commands.Context):
     await ctx.reply(embed=content, view=view)
 
 # autominers : make them auto mine!
-@tasks.loop(seconds=10)
+@tasks.loop(seconds=240)
 async def autominersLoop():
     # get amount to mine
     with open("miners.json", "r") as file:
@@ -1584,7 +1584,7 @@ async def autominersLoop():
     ticksData["ticks"] += 1
 
     # send messages if we need to
-    if ticksData["ticks"] >= 0:
+    if ticksData["ticks"] >= 360:
         with open("autominers_remind.json", "r") as file:
             reminds = json.load(file)
 
