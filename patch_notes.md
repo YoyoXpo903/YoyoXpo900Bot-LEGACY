@@ -1,1 +1,1 @@
-- Fixed recieving other peoples's autominers data results in additions to our own
+- Added counting channel (that I will set up in a moment) 

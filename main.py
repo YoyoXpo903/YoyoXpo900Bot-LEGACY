@@ -724,7 +724,8 @@ async def adminhelp(ctx: commands.Context):
             "`$>adminhelp eco_rm`\n"
             "`$>adminhelp eco_set`\n"
             "`$>adminhelp item_give`\n"
-            "`$>adminhelp item_rm`"
+            "`$>adminhelp item_rm`\n"
+            "`$>adminhelp setCounting`"
         )
 
     # setHook
@@ -847,6 +848,18 @@ async def adminhelp(ctx: commands.Context):
             "`amount` : the amount to give\n"
             "\n"
             "Removes item from a user"
+        )
+
+    # setCounting
+    elif cmd == "setCounting":
+        if not ctx.guild is None:
+            await ctx.reply("Please check your DMs for help message.")
+        await ctx.author.send(
+            "# **===  setCounting  ===**\n"
+            "\n"
+            "Usage : `$>setCounting`\n"
+            "\n"
+            "Makes current channel a counting channel.\n"
         )
 
     ################### TEMPLATE
@@ -1144,54 +1157,60 @@ async def randomMoneyCd():
             money_cooldown[user] -= 1
     except KeyError: pass
 
-# on message sent
-money_cooldown = {}
-@bot.event
-async def on_message(message: discord.Message):
-    try:
-        if message.author.id == bot.user.id: return
-        if message.guild is None: return
-    except Exception:
+# set counting channel
+@bot.command()
+async def setCounting(ctx: commands.Context):
+    if not canSendMsg(ctx): return
+    if not ctx.author.id in ADMINS:
+        await ctx.reply("You are missing permitions for that!")
         return
 
-    try:
-        if not message.channel.permissions_for(message.guild.me).send_messages: return
-    except AttributeError:
-        pass
-    # random ragebait
-    if not message.author.id == bot.user.id:
-        nb = random.randint(1, 150)
-        if nb == 1:
-            if os.name == "nt":
-                folder = str(os.path.abspath(__file__).removesuffix("\\main.py") + "\\media")
-                meme = folder + "\\ragebait.jpg"
-            else:
-                folder = str(os.path.abspath(__file__).removesuffix("/main.py") + "/media")
-                meme = folder + "/ragebait.jpg"
-            nb2 = random.randint(1,3)
-            if nb2 == 1:
-                await message.reply(file=discord.File(meme))
-            elif nb2 == 2:
-                await message.reply("No.")
-            elif nb2 == 3:
-                await message.reply("Womp Womp")
+    added = True
+    channel = int(ctx.channel.id)
+    with open("counting.json", "r") as file:
+        data = json.load(file)
 
-    if f"<@{str(bot.user.id)}>" in str(message.content):
-        await message.reply(funny_messages[random.randint(0, (len(funny_messages)-1))])
+    if "channels" not in data:
+        data["channels"] = []
 
-    # random chance to get coins
-    uid = str(message.author.id)
-    if random.randint(0,4) == 0:
-        if money_cooldown.get(uid) is None:
-            money_cooldown[uid] = 0
-        if money_cooldown[uid] <= 0:
-            economy.add(str(message.guild.id), uid, random.randint(1,3))
-            money_cooldown[uid] = 5
-        else: pass
+    if channel in data["channels"]:
+        try:
+            # remove channel
+            data["channels"].remove(channel)
+            await ctx.reply("Succesfully removed this channel from counting channels list")
+            added = False
+        except Exception as e:
+            # when shit breaks
+            await ctx.reply(f"An error has occured : `{e.__class__} : {e.__cause__}`")
+            return
+    else:
+        data["channels"].append(channel)
+        
+    with open("counting.json", "w") as file:
+        json.dump(data, file, indent=4)
 
-    # anti nuclear explosion or smtng idfk
-    # WARNING : DO NOT ACCIDENTALLY DELETE THIS OR ELSE BOT GO KABOOM
-    await bot.process_commands(message)
+    # add/remove to counts.json
+    # + reply
+    if added:
+        with open("counts.json", "r") as file:
+            data = json.load(file)
+
+        if str(channel) not in data:
+            data[str(channel)] = 0
+
+        with open("counts.json", "w") as file:
+            json.dump(data, file, indent=4)
+        # reply 
+        await ctx.reply("Succesfully added channel ascounting channel!")
+    else:
+        with open("counts.json", "r") as file:
+            data = json.load(file)
+
+        if str(channel) in data:
+            data.pop(str(channel))
+
+        with open("counts.json", "w") as file:
+            json.dump(data, file, indent=4)
 
 ################# ECONOMY : BUY, SELL, OBTAIN, USE
 
@@ -1649,9 +1668,105 @@ async def dailyremind(ctx: commands.Context):
     await ctx.reply("Turned on daily reminds.", ephemeral=True)
 
 ###########################
-wakeup_messages = []
+
+# on message sent
+money_cooldown = {}
+@bot.event
+async def on_message(message: discord.Message):
+    try:
+        if message.author.id == bot.user.id: return
+        if message.guild is None: return
+    except Exception:
+        return
+
+    try:
+        if not message.channel.permissions_for(message.guild.me).send_messages: return
+    except AttributeError:
+        pass
+    # random ragebait
+    if not message.author.id == bot.user.id:
+        nb = random.randint(1, 150)
+        if nb == 1:
+            if os.name == "nt":
+                folder = str(os.path.abspath(__file__).removesuffix("\\main.py") + "\\media")
+                meme = folder + "\\ragebait.jpg"
+            else:
+                folder = str(os.path.abspath(__file__).removesuffix("/main.py") + "/media")
+                meme = folder + "/ragebait.jpg"
+            nb2 = random.randint(1,3)
+            if nb2 == 1:
+                await message.reply(file=discord.File(meme))
+            elif nb2 == 2:
+                await message.reply("No.")
+            elif nb2 == 3:
+                await message.reply("Womp Womp")
+
+    if f"<@{str(bot.user.id)}>" in str(message.content):
+        await message.reply(funny_messages[random.randint(0, (len(funny_messages)-1))])
+
+    # random chance to get coins
+    uid = str(message.author.id)
+    if random.randint(0,4) == 0:
+        if money_cooldown.get(uid) is None:
+            money_cooldown[uid] = 0
+        if money_cooldown[uid] <= 0:
+            economy.add(str(message.guild.id), uid, random.randint(1,3))
+            money_cooldown[uid] = 5
+        else: pass
+
+    # counting channels
+    if not message.channel is None:
+        channel = message.channel.id
+        passed = False
+        with open("counting.json", "r") as file:
+            data = json.load(file)
+        if "channels" not in data:
+            pass
+        elif channel in data["channels"]:
+            # make sure the message in an int and an int obly
+            try:
+                nb = int(message.content)
+                passed = True
+            except ValueError:
+                pass
+
+            if passed:
+                with open("counts.json", "r") as file:
+                    data = json.load(file)
+                if str(channel) not in data:
+                    data[str(channel)] = 0
+
+                if data[str(channel)] + 1 == nb:
+                    data[str(channel)] += 1
+
+                    with open("counts.json", "w") as file:
+                        json.dump(data, file, indent=4)
+
+                    await message.add_reaction("✅")
+                else:
+                    # reply
+                    with open("counts.json", "r") as file:
+                        data = json.load(file)
+                    content = discord.Embed(
+                        colour=discord.Color.from_rgb(252, 3, 69),
+                        title=f"{message.author.display_name} failed the streak!",
+                        description=f"Arrived at **{data[str(channel)]}**\nCount has been reset to **0**."
+                    )
+                    await message.add_reaction("❌")
+                    await message.reply(embed=content)
+                    # reset
+                    with open("counts.json", "r") as file:
+                        data = json.load(file)
+                    data[str(channel)] = 0
+                    with open("counts.json", "w") as file:
+                        json.dump(data, file, indent=4)
+
+    # anti nuclear explosion or smtng idfk
+    # WARNING : DO NOT ACCIDENTALLY DELETE THIS OR ELSE BOT GO KABOOM
+    await bot.process_commands(message)
 
 # when bot connects to the DC gateway
+wakeup_messages = []
 @bot.event
 async def on_connect():
     global timer_start
