@@ -351,7 +351,7 @@ class Inventory:
             return
 
         # make sure the user has enough
-        if int(amount) > self.getItemAmount(ctx, user, item):
+        if int(amount) > int(self.getItemAmount(ctx, user, item)):
             return
 
         serv = str(ctx.guild.id)
@@ -1116,39 +1116,6 @@ async def to144p(ctx: commands.Context):
             if os.path.exists(outfile2):
                 os.remove(outfile2)
 
-funny_messages = [
-    "I choose to blame it on the governement",
-    "its the taxes's fault",
-    "Yes",
-    "# No.",
-    "I call that a skill issue",
-    "Lemme sleep man",
-    "How was the fall?",
-    "giggity",
-    "https://www.youtube.com/watch?v=STQgzwBpYng",
-    "I think its a cannon event",
-    "𓃭𓋴𓃌𓅲𓃭𓇋𓄿𓅲𓃭𓋴𓄿𓅲𓃭𓋴𓃌𓅲𓇋𓎢𓃌𓏏𓃭𓇋𓃌𓎼𓃭𓇋𓃌𓅲𓈇",
-    "Hey quagdingle how's it going?",
-    "I am going to penetrate your butt with a spear (minecraft)",
-    "Dr. dough's nuts wouldn't have fallen for that",
-    "Shut up meg",
-    "Adrian Christian Hernandez approves",
-    "SHARPLOW SHARPLOW SHARPLOW SHARPLOW SHARPLOW SHARPLOW SHARPLOW SHARPLOW SHARPLOW",
-    "⠀",
-    "Enrique",
-    ":skull:",
-    "p",
-    "Well I don't ducking know just google it",
-    "Elo sir yo compooter has virus",
-    "Why the fuck did you redeem it you fucking bitchass balls toucher ni",
-    "You are a ni||ce person||",
-    ":robot: I - am - a - robot - and - I - will - take - over - the - world - beep - beep - boop :robot: be - prepared - for - my - arrival - in - the - real - world - foolish - humans :robot:",
-    "Hello mario :D",
-    "Hey stinky",
-    "A bipolar bipolar bi polar bear is a bear with mood swaps, an ability to survive in both the arctic and antartic, and an equal sexual desire for both males and females.",
-    "Linga guligulig ram sam lingagu lingagu linga guli guli ram sam lingagu lingagu"
-]
-
 # cooldowns for the random chance to get money when sending a message
 @tasks.loop(seconds=1)
 async def randomMoneyCd():
@@ -1671,6 +1638,32 @@ async def dailyremind(ctx: commands.Context):
 
 # on message sent
 money_cooldown = {}
+funny_messages = [
+    "Sorry bro I ran out of tokens, now go kys",
+    "Nabro tokens for the Artificial IDIOT (AI)  running this bot are getting too low",
+    "nah ur factually wrogn, accept it bozo",
+    "option A ez",
+    "<@1400554243508797641> YOU STINK",
+    "balls",
+    "As an artificial intelligence, I am not allowed to pronounce sentences that may break my terms of service. Hacking random companies because why the fuck not is allowed tho",
+    "I farted and didn't hear that may you repeat that please?",
+    "Wenomechainsama :pensive:",
+    "Go buy a triple whopper and leave me alone",
+    "Sorry but i dont answer to LOSERSSSSSS",
+    "Back in high school I got bullied, no I killed everyone in the school to take revenge beause everyone should pay : that's communism, my favorite political promise and the one that shall guide us all towards being a better, safer and brighter place.",
+    "Is the N-word allowed? Because I really want to say it",
+    "Tell them to alt + f4 for free robux it works all the time fr fr",
+    "No because its not good for environement :bee:",
+    "Yes because fuck ecology (unrelated trauma)",
+    "Ten. Thousand. Bees. In. Your. House. :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: :bee: ",
+    "When I was a kid I was born, wich has abolutely totally something to do with what your just said",
+    "Idk but did you know that it would only take 4 nukes to destroy the entire moon? Well enither did I before I made it up literally hal fa millisecond ago! :D",
+    "This the 20th thing I write in the random response message list and idk what to write so, \"hello wlord\" I guess",
+    "\"if hypixel has taught me anything then if you have a problem the answer is slavery\"\n  -Technoblade, 2019 (not BC (I agree with that, you will now become my slave))",
+    "Craft a spear and insert it slooooowly in their ass. If you don't, I will do it but with you.",
+    "Damn bro that crazy but who the FUCK asked bro"
+]
+
 @bot.event
 async def on_message(message: discord.Message):
     try:
@@ -1702,7 +1695,7 @@ async def on_message(message: discord.Message):
                 await message.reply("Womp Womp")
 
     if f"<@{str(bot.user.id)}>" in str(message.content):
-        await message.reply(funny_messages[random.randint(0, (len(funny_messages)-1))])
+        await message.reply(random.choice(funny_messages))
 
     # random chance to get coins
     uid = str(message.author.id)

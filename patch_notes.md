@@ -1,1 +1,1 @@
-- Added counting channel (that I will set up in a moment) 
+- Gave the bot a fresh batch of stuff to say when you ping him
