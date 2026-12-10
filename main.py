@@ -1,11 +1,11 @@
 import discord
-import requests
-import json
-import random
+lazy import requests
+lazy import json
+lazy import random
 import os
 import time
 from discord.ext import commands, tasks
-from PIL import Image
+lazy from PIL import Image
 
 intents = discord.Intents.default()
 intents.message_content = True

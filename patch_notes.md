@@ -1,1 +1,0 @@
-- Gave the bot a fresh batch of stuff to say when you ping him
