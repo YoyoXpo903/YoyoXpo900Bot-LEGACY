@@ -1,15 +1,1 @@
-*
-
-!.gitignore
-!main.py
-!test.py
-!embed.png
-!patch_notes.md
-!README.md
-
-!c/
-!c/**
-!media/
-!media/**
-!memes/
-!memes/**
+token.json

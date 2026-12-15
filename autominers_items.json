@@ -1,0 +1,28 @@
+{
+    "1556309929084588032": {
+        "1109722931774357528": {
+            "wood": 48,
+            "silver_ore": 27,
+            "stone": 187,
+            "silver_bar": 30,
+            "ruby_ore": 9,
+            "sapphire_ore": 14,
+            "gold_bar": 25,
+            "gold_ore": 20,
+            "ruby_gem": 3,
+            "sapphire_gem": 3
+        },
+        "1323657003608051814": {
+            "stone": 363,
+            "silver_ore": 40,
+            "wood": 114,
+            "silver_bar": 38,
+            "gold_bar": 39,
+            "ruby_gem": 20,
+            "sapphire_gem": 5,
+            "gold_ore": 40,
+            "sapphire_ore": 26,
+            "ruby_ore": 31
+        }
+    }
+}

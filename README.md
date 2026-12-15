@@ -2,7 +2,6 @@
 
 
 
-**A heavly WIP discord bot that does random cool stuff**
+This is an old version of my discord bot. Since I am making a new one, this old version is now open source.
 
-
-*Can someone remind me why we needed a readme again?*
+Have fun ig
